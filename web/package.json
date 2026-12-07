@@ -3,14 +3,18 @@
   "version": "0.1.0",
   "license": "MIT OR Apache-2.0",
   "type": "module",
-  "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for Lilyco web apps.",
+  "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library with interactive playground.",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "exports": {
     ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
     "./metallic-pass-card": "./src/components/MetallicPassCard.tsx",
     "./entitlement-matrix": "./src/components/EntitlementMatrix.tsx",
     "./responsive-checkout-modal": "./src/components/ResponsiveCheckoutModal.tsx"
@@ -24,13 +28,17 @@
     "vaul": ">=1.0.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-parallax-tilt": "^1.7.354",
+    "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3",
-    "vaul": "^1.1.2"
+    "vaul": "^1.1.2",
+    "vite": "^6.3.5"
   }
 }
