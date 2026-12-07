@@ -1,0 +1,14 @@
+# `@lilyco/ui` (Web)
+
+面向 **高效信息展示** 与 **商业级高级感 UI** 的 React 19 + Tailwind CSS v4 + shadcn/ui 组合组件库。
+
+## 核心组件
+- **`MetallicPassCard`**：X-Money / Apple Pay 风格 3D 视差金属质感会员卡（`black` / `gold` / `silver` / `white` 四档，流光扫射，零业务耦合）。
+- **`ResponsiveCheckoutModal`**：桌面端垂直居中双栏弹窗 + 移动端紧凑 3D 金属卡一屏直达支付抽屉（内置 `safe-area-inset-bottom` 安全区）。
+- **`EntitlementMatrix`**：桌面端高密度对比表 + 移动端零横向溢出堆叠卡片，用于清晰展示套餐/会员权益差异。
+
+## 验证
+```bash
+bun install
+npm run typecheck
+```

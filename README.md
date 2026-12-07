@@ -13,6 +13,7 @@ Lilyco UI & desktop surface suite: GUI, Tauri shell, ultra-ui, native-ui, Graphi
 - `lilyco-native-ui`
 - `lilyco-graphite`
 - `lilyco-float`
+- `web`（`@lilyco/ui` — React 19 + Tailwind v4 + shadcn/ui 高效信息展示与高级感商业组件库：`MetallicPassCard`、`ResponsiveCheckoutModal`、`EntitlementMatrix`）
 
 ## 快速开始
 
