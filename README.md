@@ -1,11 +1,20 @@
 # lilyco-ui
 
-Lilyco UI & desktop surface suite: GUI, Tauri shell, ultra-ui, native-ui, Graphite editor & floating window
+> **在线交互式组件工坊（实时调参 + 一键复制 TSX / 完整源码）**：👉 **[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)**
 
-本仓库为 [lilyco-42/lilyco](https://github.com/lilyco-42/lilyco) 生态的独立主题仓（Hub-and-Spoke 架构），从合并完 PR #75 / #44 / #43 后的最新 `main` 拆分而来，以便外部开发者低门槛贡献、独立编译与按主题发版。
+Lilyco UI & `@lilyco/ui` — 面向 **高效信息展示** 与 **高级感商业 UI** 的跨端组件套件，覆盖 React 19 + Tailwind v4 + shadcn/ui Web 组件库与 Rust 桌面/原生 UI 模块。
+
+本仓库为 [Lyco-team/lilyco](https://github.com/Lyco-team/lilyco) 生态的独立主题仓（Hub-and-Spoke 架构），方便第三方与社区开发者低门槛预览、调参、复用与贡献。
+
+## 在线预览与快速跳转
+
+- **交互式工坊（GitHub Pages）**：[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)
+- **生产落地示例（Lain42 会员中心）**：[https://dev.lain42.top/membership](https://dev.lain42.top/membership)
+- **Web 组件源码与文档**：[`web/README.md`](./web/README.md)
 
 ## 包含模块
 
+- **`web`（`@lilyco/ui`）**：React 19 + Tailwind v4 + shadcn/ui 高效信息展示与高级感商业组件库（`MetallicPassCard`、`ResponsiveCheckoutModal`、`EntitlementMatrix`）
 - `lilyco-gui`
 - `lilyco-tauri`
 - `lilyco-ultra-ui`
@@ -13,11 +22,13 @@ Lilyco UI & desktop surface suite: GUI, Tauri shell, ultra-ui, native-ui, Graphi
 - `lilyco-native-ui`
 - `lilyco-graphite`
 - `lilyco-float`
-- `web`（`@lilyco/ui` — React 19 + Tailwind v4 + shadcn/ui 高效信息展示与高级感商业组件库：`MetallicPassCard`、`ResponsiveCheckoutModal`、`EntitlementMatrix`）
 
 ## 快速开始
 
 ```bash
+# 本地启动 @lilyco/ui 交互式组件工坊
+cd web && bun install && bun run dev
+
+# 检查 Rust UI 核心 crates
 cargo check --workspace
-cargo test --workspace
 ```
