@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "../styles.css";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #141416;
+  --card: #ffffff;
+  --card-foreground: #141416;
+  --muted: #efeff2;
+  --muted-foreground: #686872;
+  --accent: #ececef;
+  --accent-foreground: #141416;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #10b981;
+}
+
+.dark {
+  --background: #141416;
+  --foreground: #ececec;
+  --card: #1d1d20;
+  --card-foreground: #ececec;
+  --muted: #26262a;
+  --muted-foreground: #9ca3af;
+  --accent: #2c2c31;
+  --accent-foreground: #ececec;
+  --border: #303036;
+  --input: #3a3a42;
+  --ring: #34d399;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage-grid {
+  background-image: radial-gradient(circle, rgba(128, 128, 128, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
