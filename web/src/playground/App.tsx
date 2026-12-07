@@ -68,8 +68,8 @@ export function PlaygroundApp() {
 
   const generatedUsage = useMemo(() => {
     if (demo === "pass-card") {
-      return `import { MetallicPassCard } from "@lilyco/ui";
-import "@lilyco/ui/styles.css";
+      return `import { MetallicPassCard } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
 
 export function Example() {
   return (
@@ -89,8 +89,8 @@ export function Example() {
     }
     if (demo === "checkout-modal") {
       return `import { useState } from "react";
-import { MetallicPassCard, ResponsiveCheckoutModal } from "@lilyco/ui";
-import "@lilyco/ui/styles.css";
+import { MetallicPassCard, ResponsiveCheckoutModal } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
 
 export function CheckoutExample() {
   const [open, setOpen] = useState(false);
@@ -139,7 +139,7 @@ export function CheckoutExample() {
   );
 }`;
     }
-    return `import { EntitlementMatrix } from "@lilyco/ui";
+    return `import { EntitlementMatrix } from "@lyco-team/lilyco-ui";
 
 export function MatrixExample() {
   return (
@@ -180,15 +180,14 @@ export function MatrixExample() {
     return entitlementMatrixSource;
   }, [demo]);
 
-  const installSnippet = `# 1. 安装对等依赖（与 React 19 + Tailwind v4 + shadcn/ui 无缝兼容）
-bun add react-parallax-tilt lucide-react vaul
+  const installSnippet = `# 1. 安装 @lyco-team/lilyco-ui 与对等依赖（React 19 + Tailwind v4 + shadcn/ui）
+npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
 
-# 2. 方式 A：通过本地/Workspace 引入 @lilyco/ui
-# package.json -> "@lilyco/ui": "file:../lilyco-ui/web"
-# 并在入口 CSS 引入：import "@lilyco/ui/styles.css";
+# 2. 在入口 CSS 或 main.tsx 引入样式（自带 Tailwind v4 @source 与流光动效）
+# import "@lyco-team/lilyco-ui/styles.css";
 
-# 3. 方式 B（shadcn 零黑盒风格）：
-# 直接点击右侧「完整源码」一键复制到你的 src/components/ui/ 目录！`;
+# 3. 或者零黑盒 shadcn 风格：
+# 直接点击「完整源码」一键复制到你的 src/components/ui/ 目录！`;
 
   const displayedCode =
     codeTab === "usage"
@@ -218,7 +217,7 @@ bun add react-parallax-tilt lucide-react vaul
             </div>
             <div className="min-w-0">
               <div className="font-bold text-sm tracking-tight flex items-center gap-1.5">
-                <span>@lilyco/ui</span>
+                <span>@lyco-team/lilyco-ui</span>
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-500">
                   v0.1
                 </span>
