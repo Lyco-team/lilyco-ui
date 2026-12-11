@@ -2,33 +2,49 @@
 
 > **在线交互式组件工坊（实时调参 + 一键复制 TSX / 完整源码）**：👉 **[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)**
 
-Lilyco UI & `@lyco-team/lilyco-ui` — 面向 **高效信息展示** 与 **高级感商业 UI** 的跨端组件套件，覆盖 React 19 + Tailwind v4 + shadcn/ui Web 组件库与 Rust 桌面/原生 UI 模块。
+`@lyco-team/lilyco-ui` — 面向 **高效信息展示** 与 **高级感商业 UI** 的 React 19 + Tailwind v4 + shadcn/ui 组件库。
 
-本仓库为 [Lyco-team/lilyco](https://github.com/Lyco-team/lilyco) 生态的独立主题仓（Hub-and-Spoke 架构），方便第三方与社区开发者低门槛预览、调参、复用与贡献。
+本仓库只做两件事：**组件源码** 与 **GitHub Pages 交互式展示**。
 
-## 在线预览与快速跳转
+## 在线预览
 
 - **交互式工坊（GitHub Pages）**：[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)
 - **生产落地示例（Lain42 会员中心）**：[https://dev.lain42.top/membership](https://dev.lain42.top/membership)
-- **Web 组件源码与文档**：[`web/README.md`](./web/README.md)
 
-## 包含模块
+## 组件
 
-- **`web`（`@lyco-team/lilyco-ui`）**：React 19 + Tailwind v4 + shadcn/ui 高效信息展示与高级感商业组件库（`MetallicPassCard`、`ResponsiveCheckoutModal`、`EntitlementMatrix`）
-- `lilyco-gui`
-- `lilyco-tauri`
-- `lilyco-ultra-ui`
-- `lilyco-ultra-ui-example`
-- `lilyco-native-ui`
-- `lilyco-graphite`
-- `lilyco-float`
+| 组件 | 说明 |
+|---|---|
+| `MetallicPassCard` | X-Money / Apple Pay 风格 3D 视差金属质感会员卡（`black` / `gold` / `silver` / `white` 四档，流光扫射，零业务耦合） |
+| `ResponsiveCheckoutModal` | 桌面端垂直居中双栏弹窗 + 移动端紧凑金属卡一屏直达支付抽屉（内置 `safe-area-inset-bottom`） |
+| `EntitlementMatrix` | 桌面端高密度对比表 + 移动端零横向溢出堆叠卡片，展示套餐权益差异 |
 
-## 快速开始
+## 安装
 
 ```bash
-# 本地启动 @lilyco/ui 交互式组件工坊
-cd web && bun install && bun run dev
-
-# 检查 Rust UI 核心 crates
-cargo check --workspace
+npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
 ```
+
+```tsx
+import { MetallicPassCard } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
+```
+
+也可以在工坊里点「完整源码」直接复制到自己的 `src/components/ui/`，零依赖接入。
+
+## 本地开发
+
+```bash
+cd web
+bun install
+bun run dev        # 启动交互式工坊
+bun run typecheck  # 类型检查
+bun run build      # 构建 GitHub Pages 站点
+bun run build:lib  # 构建 npm 发布产物
+```
+
+组件源码在 [`web/src/components/`](./web/src/components)，工坊在 [`web/src/playground/`](./web/src/playground)，更多说明见 [`web/README.md`](./web/README.md)。
+
+## 许可证
+
+MIT OR Apache-2.0
