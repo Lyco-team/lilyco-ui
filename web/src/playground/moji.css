@@ -201,3 +201,9 @@
     }
   }
 }
+.moji-guide .lyco-preferences { margin-bottom: 24px; }
+.moji-guide .m-row { flex-wrap: wrap; }
+.moji-guide .m-row span { min-width: 80px; }
+.moji-guide nav a { min-width: 0; }
+.moji-guide nav a:first-child { flex-wrap: wrap; }
+.moji-guide .m-options button { min-width: 44px; }
