@@ -6,6 +6,12 @@
 
 本仓库只做两件事：**组件源码** 与 **GitHub Pages 交互式展示**。
 
+## 内容型界面设计
+
+[墨页设计指南与验收清单](./docs/moji.md) · [桌面预览](./docs/moji-1280.png) · [手机预览](./docs/moji-390.png)
+
+以 [墨页漫画](https://moji.lilyco42.top/) 为参考，覆盖搜索、列表、阅读、异常恢复与会员入口。工坊中选择「墨页设计规范」可切换交互状态。通过 `data-lilyco-theme="moji"` 在局部启用深灰主题。
+
 ## 在线预览
 
 - **交互式工坊（GitHub Pages）**：[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)

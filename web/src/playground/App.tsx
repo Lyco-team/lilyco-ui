@@ -276,6 +276,9 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
               </button>
             );
           })}
+          <a href="?guide=moji" className="inline-flex min-h-11 items-center rounded-lg border bg-card px-3 text-sm hover:bg-accent">
+            墨页设计规范 ↗
+          </a>
         </div>
       </div>
 

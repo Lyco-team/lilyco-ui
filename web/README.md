@@ -2,6 +2,10 @@
 
 面向 **高效信息展示** 与 **商业级高级感 UI** 的 React 19 + Tailwind CSS v4 + shadcn/ui 组合组件库。
 
+## 墨页内容界面
+
+仓库内参阅 [设计指南](../docs/moji.md)。启动工坊后访问 `/?guide=moji` 预览搜索、状态反馈及布局。主题变量随 `styles.css` 一起构建，使用 `data-lilyco-theme="moji"` 启用。
+
 ## 核心组件
 - **`MetallicPassCard`**：X-Money / Apple Pay 风格 3D 视差金属质感会员卡（`black` / `gold` / `silver` / `white` 四档，流光扫射，零业务耦合）。
 - **`ResponsiveCheckoutModal`**：桌面端垂直居中双栏弹窗 + 移动端紧凑 3D 金属卡一屏直达支付抽屉（内置 `safe-area-inset-bottom` 安全区）。

@@ -20,3 +20,30 @@
     animation: none;
   }
 }
+
+/* Opt-in content surfaces. No global theme overrides. */
+[data-lilyco-theme="moji"] {
+  color-scheme: dark;
+  --moji-rail: #171717;
+  --moji-inset: #1c1c1c;
+  --moji-canvas: #212121;
+  --moji-control: #262626;
+  --moji-hover: #2a2a2a;
+  --moji-active: #303030;
+  --moji-line: #3f3f3f;
+  --moji-muted: #b4b4b4;
+  --moji-text: #ececec;
+  --moji-column: 768px;
+  --moji-sidebar: 264px;
+  --moji-gutter: 16px;
+  --moji-radius: 12px;
+  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--moji-font);
+  background: var(--moji-canvas);
+  color: var(--moji-text);
+}
+
+[data-lilyco-theme="moji"] :focus-visible {
+  outline: 2px solid var(--moji-text);
+  outline-offset: 2px;
+}
