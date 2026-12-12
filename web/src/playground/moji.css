@@ -27,7 +27,6 @@
     padding: 0 12px;
     border-radius: var(--moji-radius);
     cursor: pointer;
-    transition: background 120ms ease;
   }
   & nav a {
     justify-content: flex-start;
@@ -192,12 +191,6 @@
     }
     & .m-options button {
       padding-inline: 8px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    & nav a,
-    & button {
-      transition: none;
     }
   }
 }
