@@ -15,3 +15,4 @@ export {
   ResponsiveCheckoutModal,
   type ResponsiveCheckoutModalProps,
 } from "./components/ResponsiveCheckoutModal";
+export { Preferences, usePreferences, type PreferenceLabels } from "./preferences";

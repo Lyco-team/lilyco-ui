@@ -1,0 +1,209 @@
+.moji-guide {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--moji-sidebar) minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+
+  & nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+    padding: 20px 12px;
+    background: var(--moji-rail);
+  }
+  & nav a,
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--moji-radius);
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+  & nav a {
+    justify-content: flex-start;
+  }
+  & nav a:first-child {
+    color: var(--moji-muted);
+    margin-bottom: 28px;
+  }
+  & nav a:hover,
+  & button:hover {
+    background: var(--moji-hover);
+  }
+  & main {
+    width: 100%;
+    max-width: var(--moji-column);
+    margin-inline: auto;
+    padding: 56px var(--moji-gutter) 96px;
+    min-width: 0;
+  }
+  & small,
+  & p,
+  & code,
+  & .m-type {
+    color: var(--moji-muted);
+  }
+  & small {
+    display: block;
+    font-size: 13px;
+  }
+  & h1,
+  & .m-type strong {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  & h1 {
+    margin: 6px 0;
+  }
+  & h2,
+  & .m-type b {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  & section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--moji-line);
+  }
+  & section p {
+    margin: 6px 0 16px;
+  }
+  & .m-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+  }
+  & .m-options button {
+    border-radius: 24px;
+    color: var(--moji-muted);
+  }
+  & button[aria-pressed="true"] {
+    background: var(--moji-text);
+    color: var(--moji-rail);
+  }
+  & form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 5px 4px 16px;
+    border: 1px solid var(--moji-muted);
+    border-radius: 26px;
+    background: var(--moji-control);
+  }
+  & input {
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+  }
+  & input::placeholder {
+    color: var(--moji-muted);
+  }
+  & form button {
+    border-radius: 50%;
+    width: 44px;
+    background: var(--moji-active);
+  }
+  & .m-results {
+    margin-top: 12px;
+  }
+  & .m-row,
+  & .m-swatch,
+  & .m-type {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+  & .m-row {
+    background: var(--moji-inset);
+    margin-top: 8px;
+    border-radius: var(--moji-radius);
+  }
+  & .m-row span {
+    flex: 1;
+  }
+  & .m-row button {
+    flex: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .m-swatch,
+  & .m-type {
+    padding-inline: 0;
+    border-bottom: 1px solid var(--moji-line);
+  }
+  & .m-swatch i {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--moji-line);
+    border-radius: 7px;
+  }
+  & .m-swatch code {
+    margin-left: auto;
+  }
+  & .m-type > * {
+    color: var(--moji-text);
+  }
+  & ul {
+    margin: 12px 0 0 20px;
+    list-style: disc;
+  }
+  & li {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    & nav {
+      position: static;
+      height: auto;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    & nav a {
+      padding: 0 4px;
+      font-size: 13px;
+    }
+    & nav a:first-child {
+      grid-column: span 2;
+      margin-bottom: 0;
+    }
+    & main {
+      padding-top: 28px;
+    }
+    & .m-options {
+      gap: 0;
+    }
+    & .m-options button {
+      padding-inline: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & nav a,
+    & button {
+      transition: none;
+    }
+  }
+}
+.moji-guide .lyco-preferences { margin-bottom: 24px; }
+.moji-guide .m-row { flex-wrap: wrap; }
+.moji-guide .m-row span { min-width: 80px; }
+.moji-guide nav a { min-width: 0; }
+.moji-guide nav a:first-child { flex-wrap: wrap; }
+.moji-guide .m-options button { min-width: 44px; }
