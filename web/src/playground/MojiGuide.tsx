@@ -1,3 +1,5 @@
+import { IrisRecord } from "../iris/IrisRecord";
+import "../iris/record.css";
 import { IrisScene, type IrisTone } from "../iris/IrisScene";
 import { PortalLink, RouteSignal } from "../iris/RouteSignal";
 import "../iris/iris.css";
@@ -31,6 +33,9 @@ const sections = ["example", "tokens", "layout", "review"];
 // The build checks the two TOML dictionaries for matching keys and array lengths.
 type Copy = PreferenceLabels & {
   scene: string;
+  vinyl: string;
+  spin: string;
+  pause: string;
   tones: string[];
   opening: string;
   offline: string;
@@ -196,6 +201,7 @@ function SearchExample({ t }: { t: Copy }) {
 }
 export function MojiGuide() {
   const state = usePreferences();
+  const [playing, setPlaying] = useState(false);
   const [tone, setTone] = useState<IrisTone>("dusk");
   const t = __GUIDE__[state.language];
   useEffect(() => {
@@ -236,7 +242,9 @@ export function MojiGuide() {
             </div>
           </div>
           <div className="m-options" role="group" aria-label={t.scene}>
-            {(["dusk", "tide", "rose"] as const).map((key, i) => (
+            {(
+              ["dusk", "tide", "rose", "aurora", "violet", "amber"] as const
+            ).map((key, i) => (
               <button
                 key={key}
                 aria-pressed={tone === key}
@@ -245,6 +253,33 @@ export function MojiGuide() {
                 {t.tones[i]}
               </button>
             ))}
+          </div>
+        </section>
+        <section aria-label={t.vinyl}>
+          <h2>{t.vinyl}</h2>
+          <div
+            data-iris-record={tone}
+            style={{
+              background:
+                "linear-gradient(120deg,var(--ir-night),var(--ir-mid))",
+              borderRadius: 20,
+              padding: 32,
+              display: "flex",
+              gap: 32,
+              alignItems: "center",
+              justifyContent: "space-evenly",
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ width: "min(160px,75%)" }}>
+              <IrisRecord tone={tone} playing={playing} />
+            </div>
+            <button
+              style={{ background: "#fff4da", color: "#132044" }}
+              onClick={() => setPlaying(!playing)}
+            >
+              {playing ? t.pause : t.spin}
+            </button>
           </div>
         </section>
         <SearchExample t={t} />
