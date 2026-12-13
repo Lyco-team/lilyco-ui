@@ -31,7 +31,8 @@
       "types": "./dist-lib/index.d.ts",
       "import": "./dist-lib/index.js"
     },
-    "./styles.css": "./dist-lib/styles.css"
+    "./styles.css": "./dist-lib/styles.css",
+    "./iris.css": "./dist-lib/iris.css"
   },
   "publishConfig": {
     "access": "public"
@@ -40,7 +41,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "build:lib": "tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css",
+    "build:lib": "tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cp src/iris/iris.css dist-lib/iris.css",
     "prepublishOnly": "npm run typecheck && npm run build:lib",
     "preview": "vite preview"
   },

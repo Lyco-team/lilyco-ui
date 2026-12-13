@@ -1,4 +1,8 @@
 [zh]
+scene="星夜与转场"
+tones=["暮色","潮汐","朝霞"]
+opening="正在打开页面…"
+offline="连接较慢，可按 Esc 停止加载"
 language="语言"
 theme="外观"
 auto="跟随系统"
@@ -34,6 +38,10 @@ samples=["墨页","继续阅读","第 3 卷 · 第 8 页"]
 roles=["页面标题","分区标题","列表正文"]
 checks=["键盘可完成搜索、打开详情、返回和重试，焦点始终可见。","320 px 宽度下，长标题和操作按钮可换行，正文无横向滚动。","断网、空结果和未登录各自有明确提示。返回后仍能找到原作品。"]
 [en]
+scene="Night sky and navigation"
+tones=["Dusk","Tide","Dawn"]
+opening="Opening page…"
+offline="Slow connection. Press Esc to stop loading."
 language="Language"
 theme="Theme"
 auto="System"
