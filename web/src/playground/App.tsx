@@ -32,7 +32,11 @@ import {
   ViewfinderReveal,
   type PassCardTier,
 } from "../index";
-import { CowardlyWitchExact } from "../components/cowardly-witch";
+import {
+  EXACT_UNITS,
+  ExactComponentStage,
+  type ExactUnitId,
+} from "./ExactComponentInspector";
 import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
 import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
@@ -93,10 +97,17 @@ export function PlaygroundApp() {
 
   // Live Cowardly Witch Motion Replica props
   const [witchMode, setWitchMode] = useState<WitchAtomPreview>("exact");
+  const [exactUnit, setExactUnit] = useState<ExactUnitId>("all");
+  const [exactVersionNum, setExactVersionNum] = useState<"1" | "2" | "3" | "4" | "5" | "6">("1");
   const [witchAutoAdvance, setWitchAutoAdvance] = useState(true);
   const [witchTitle, setWitchTitle] = useState("臆病な魔女 × lilyco");
   const [witchTagline, setWitchTagline] = useState("纯 CSS 编排动效 · 模块化可复用组件复刻");
   const [atomReplay, setAtomReplay] = useState(0);
+
+  const activeExactMeta = useMemo(
+    () => EXACT_UNITS.find((u) => u.id === exactUnit) ?? EXACT_UNITS[0],
+    [exactUnit],
+  );
 
   function toggleTheme() {
     setDark((prev) => {
@@ -181,18 +192,7 @@ export function CheckoutExample() {
     }
     if (demo === "cowardly-witch") {
       if (witchMode === "exact") {
-        return `import {
-  CowardlyWitchExact,
-  // 也可按需单独引入 14 个 1:1 拆分组件：
-  // Prologue, VersionView, Effect1, Effect2, Effect3,
-  // Version1, Version2, Version3, Version4, Version5, Version6,
-  // ExactMenu, LastChapter
-} from "@lyco-team/lilyco-ui/cowardly-witch";
-import "@lyco-team/lilyco-ui/cowardly-witch.css";
-
-export function ExactMotionDemo() {
-  return <CowardlyWitchExact autoAdvance={${witchAutoAdvance}} />;
-}`;
+        return activeExactMeta.usage;
       }
       return `import {
   CowardlyWitchShowcase,
@@ -246,6 +246,7 @@ export function MatrixExample() {
     col2,
     col3,
     witchMode,
+    activeExactMeta,
     witchTitle,
     witchTagline,
     witchAutoAdvance,
@@ -254,18 +255,27 @@ export function MatrixExample() {
   const activeSource = useMemo(() => {
     if (demo === "pass-card") return metallicPassCardSource;
     if (demo === "checkout-modal") return responsiveCheckoutSource;
-    if (demo === "cowardly-witch") return cowardlyWitchSource;
+    if (demo === "cowardly-witch") {
+      return witchMode === "exact" ? activeExactMeta.source : cowardlyWitchSource;
+    }
     return entitlementMatrixSource;
-  }, [demo]);
+  }, [demo, witchMode, activeExactMeta]);
 
-  const installSnippet = `# 1. 安装 @lyco-team/lilyco-ui 与对等依赖（React 19 + Tailwind v4 + shadcn/ui）
-npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
+  const installSnippet = `# 方式 A：NPM 一键安装（支持 Tree-shaking 与独立子路径）
+npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
 
-# 2. 在入口 CSS 或 main.tsx 引入样式（自带 Tailwind v4 @source 与流光动效）
+# 1) 引入轻量商业组件 / 17 个纯 CSS 动效原语（零 1.2MB 负担）
+# import { ViewfinderReveal, RadialFillButton, RingRippleBurst } from "@lyco-team/lilyco-ui";
 # import "@lyco-team/lilyco-ui/styles.css";
 
-# 3. 或者零黑盒 shadcn 风格：
-# 直接点击「完整源码」一键复制到你的 src/components/ui/ 目录！`;
+# 2) 按需单独引入 1:1 精确复刻的任意单个组件（独立子路径）
+# import { ${exactUnit === "all" ? "CowardlyWitchExact" : exactUnit} } from "@lyco-team/lilyco-ui/cowardly-witch";
+# import "@lyco-team/lilyco-ui/cowardly-witch.css";
+
+# 方式 B：shadcn/ui 零黑盒直拷模式
+# 1. 在右侧选择任意单个组件（当前：${activeExactMeta.file}）
+# 2. 点击上方「完整源码 (免安装直拷)」一键复制到你的 src/components/ui/${activeExactMeta.file}
+# 3. 配合 Tailwind v4 与 @lyco-team/lilyco-ui/styles.css（或 cowardly-witch.css）即插即用！`;
 
   const displayedCode =
     codeTab === "usage"
@@ -437,7 +447,13 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
             {demo === "cowardly-witch" && (
               <div className="w-full pt-8">
                 {witchMode === "exact" && (
-                  <CowardlyWitchExact autoAdvance={witchAutoAdvance} />
+                  <ExactComponentStage
+                    unit={exactUnit}
+                    autoAdvance={witchAutoAdvance}
+                    replayKey={atomReplay}
+                    versionNum={exactVersionNum}
+                    onReplay={() => setAtomReplay((n) => n + 1)}
+                  />
                 )}
                 {witchMode === "full" && (
                   <CowardlyWitchShowcase
@@ -745,7 +761,85 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
                 </div>
               </div>
 
-              {witchMode === "full" ? (
+              {witchMode === "exact" ? (
+                <div className="space-y-3 border-t pt-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      1:1 拆分组件单独展示（14 个可直拷 shadcn/ui）
+                    </span>
+                    <span className="font-mono text-[10px] text-emerald-500">
+                      {activeExactMeta.file}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                    {EXACT_UNITS.map((u) => (
+                      <button
+                        key={u.id}
+                        type="button"
+                        onClick={() => {
+                          setExactUnit(u.id);
+                          setAtomReplay((n) => n + 1);
+                        }}
+                        className={`min-h-8 cursor-pointer rounded-lg border px-2 text-xs font-mono transition ${
+                          exactUnit === u.id
+                            ? "border-emerald-500 bg-emerald-500/15 font-bold text-emerald-600 dark:text-emerald-400"
+                            : "bg-background text-muted-foreground hover:bg-accent"
+                        }`}
+                      >
+                        {u.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+                    {activeExactMeta.summary}
+                  </p>
+
+                  {exactUnit === "VersionView" && (
+                    <div className="space-y-1">
+                      <span className="text-xs text-muted-foreground">VersionView 版本号 (1~6)</span>
+                      <div className="grid grid-cols-6 gap-1">
+                        {(["1", "2", "3", "4", "5", "6"] as const).map((v) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => {
+                              setExactVersionNum(v);
+                              setAtomReplay((n) => n + 1);
+                            }}
+                            className={`min-h-8 cursor-pointer rounded-md border font-mono text-xs ${
+                              exactVersionNum === v
+                                ? "border-emerald-500 bg-emerald-500/15 font-bold text-emerald-500"
+                                : "bg-background text-muted-foreground"
+                            }`}
+                          >
+                            V{v}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {exactUnit === "all" ? (
+                    <label className="flex items-center gap-2 text-xs cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={witchAutoAdvance}
+                        onChange={(e) => setWitchAutoAdvance(e.target.checked)}
+                        className="h-4 w-4 accent-emerald-600"
+                      />
+                      <span>纯 CSS onAnimationEnd 自动推进章节</span>
+                    </label>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setAtomReplay((n) => n + 1)}
+                      className="w-full min-h-10 cursor-pointer rounded-lg bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-500"
+                    >
+                      重播单个组件：{exactUnit}
+                    </button>
+                  )}
+                </div>
+              ) : witchMode === "full" ? (
                 <>
                   <label className="block space-y-1 text-xs">
                     <span className="text-muted-foreground">终章主标题</span>
