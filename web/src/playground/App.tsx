@@ -12,6 +12,7 @@ import {
   Table2,
   Terminal,
   Wand2,
+  Cpu,
 } from "lucide-react";
 import {
   CowardlyWitchShowcase,
@@ -37,6 +38,12 @@ import {
   ExactComponentStage,
   type ExactUnitId,
 } from "./ExactComponentInspector";
+import {
+  OPENUI_PRESETS,
+  OpenUIShowcase,
+  lilycoOpenUILibrary,
+} from "./OpenUIShowcase";
+import openuiShowcaseSource from "./OpenUIShowcase.tsx?raw";
 import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
 import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
@@ -46,7 +53,8 @@ type DemoId =
   | "pass-card"
   | "checkout-modal"
   | "entitlement-matrix"
-  | "cowardly-witch";
+  | "cowardly-witch"
+  | "openui";
 type WitchAtomPreview =
   | "exact"
   | "full"
@@ -103,6 +111,10 @@ export function PlaygroundApp() {
   const [witchTitle, setWitchTitle] = useState("臆病な魔女 × lilyco");
   const [witchTagline, setWitchTagline] = useState("纯 CSS 编排动效 · 模块化可复用组件复刻");
   const [atomReplay, setAtomReplay] = useState(0);
+
+  // Live OpenUI Showcase props
+  const [openuiPreset, setOpenuiPreset] = useState(OPENUI_PRESETS[0].id);
+  const [openuiCode, setOpenuiCode] = useState(OPENUI_PRESETS[0].lang);
 
   const activeExactMeta = useMemo(
     () => EXACT_UNITS.find((u) => u.id === exactUnit) ?? EXACT_UNITS[0],
@@ -212,6 +224,21 @@ export function MotionDemo() {
   );
 }`;
     }
+    if (demo === "openui") {
+      return `import { createLibrary, defineComponent, Renderer } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+import { MetallicPassCard, IrisScene, ViewfinderReveal, RadialFillButton } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
+
+// 1. 注册 @lyco-team/lilyco-ui 组件到 OpenUI Library
+// 2. 用 library.prompt() 生成 LLM System Prompt
+// 3. 将模型流式返回的 OpenUI Lang 传给 <Renderer />：
+const response = \`${openuiCode}\`;
+
+export function OpenUIDemo() {
+  return <Renderer library={lilycoOpenUILibrary} response={response} />;
+}`;
+    }
     return `import { EntitlementMatrix } from "@lyco-team/lilyco-ui";
 
 export function MatrixExample() {
@@ -250,11 +277,13 @@ export function MatrixExample() {
     witchTitle,
     witchTagline,
     witchAutoAdvance,
+    openuiCode,
   ]);
 
   const activeSource = useMemo(() => {
     if (demo === "pass-card") return metallicPassCardSource;
     if (demo === "checkout-modal") return responsiveCheckoutSource;
+    if (demo === "openui") return openuiShowcaseSource;
     if (demo === "cowardly-witch") {
       return witchMode === "exact" ? activeExactMeta.source : cowardlyWitchSource;
     }
@@ -346,6 +375,7 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
               { id: "checkout-modal", label: "响应式买卡收银台", icon: Layers },
               { id: "entitlement-matrix", label: "自适应权益矩阵", icon: Table2 },
               { id: "cowardly-witch", label: "魔女 1:1 复刻 + 拆解组件", icon: Wand2 },
+              { id: "openui", label: "OpenUI 生成式 UI", icon: Cpu },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const active = demo === id;
@@ -442,6 +472,14 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                   ]}
                 />
               </div>
+            )}
+
+            {demo === "openui" && (
+              <OpenUIShowcase
+                presetId={openuiPreset}
+                customCode={openuiCode}
+                onCodeChange={setOpenuiCode}
+              />
             )}
 
             {demo === "cowardly-witch" && (
@@ -719,6 +757,42 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                   />
                   <span>紧凑模式 (`compact`)</span>
                 </label>
+              </div>
+            </div>
+          ) : demo === "openui" ? (
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <span className="text-xs text-muted-foreground">
+                  OpenUI Lang 预设场景（基于 @openuidev/react-lang）
+                </span>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {OPENUI_PRESETS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setOpenuiPreset(p.id);
+                        setOpenuiCode(p.lang);
+                      }}
+                      className={`min-h-10 cursor-pointer rounded-lg border px-3 text-left text-xs font-medium transition ${
+                        openuiPreset === p.id
+                          ? "border-emerald-500 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                          : "bg-background text-muted-foreground hover:bg-accent"
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
+                已向 OpenUI Library 注册 6 个 Lilyco 组件：
+                <code className="mt-1 block font-mono text-[11px] text-foreground">
+                  Stack · PassCard · Matrix · IrisHero · Viewfinder · ActionButton
+                </code>
+                <span className="mt-2 block">
+                  System Prompt 自动生成长度：{lilycoOpenUILibrary.prompt().length} 字符，可直接喂给任意 LLM 流式输出 UI。
+                </span>
               </div>
             </div>
           ) : demo === "cowardly-witch" ? (
