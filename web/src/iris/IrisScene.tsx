@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export type IrisTone = "dusk" | "tide" | "rose";
+export type IrisTone = "dusk" | "tide" | "rose" | "aurora" | "violet" | "amber";
 /** A decorative cut-paper landscape, scaled as one viewBox. */
 export function IrisScene({ tone = "dusk" }: { tone?: IrisTone }) {
   const id = "iris" + useId().replace(/:/g, "");

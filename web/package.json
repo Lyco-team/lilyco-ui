@@ -41,7 +41,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "build:lib": "tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cp src/iris/iris.css dist-lib/iris.css",
+    "build:lib": "tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css",
     "prepublishOnly": "npm run typecheck && npm run build:lib",
     "preview": "vite preview"
   },
