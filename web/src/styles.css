@@ -82,3 +82,614 @@
   [data-lilyco-theme="moji"] :focus-visible { outline-color: Highlight; }
   [data-lilyco-theme="moji"] [aria-pressed="true"] { border: 2px solid Highlight; }
 }
+
+:root {
+  --lilyco-ease-whip: cubic-bezier(0.99, 0.01, 0, 1.01);
+  --lilyco-ease-gravity: cubic-bezier(0.48, 0.09, 0.77, 0.26);
+  --lilyco-ease-snap: cubic-bezier(0.96, 0.01, 0.01, 1);
+  --lilyco-ease-expo: cubic-bezier(0.76, 0.02, 0.15, 1);
+  --lilyco-ease-overshoot: cubic-bezier(0.18, 0.51, 0, 1.01);
+  --lilyco-ease-swift: cubic-bezier(0.79, 0.01, 0.25, 1);
+  --lilyco-ease-decel: cubic-bezier(0.2, 0.85, 0.07, 0.97);
+  --lilyco-ease-pop: cubic-bezier(0.3, 0.88, 0.12, 1.01);
+  --lilyco-ease-ripple: cubic-bezier(0.77, 0, 0.17, 1.02);
+}
+
+/* ==========================================================================
+ * 2. MetallicPassCard Sheen
+ * ========================================================================== */
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.animate-card-sheen {
+  animation: card-sheen 4.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+ * 3. Reusable Pure-CSS Motion Primitives (Cowardly Witch Replica)
+ * ========================================================================== */
+@keyframes lilyco-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lilyco-scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-pop-in {
+  0% {
+    transform: scale(0.75) translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-slide-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lilyco-slide-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lilyco-slide-top {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-slide-bottom {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lilyco-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes lilyco-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lilyco-turn-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Prologue search bar tilt -> level */
+@keyframes lilyco-search-tilt {
+  0% {
+    transform: rotate(-16deg) scale(0.82);
+    opacity: 0;
+  }
+  45% {
+    transform: rotate(7deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Prologue typewriter reveal */
+@keyframes lilyco-type-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* Blooming star / flower */
+@keyframes lilyco-bloom {
+  0% {
+    transform: scale(0) rotate(-90deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Viewfinder wipe block */
+@keyframes lilyco-wipe-block {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+/* Kinetic shutter wipe in-then-out */
+@keyframes lilyco-shutter-v {
+  0% {
+    transform: translateY(100%);
+  }
+  42%,
+  58% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes lilyco-shutter-h {
+  0% {
+    transform: translateX(-100%);
+  }
+  42%,
+  58% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Hanging thread drop + subtle pendulum sway */
+@keyframes lilyco-thread-drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-pendulum {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+/* Avatar / badge playful jump */
+@keyframes lilyco-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-12px) scale(1.03);
+  }
+  60% {
+    transform: translateY(0) scale(0.97);
+  }
+}
+
+/* Version 2: falling orb + rotating bar + vertical light beam */
+@keyframes lilyco-fall-orb {
+  0% {
+    transform: translateY(-180px) scale(0.6);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(0) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes lilyco-beam-flash {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(1) scaleX(0);
+    opacity: 0;
+  }
+}
+
+/* Version 3: magic box lid open & orb blast */
+@keyframes lilyco-lid-top {
+  0% {
+    transform: translateY(0);
+  }
+  45%,
+  65% {
+    transform: translateY(-48px) rotate(-8deg);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-lid-bottom {
+  0% {
+    transform: translateY(0);
+  }
+  45%,
+  65% {
+    transform: translateY(48px) rotate(8deg);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-orb-blast {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(14);
+    opacity: 0.15;
+  }
+}
+
+/* Version 4: 4-quadrant colliding blocks + star twinkle */
+@keyframes lilyco-quad-tl {
+  0% {
+    transform: translate(-110%, -110%);
+  }
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes lilyco-quad-tr {
+  0% {
+    transform: translate(110%, -110%);
+  }
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes lilyco-quad-bl {
+  0% {
+    transform: translate(-110%, 110%);
+  }
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes lilyco-quad-br {
+  0% {
+    transform: translate(110%, 110%);
+  }
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes lilyco-star-twinkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* Version 5: dripping paint + 4-stage physics bounce */
+@keyframes lilyco-paint-drip {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-bounce-arc {
+  0% {
+    transform: translate(-160px, -140px) scale(0.8);
+    animation-timing-function: var(--lilyco-ease-gravity);
+  }
+  25% {
+    transform: translate(-80px, 60px) scale(1.15, 0.85);
+    animation-timing-function: var(--lilyco-ease-overshoot);
+  }
+  50% {
+    transform: translate(0px, -90px) scale(0.95, 1.05);
+    animation-timing-function: var(--lilyco-ease-gravity);
+  }
+  75% {
+    transform: translate(80px, 60px) scale(1.15, 0.85);
+    animation-timing-function: var(--lilyco-ease-overshoot);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* Version 6: dual-layer closing shutter */
+@keyframes lilyco-close-shutter-top {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes lilyco-close-shutter-bottom {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+/* Global Effect 1 (RingRippleBurst): concentric dual-circle punch-out */
+@keyframes lilyco-effect-1-scale {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 0;
+  }
+}
+
+/* Global Effect 2 (RadialSparkBurst): 8-spoke radial shoot-out */
+@keyframes lilyco-effect-2-shoot {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(-120%);
+  }
+}
+
+/* Global Effect 3 (CrossFlashBurst): dual stroke rings + angled laser lines */
+@keyframes lilyco-effect-3-circle {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes lilyco-effect-3-line-l {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+@keyframes lilyco-effect-3-line-r {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Stage 1 -> Stage 2 clean handoff */
+@keyframes lilyco-stage-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+}
+
+@keyframes lilyco-stage-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Kinetic word stagger drop */
+@keyframes lilyco-char-drop {
+  0% {
+    transform: translateY(-36px) rotate(-10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Multi-strip exit curtain */
+@keyframes lilyco-curtain-sweep {
+  0% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+  }
+  100% {
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+}
+
+/* RadialFillButton hover ripple */
+.lilyco-radial-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lilyco-radial-btn::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 9999px;
+  background-color: var(--lilyco-fill, #4aa9a4);
+  transform: scale(0);
+  transition: transform 0.38s var(--lilyco-ease-ripple);
+  z-index: -1;
+}
+
+.lilyco-radial-btn:hover::before,
+.lilyco-radial-btn:focus-visible::before {
+  transform: scale(1.25);
+}
+
+/* Blueprint grid background utility */
+.lilyco-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Polka dot backdrop utility */
+.lilyco-polka-bg {
+  background-color: #faf7d9;
+  background-image:
+    radial-gradient(#c45c66 2px, transparent 2px),
+    radial-gradient(#4aa9a4 2px, transparent 2px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-sheen,
+  [data-lilyco-motion] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

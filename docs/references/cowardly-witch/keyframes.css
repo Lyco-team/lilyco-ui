@@ -1,0 +1,682 @@
+/* ==========================================================================
+ * Cowardly Witch (https://cowardly-witch.netlify.app/) — All 114 @keyframes
+ * Original author: yui540 (yui540.graphics)
+ * Extracted via ego-browser as lilyco-ui motion reference
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 00-primitives (11 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes fadein  { 
+  from { opacity:0}
+  to { opacity:1 }
+}
+
+@keyframes fadeout  { 
+  from { opacity:1}
+  to { opacity:0 }
+}
+
+@keyframes turn1  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(1turn) }
+}
+
+@keyframes -turn1  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(-1turn) }
+}
+
+@keyframes slide-right  { 
+  from { transform:translateX(-100%)}
+  to { transform:translateX(0) }
+}
+
+@keyframes slide-left  { 
+  from { transform:translateX(100%)}
+  to { transform:translateX(0) }
+}
+
+@keyframes slide-top  { 
+  from { transform:translateY(100%)}
+  to { transform:translateY(0) }
+}
+
+@keyframes slide-bottom  { 
+  from { transform:translateY(-100%)}
+  to { transform:translateY(0) }
+}
+
+@keyframes width0-100per  { 
+  from { width:0}
+  to { width:100% }
+}
+
+@keyframes height0-100per  { 
+  from { height:0}
+  to { height:100% }
+}
+
+@keyframes scale0-1  { 
+  from { transform:scale(0)}
+  to { transform:scale(1) }
+}
+
+/* --------------------------------------------------------------------------
+ * 01-global-effects (5 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes effect-1__scale  { 
+  from { transform:scale(0)}
+  to { transform:scale(1) }
+}
+
+@keyframes effect-2__slide  { 
+  from { transform:translateY(100%)}
+  to { transform:translateY(-100%) }
+}
+
+@keyframes effect-3__show-circle  { 
+  from { transform:scale(0.8)}
+  to { transform:scale(1) }
+}
+
+@keyframes effect-3__show-line-1  { 
+  from { transform:translateX(100%)}
+  to { transform:translateX(-100%) }
+}
+
+@keyframes effect-3__show-line-2  { 
+  from { transform:translateX(-100%)}
+  to { transform:translateX(100%) }
+}
+
+/* --------------------------------------------------------------------------
+ * 02-version-view (6 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-view__show-frame-1  { 
+  from { transform:translate(-30px,-30px); opacity:0}
+  to { transform:translate(0,0); opacity:1 }
+}
+
+@keyframes version-view__show-frame-2  { 
+  from { transform:translate(30px,-30px); opacity:0}
+  to { transform:translate(0,0); opacity:1 }
+}
+
+@keyframes version-view__show-frame-3  { 
+  from { transform:translate(-30px,30px); opacity:0}
+  to { transform:translate(0,0); opacity:1 }
+}
+
+@keyframes version-view__show-frame-4  { 
+  from { transform:translate(30px,30px); opacity:0}
+  to { transform:translate(0,0); opacity:1 }
+}
+
+@keyframes version-view__show-text-1  { 
+  0 { transform:translate(-100%,0)}
+  50% { transform:translate(0,0)}
+  100% { transform:translate(0,100%) }
+}
+
+@keyframes version-view__show-text-2  { 
+  0% { transform:translate(100%,0)}
+  50% { transform:translate(0,0)}
+  100% { transform:translate(0,-100%) }
+}
+
+/* --------------------------------------------------------------------------
+ * 03-prologue (8 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes prologue__bg  { 
+  from { transform:translateX(100px) rotate(20deg); opacity:0}
+  to { transform:translateX(0) rotate(20deg); opacity:1 }
+}
+
+@keyframes prologue__bloom-flower  { 
+  0% { transform:scale(0); opacity:0}
+  50% { transform:scale(2); opacity:1}
+  100% { transform:scale(1); opacity:1 }
+}
+
+@keyframes prologue__show-search-btn  { 
+  from { transform:translateX(-10px); opacity:0}
+  to { transform:translateX(0); opacity:1 }
+}
+
+@keyframes prologue__turn-search-wrapper  { 
+  0 { transform:rotate(0)}
+  60% { transform:rotate(-370deg)}
+  100% { transform:rotate(-360deg) }
+}
+
+@keyframes prologue__scale-box  { 
+  0% { transform:scale(0)}
+  60% { transform:scale(1.05)}
+  100% { transform:scale(1) }
+}
+
+@keyframes prologue__input-word  { 
+  0% { transform:translateY(-100%); opacity:0}
+  50% { transform:translateY(10px); opacity:1}
+  100% { transform:translateY(0); opacity:1 }
+}
+
+@keyframes prologue__input-word__sp  { 
+  0% { transform:translateY(-100%); opacity:0}
+  50% { transform:translateY(4px); opacity:1}
+  100% { transform:translateY(0); opacity:1 }
+}
+
+@keyframes prologue__end  { 
+  from { transform:scale(0) rotate(0)}
+  to { transform:scale(1) rotate(-90deg) }
+}
+
+/* --------------------------------------------------------------------------
+ * 04-version-1 (9 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-1__fail-bg  { 
+  0 { transform:translateY(-100%); border-bottom-right-radius:50%; border-bottom-left-radius:50%}
+  50% { transform:translateY(0)}
+  100% { transform:translateY(0); border-bottom-right-radius:0; border-bottom-left-radius:0 }
+}
+
+@keyframes version-1__fail-bg__sp  { 
+  0% { transform:translateY(-100%); border-bottom-right-radius:20%; border-bottom-left-radius:20%}
+  50% { transform:translateY(0)}
+  100% { transform:translateY(0); border-bottom-right-radius:0; border-bottom-left-radius:0 }
+}
+
+@keyframes version-1__show-bg-img  { 
+  from { transform:scale(1.1); opacity:0}
+  to { transform:scale(1); opacity:1 }
+}
+
+@keyframes version-1__show-silhouette  { 
+  from { transform:translateY(10px); opacity:0}
+  to { transform:translateY(0); opacity:1 }
+}
+
+@keyframes version-1__rotate-stage  { 
+  0% { transform:rotate(0)}
+  50% { transform:rotate(-190deg)}
+  100% { transform:rotate(-180deg) }
+}
+
+@keyframes version-1__slide-line  { 
+  0% { transform:translate(-100%)}
+  15% { transform:translate(-5%)}
+  100% { transform:translate(0) }
+}
+
+@keyframes version-1__show-label-2  { 
+  0% { transform:translateX(-30%); opacity:0}
+  50% { transform:translateX(0); opacity:1}
+  80% { transform:translateX(-2%); opacity:1}
+  100% { transform:translateX(0); opacity:1 }
+}
+
+@keyframes version-1__show-word  { 
+  0% { transform:scale(2); opacity:0}
+  40% { transform:scale(0.8); opacity:1}
+  100% { transform:scale(1); opacity:1 }
+}
+
+@keyframes version-1__end  { 
+  from { transform:scale(0) rotate(0)}
+  to { transform:scale(1) rotate(270deg) }
+}
+
+/* --------------------------------------------------------------------------
+ * 05-version-2 (5 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-2__bg  { 
+  from { transform:scale(0)}
+  to { transform:scale(1) }
+}
+
+@keyframes version-2__fail-ball  { 
+  0% { transform:scale(5); opacity:0}
+  40% { transform:scale(1); opacity:1}
+  70% { transform:scale(1.1); opacity:1}
+  100% { transform:scale(1); opacity:1 }
+}
+
+@keyframes version-2__rotate-bar  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(180deg) }
+}
+
+@keyframes version-2__light  { 
+  from { transform:translateY(-100%)}
+  to { transform:translateY(100%) }
+}
+
+@keyframes version-2__height-line  { 
+  from { height:20px; top:calc(50% - 10px)}
+  to { height:100%; top:0 }
+}
+
+/* --------------------------------------------------------------------------
+ * 06-version-3 (19 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-3__show-block-1  { 
+  from { transform:translateX(-50vw)}
+  to { transform:translateX(0) }
+}
+
+@keyframes version-3__show-block-2  { 
+  from { transform:translateX(50vw)}
+  to { transform:translateX(0) }
+}
+
+@keyframes version-3__rotate-block  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(-180deg) }
+}
+
+@keyframes version-3__open-box  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(-140deg) }
+}
+
+@keyframes version-3__close-box  { 
+  from { transform:rotate(-140deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes version-3__box-effect  { 
+  from { transform:scale(1)}
+  to { transform:scale(1.2) }
+}
+
+@keyframes version-3__up-ball  { 
+  from { transform:translateY(0)}
+  to { transform:translateY(-50vh) }
+}
+
+@keyframes version-3__down-ball  { 
+  from { transform:translateY(-50vh)}
+  to { transform:translateY(0) }
+}
+
+@keyframes version-3__scale-bg  { 
+  from { top:50%; left:50%; width:0; height:0; border-width:0}
+  to { top:0; left:0; width:100%; height:100%; border-width:10px }
+}
+
+@keyframes version-3__stage-1-end  { 
+  from { transform:translateY(0)}
+  to { transform:translateY(calc(100% + 25vw)) }
+}
+
+@keyframes version-3__fly-ball  { 
+  from { transform:translateY(calc(50vh + 25px))}
+  to { transform:translateY(0) }
+}
+
+@keyframes version-3__blast-ball  { 
+  0% { transform:scale(1)}
+  30% { transform:scale(0)}
+  60% { transform:scale(3)}
+  100% { transform:scale(0) }
+}
+
+@keyframes version-3__show-stage-2-frame  { 
+  from { transform:scale(0) rotate(0)}
+  to { transform:scale(1) rotate(360deg) }
+}
+
+@keyframes version-3__slide-line-1  { 
+  0 { transform:translateX(-100%); width:calc(60vmin + ((100% - 60vmin) / 2))}
+  50% { transform:translateX(0); width:calc(60vmin + ((100% - 60vmin) / 2))}
+  100% { transform:translateX(0); width:60vmin }
+}
+
+@keyframes version-3__slide-line-2  { 
+  0% { transform:translateX(100%); width:calc(60vmin + ((100% - 60vmin) / 2))}
+  50% { transform:translateX(0); width:calc(60vmin + ((100% - 60vmin) / 2))}
+  100% { transform:translateX(0); width:60vmin }
+}
+
+@keyframes version-3__rotate-bg  { 
+  from { transform:rotate(-90deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes version-3__rotate-char  { 
+  from { transform:rotate(90deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes verison-3__show-mazitenshi  { 
+  from { opacity:0; transform:scale(3)}
+  to { opacity:1; transform:scale(1) }
+}
+
+@keyframes verison-3__hidden-mazitenshi  { 
+  from { opacity:1; transform:scale(1)}
+  to { opacity:0; transform:scale(0.4) }
+}
+
+/* --------------------------------------------------------------------------
+ * 07-version-4 (12 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-4__rotate-bg-1  { 
+  from { transform:rotate(90deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes version-4__rotate-bg-2  { 
+  from { transform:rotate(-90deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes version-4__move-block-1  { 
+  from { transform:translate(-100%,-100%)}
+  to { transform:translate(0,0) }
+}
+
+@keyframes version-4__move-block-2  { 
+  from { transform:translate(100%,-100%)}
+  to { transform:translate(0,0) }
+}
+
+@keyframes version-4__move-block-3  { 
+  from { transform:translate(-100%,100%)}
+  to { transform:translate(0,0) }
+}
+
+@keyframes version-4__move-block-4  { 
+  from { transform:translate(100%,100%)}
+  to { transform:translate(0,0) }
+}
+
+@keyframes version-4__move-char-1  { 
+  from { transform:translateX(0)}
+  to { transform:translateX(-50vmin) }
+}
+
+@keyframes version-4__move-char-2  { 
+  from { transform:translateX(-50vmin)}
+  to { transform:translateX(-100vmin) }
+}
+
+@keyframes version-4__show-star  { 
+  from { transform:translateX(calc(50vw + 4vmin))}
+  to { transform:translateX(0) }
+}
+
+@keyframes version-4__hidden-star  { 
+  from { transform:translateX(0)}
+  to { transform:translateX(calc(-50vw + -4vmin)) }
+}
+
+@keyframes version-4__stage-1-end  { 
+  from { transform:translateX(calc(100vw + 12.5vh))}
+  to { transform:translateX(0) }
+}
+
+@keyframes version-4__turn-bar  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(180deg) }
+}
+
+/* --------------------------------------------------------------------------
+ * 08-version-5 (13 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-5__fail-paint  { 
+  0% { transform:translateY(-100vh)}
+  35% { transform:translateY(0)}
+  70% { transform:translateY(-3vh)}
+  100% { transform:translateY(0) }
+}
+
+@keyframes version-5__bound-1  { 
+  0% { transform:translateY(-100vh)}
+  35% { transform:translateY(0)}
+  70% { transform:translateY(-3vh)}
+  100% { transform:translateY(0) }
+}
+
+@keyframes version-5__bound-2  { 
+  0% { transform:translateY(100vh)}
+  35% { transform:translateY(0)}
+  70% { transform:translateY(3vh)}
+  100% { transform:translateY(0) }
+}
+
+@keyframes version-5__bound-3  { 
+  0% { transform:translateX(-100vw)}
+  35% { transform:translateX(0)}
+  70% { transform:translateX(-3vw)}
+  100% { transform:translateX(0) }
+}
+
+@keyframes version-5__bound-4  { 
+  0% { transform:translateX(100vw)}
+  35% { transform:translateX(0)}
+  70% { transform:translateX(3vw)}
+  100% { transform:translateX(0) }
+}
+
+@keyframes version-5__color-1  { 
+  from { background-color:#c7d35e}
+  to { background-color:#f2c047 }
+}
+
+@keyframes version-5__color-2  { 
+  from { background-color:#f2c047}
+  to { background-color:#df7d81 }
+}
+
+@keyframes version-5__color-3  { 
+  from { background-color:#df7d81}
+  to { background-color:#8fcdda }
+}
+
+@keyframes version-5__color-4  { 
+  from { background-color:#8fcdda}
+  to { background-color:#b980ae }
+}
+
+@keyframes version-5__move-1  { 
+  from { transform:translateX(100vw)}
+  to { transform:translateX(0) }
+}
+
+@keyframes version-5__move-2  { 
+  from { transform:translateX(0)}
+  to { transform:translateX(-100vw) }
+}
+
+@keyframes version-5__move-3  { 
+  from { transform:translateX(-100vw)}
+  to { transform:translateX(-200vw) }
+}
+
+@keyframes version-5__jump-eriri  { 
+  0 { transform:translateY(100%)}
+  50% { transform:translateY(-10%)}
+  100% { transform:translateY(0) }
+}
+
+/* --------------------------------------------------------------------------
+ * 09-version-6 (11 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes version-6__show-shutter  { 
+  from { transform:rotate(-90deg)}
+  to { transform:rotate(0) }
+}
+
+@keyframes version-6__hidden-shutter  { 
+  from { transform:rotate(0)}
+  to { transform:rotate(90deg) }
+}
+
+@keyframes version-6__slide-char-1  { 
+  from { opacity:0; transform:translateX(-400px)}
+  to { opacity:.3; transform:translateX(0) }
+}
+
+@keyframes version-6__slide-char-2  { 
+  from { opacity:0; transform:translateY(-400px)}
+  to { opacity:.3; transform:translateY(0) }
+}
+
+@keyframes version-6__slide-char-3  { 
+  from { opacity:0; transform:translateX(400px)}
+  to { opacity:.3; transform:translateX(0) }
+}
+
+@keyframes version-6__slide-char-4  { 
+  from { opacity:0; transform:translateY(400px)}
+  to { opacity:.3; transform:translateY(0) }
+}
+
+@keyframes version-6__show-char  { 
+  from { transform:scale(3); opacity:0}
+  to { transform:scale(1); opacity:1 }
+}
+
+@keyframes version-6__down-shutter-1  { 
+  from { transform:translateY(-100%) rotate(30deg); transform-origin:right bottom}
+  to { transform:translateY(0) rotate(0); transform-origin:right bottom }
+}
+
+@keyframes version-6__hidden-shutter-1  { 
+  from { transform:translateY(0) rotate(0); transform-origin:right top}
+  to { transform:translateY(100%) rotate(-30deg); transform-origin:right top }
+}
+
+@keyframes version-6__down-shutter-2  { 
+  from { transform:translateY(-100%) rotate(-30deg); transform-origin:left bottom}
+  to { transform:translateY(0) rotate(0); transform-origin:left bottom }
+}
+
+@keyframes version-6__hidden-shutter-2  { 
+  from { transform:translateY(0) rotate(0); transform-origin:left top}
+  to { transform:translateY(100%) rotate(30deg); transform-origin:left top }
+}
+
+/* --------------------------------------------------------------------------
+ * 10-last-chapter (3 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes last-chapter__show-frame  { 
+  from { transform:scale(1.5); opacity:0}
+  to { transform:scale(1); opacity:1 }
+}
+
+@keyframes last-chapter__show-logo  { 
+  0 { transform:scale(0)}
+  40% { transform:scale(1.1)}
+  60% { transform:scale(1)}
+  80% { transform:scale(1.03)}
+  100% { transform:scale(1) }
+}
+
+@keyframes last-chapter__show-decoration  { 
+  0% { transform:translateY(-100%)}
+  40% { transform:translateY(0)}
+  60% { transform:translateY(-5%)}
+  80% { transform:translateY(-3%)}
+  100% { transform:translateY(-5%) }
+}
+
+/* --------------------------------------------------------------------------
+ * 11-menu (5 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes menu__rotate-icon  { 
+  from { transform:rotateY(0)}
+  to { transform:rotateY(-360deg) }
+}
+
+@keyframes menu__close  { 
+  from { transform:translateY(0)}
+  to { transform:translateY(-100%) }
+}
+
+@keyframes menu__show-space-bg  { 
+  0% { transform:translateY(-100%)}
+  20% { transform:translateY(0)}
+  40% { transform:translateY(-5%)}
+  60% { transform:translateY(0)}
+  80% { transform:translateY(-2.5%)}
+  100% { transform:translateY(0) }
+}
+
+@keyframes menu__show-nav  { 
+  0% { transform:translateX(100%)}
+  20% { transform:translateX(0)}
+  40% { transform:translateX(5%)}
+  60% { transform:translateX(0)}
+  80% { transform:translateX(2.5%)}
+  100% { transform:translateX(0) }
+}
+
+@keyframes menu__down-word  { 
+  0% { transform:translateY(-100%)}
+  20% { transform:translateY(0)}
+  40% { transform:translateY(-3%)}
+  60% { transform:translateY(0)}
+  80% { transform:translateY(-1.5%)}
+  100% { transform:translateY(0) }
+}
+
+/* --------------------------------------------------------------------------
+ * 12-pages (7 keyframes)
+ * -------------------------------------------------------------------------- */
+
+@keyframes profile-page__jump  { 
+  0% { transform:scale(0)}
+  50% { transform:scale(1.2)}
+  100% { transform:scale(1) }
+}
+
+@keyframes page__show-frame  { 
+  from { transform:scale(1.1); opacity:0}
+  to { transform:scale(1); opacity:1 }
+}
+
+@keyframes page__show-title  { 
+  from { transform:translateX(-5%); opacity:0}
+  to { transform:translateX(0); opacity:1 }
+}
+
+@keyframes page__show-project  { 
+  from { transform:translateX(5%); opacity:0}
+  to { transform:translateX(0); opacity:1 }
+}
+
+@keyframes page__show-sub-title  { 
+  from { transform:translateY(30%); opacity:0}
+  to { transform:translateY(0); opacity:1 }
+}
+
+@keyframes page__down-decoration  { 
+  0% { transform:translateY(-100%)}
+  20% { transform:translateY(0)}
+  40% { transform:translateY(-3%)}
+  60% { transform:translateY(0)}
+  80% { transform:translateY(-1.5%)}
+  100% { transform:translateY(0) }
+}
+
+@keyframes page__rotate-decoration  { 
+  from { transform:rotateY(0)}
+  to { transform:rotateY(-360deg) }
+}
+

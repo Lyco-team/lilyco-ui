@@ -1,7 +1,10 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: {
+    index: "src/index.ts",
+    "cowardly-witch": "src/components/cowardly-witch/index.ts",
+  },
   outDir: "dist-lib",
   format: ["esm"],
   dts: true,

@@ -1,0 +1,29 @@
+export interface VersionViewProps {
+  version: "1" | "2" | "3" | "4" | "5" | "6";
+}
+
+export function VersionView({ version }: VersionViewProps) {
+  return (
+    <div className="version-view">
+      <div className="version-view__bg" />
+      <div className="version-view__frame">
+        <div />
+        <div />
+        <div />
+        <div />
+      </div>
+      <div className="version-view__rect">
+        <div />
+        <div />
+        <div />
+        <div />
+      </div>
+      <div className="version-view__body">
+        <div className={`version-view__text version-view__text_type_${version}`}>
+          <div />
+        </div>
+        <div className={`version-view__label version-view__label_type_${version}`} />
+      </div>
+    </div>
+  );
+}
