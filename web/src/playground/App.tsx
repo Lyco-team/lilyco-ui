@@ -11,18 +11,51 @@ import {
   Sun,
   Table2,
   Terminal,
+  Wand2,
 } from "lucide-react";
 import {
+  CowardlyWitchShowcase,
+  CrossFlashBurst,
   EntitlementMatrix,
+  LightBeamStage,
+  MagicBoxStage,
   MetallicPassCard,
+  PaintBounceStage,
+  QuadrantCollideStage,
+  RadialFillButton,
+  RadialSparkBurst,
   ResponsiveCheckoutModal,
+  RingRippleBurst,
+  ShutterWipe,
+  SplitShutterStage,
+  StitchedFrame,
+  ViewfinderReveal,
   type PassCardTier,
 } from "../index";
+import { CowardlyWitchExact } from "../components/cowardly-witch";
 import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
 import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
+import cowardlyWitchSource from "../components/motion/CowardlyWitchShowcase.tsx?raw";
 
-type DemoId = "pass-card" | "checkout-modal" | "entitlement-matrix";
+type DemoId =
+  | "pass-card"
+  | "checkout-modal"
+  | "entitlement-matrix"
+  | "cowardly-witch";
+type WitchAtomPreview =
+  | "exact"
+  | "full"
+  | "effects-123"
+  | "viewfinder"
+  | "v2-beam"
+  | "v3-box"
+  | "v4-quad"
+  | "v5-paint"
+  | "v6-split"
+  | "shutter"
+  | "radial-btn"
+  | "stitched";
 type CodeTab = "usage" | "source" | "install";
 
 const TIERS: { id: PassCardTier; label: string; dot: string }[] = [
@@ -57,6 +90,13 @@ export function PlaygroundApp() {
   const [col1, setCol1] = useState("Plus 会员");
   const [col2, setCol2] = useState("Pro 会员");
   const [col3, setCol3] = useState("Ultra 会员");
+
+  // Live Cowardly Witch Motion Replica props
+  const [witchMode, setWitchMode] = useState<WitchAtomPreview>("exact");
+  const [witchAutoAdvance, setWitchAutoAdvance] = useState(true);
+  const [witchTitle, setWitchTitle] = useState("臆病な魔女 × lilyco");
+  const [witchTagline, setWitchTagline] = useState("纯 CSS 编排动效 · 模块化可复用组件复刻");
+  const [atomReplay, setAtomReplay] = useState(0);
 
   function toggleTheme() {
     setDark((prev) => {
@@ -139,6 +179,39 @@ export function CheckoutExample() {
   );
 }`;
     }
+    if (demo === "cowardly-witch") {
+      if (witchMode === "exact") {
+        return `import {
+  CowardlyWitchExact,
+  // 也可按需单独引入 14 个 1:1 拆分组件：
+  // Prologue, VersionView, Effect1, Effect2, Effect3,
+  // Version1, Version2, Version3, Version4, Version5, Version6,
+  // ExactMenu, LastChapter
+} from "@lyco-team/lilyco-ui/cowardly-witch";
+import "@lyco-team/lilyco-ui/cowardly-witch.css";
+
+export function ExactMotionDemo() {
+  return <CowardlyWitchExact autoAdvance={${witchAutoAdvance}} />;
+}`;
+      }
+      return `import {
+  CowardlyWitchShowcase,
+  // 也可按需单独引入 17 个轻量动效原语（零 1.2MB 样式负担）：
+  // RingRippleBurst, RadialSparkBurst, CrossFlashBurst,
+  // ViewfinderReveal, RadialFillButton, ShutterWipe, StitchedFrame, PolkaDrawer
+} from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
+
+export function MotionDemo() {
+  return (
+    <CowardlyWitchShowcase
+      brandTitle="${witchTitle}"
+      brandTagline="${witchTagline}"
+      autoAdvance={${witchAutoAdvance}}
+    />
+  );
+}`;
+    }
     return `import { EntitlementMatrix } from "@lyco-team/lilyco-ui";
 
 export function MatrixExample() {
@@ -172,11 +245,16 @@ export function MatrixExample() {
     col1,
     col2,
     col3,
+    witchMode,
+    witchTitle,
+    witchTagline,
+    witchAutoAdvance,
   ]);
 
   const activeSource = useMemo(() => {
     if (demo === "pass-card") return metallicPassCardSource;
     if (demo === "checkout-modal") return responsiveCheckoutSource;
+    if (demo === "cowardly-witch") return cowardlyWitchSource;
     return entitlementMatrixSource;
   }, [demo]);
 
@@ -219,7 +297,7 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
               <div className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                 <span>@lyco-team/lilyco-ui</span>
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-500">
-                  v0.1
+                  v0.2
                 </span>
               </div>
               <div className="hidden sm:block text-[11px] text-muted-foreground truncate">
@@ -257,6 +335,7 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
               { id: "pass-card", label: "3D 金属会员卡", icon: CreditCard },
               { id: "checkout-modal", label: "响应式买卡收银台", icon: Layers },
               { id: "entitlement-matrix", label: "自适应权益矩阵", icon: Table2 },
+              { id: "cowardly-witch", label: "魔女 1:1 复刻 + 拆解组件", icon: Wand2 },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const active = demo === id;
@@ -276,7 +355,10 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
               </button>
             );
           })}
-          <a href="?guide=moji" className="inline-flex min-h-11 items-center rounded-lg border bg-card px-3 text-sm hover:bg-accent">
+          <a
+            href="?guide=moji"
+            className="inline-flex min-h-10 items-center rounded-lg border bg-card px-3 text-xs sm:text-sm font-medium hover:bg-accent"
+          >
             墨页设计规范 ↗
           </a>
         </div>
@@ -351,6 +433,126 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
                 />
               </div>
             )}
+
+            {demo === "cowardly-witch" && (
+              <div className="w-full pt-8">
+                {witchMode === "exact" && (
+                  <CowardlyWitchExact autoAdvance={witchAutoAdvance} />
+                )}
+                {witchMode === "full" && (
+                  <CowardlyWitchShowcase
+                    brandTitle={witchTitle}
+                    brandTagline={witchTagline}
+                    autoAdvance={witchAutoAdvance}
+                  />
+                )}
+                {witchMode === "effects-123" && (
+                  <div
+                    key={atomReplay}
+                    className="relative grid h-[420px] w-full grid-cols-3 overflow-hidden rounded-2xl border bg-[#283c5f]"
+                  >
+                    <div className="relative flex flex-col items-center justify-center border-r border-white/10">
+                      <RingRippleBurst color1="#faf7d9" color2="#283c5f" size={140} loop />
+                      <span className="mt-3 font-mono text-[11px] text-[#faf7d9]">
+                        Effect 1 · RingRippleBurst
+                      </span>
+                    </div>
+                    <div className="relative flex flex-col items-center justify-center border-r border-white/10">
+                      <RadialSparkBurst color="#f2c047" size={140} loop />
+                      <span className="mt-3 font-mono text-[11px] text-[#faf7d9]">
+                        Effect 2 · RadialSparkBurst
+                      </span>
+                    </div>
+                    <div className="relative flex flex-col items-center justify-center overflow-hidden">
+                      <CrossFlashBurst color="#4aa9a4" loop />
+                      <span className="relative z-10 mt-28 font-mono text-[11px] text-[#faf7d9]">
+                        Effect 3 · CrossFlashBurst
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {witchMode === "viewfinder" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <ViewfinderReveal
+                      title="LILYCO UI"
+                      subtitle="VIEWFINDER REVEAL PRIMITIVE"
+                    />
+                  </div>
+                )}
+                {witchMode === "v2-beam" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <LightBeamStage />
+                  </div>
+                )}
+                {witchMode === "v3-box" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <MagicBoxStage />
+                  </div>
+                )}
+                {witchMode === "v4-quad" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <QuadrantCollideStage />
+                  </div>
+                )}
+                {witchMode === "v5-paint" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <PaintBounceStage />
+                  </div>
+                )}
+                {witchMode === "v6-split" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <SplitShutterStage />
+                  </div>
+                )}
+                {witchMode === "shutter" && (
+                  <div key={atomReplay} className="h-[420px] w-full overflow-hidden rounded-2xl border">
+                    <ShutterWipe strips={4} direction="vertical">
+                      <div className="flex h-full w-full items-center justify-center bg-[#283c5f] font-mono text-lg font-bold tracking-widest text-[#faf7d9]">
+                        SHUTTER WIPE REVEALED
+                      </div>
+                    </ShutterWipe>
+                  </div>
+                )}
+                {witchMode === "radial-btn" && (
+                  <div className="flex h-[320px] flex-wrap items-center justify-center gap-4 rounded-2xl border bg-[#283c5f] p-6">
+                    <RadialFillButton variant="pill" fillColor="#4aa9a4">
+                      中心扩散主按钮
+                    </RadialFillButton>
+                    <RadialFillButton variant="pill" fillColor="#c45c66">
+                      珊瑚强调色
+                    </RadialFillButton>
+                    <RadialFillButton
+                      variant="circle"
+                      fillColor="#c3ce5f"
+                      icon={<Sparkles className="h-4 w-4" />}
+                    />
+                    <RadialFillButton
+                      variant="square"
+                      fillColor="#4aa9a4"
+                      icon={<Wand2 className="h-5 w-5" />}
+                    />
+                  </div>
+                )}
+                {witchMode === "stitched" && (
+                  <div key={atomReplay} className="h-[380px] w-full overflow-hidden rounded-2xl border bg-[#283c5f]">
+                    <StitchedFrame
+                      borderColor="#faf7d9"
+                      topBarColor="#c45c66"
+                      bottomBarColor="#c3ce5f"
+                      rounded
+                      ornaments={[
+                        { id: "s1", left: "18%", length: 90, kind: "star" },
+                        { id: "s2", left: "80%", length: 120, kind: "moon" },
+                      ]}
+                    >
+                      <div className="flex h-full items-center justify-center text-sm font-bold tracking-widest text-[#faf7d9]">
+                        STITCHED FRAME + HANGING ORNAMENTS
+                      </div>
+                    </StitchedFrame>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Live Code Export Panel */}
@@ -406,7 +608,7 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
             </div>
           </div>
 
-          {demo !== "entitlement-matrix" ? (
+          {demo === "pass-card" || demo === "checkout-modal" ? (
             <div className="space-y-3.5">
               {/* Tier Palette Picker */}
               <div className="space-y-1.5">
@@ -502,6 +704,84 @@ npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
                   <span>紧凑模式 (`compact`)</span>
                 </label>
               </div>
+            </div>
+          ) : demo === "cowardly-witch" ? (
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <span className="text-xs text-muted-foreground">预览模式（整站复刻 / 原子拆解）</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(
+                    [
+                      { id: "exact", label: "1:1 原版精确复刻 (14 组件)" },
+                      { id: "full", label: "商业化抽象版 (9 章)" },
+                      { id: "effects-123", label: "Effect 1/2/3 特效原语" },
+                      { id: "viewfinder", label: "ViewfinderReveal" },
+                      { id: "v2-beam", label: "V2 LightBeam (2段)" },
+                      { id: "v3-box", label: "V3 MagicBox (2段)" },
+                      { id: "v4-quad", label: "V4 Quadrant (2段)" },
+                      { id: "v5-paint", label: "V5 PaintBounce (2段)" },
+                      { id: "v6-split", label: "V6 SplitShutter" },
+                      { id: "shutter", label: "ShutterWipe" },
+                      { id: "radial-btn", label: "RadialFillButton" },
+                      { id: "stitched", label: "StitchedFrame" },
+                    ] as const
+                  ).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setWitchMode(item.id);
+                        setAtomReplay((n) => n + 1);
+                      }}
+                      className={`min-h-9 cursor-pointer rounded-lg border px-2.5 text-xs font-medium transition ${
+                        witchMode === item.id
+                          ? "border-emerald-500 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                          : "bg-background text-muted-foreground hover:bg-accent"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {witchMode === "full" ? (
+                <>
+                  <label className="block space-y-1 text-xs">
+                    <span className="text-muted-foreground">终章主标题</span>
+                    <input
+                      value={witchTitle}
+                      onChange={(e) => setWitchTitle(e.target.value)}
+                      className="w-full min-h-10 rounded-lg border bg-background px-3 text-sm"
+                    />
+                  </label>
+                  <label className="block space-y-1 text-xs">
+                    <span className="text-muted-foreground">终章副标题</span>
+                    <input
+                      value={witchTagline}
+                      onChange={(e) => setWitchTagline(e.target.value)}
+                      className="w-full min-h-10 rounded-lg border bg-background px-3 text-sm"
+                    />
+                  </label>
+                  <label className="flex items-center gap-2 text-xs cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={witchAutoAdvance}
+                      onChange={(e) => setWitchAutoAdvance(e.target.checked)}
+                      className="h-4 w-4 accent-emerald-600"
+                    />
+                    <span>纯 CSS onAnimationEnd 自动推进章节</span>
+                  </label>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAtomReplay((n) => n + 1)}
+                  className="w-full min-h-10 cursor-pointer rounded-lg bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-500"
+                >
+                  重播当前原子组件动效
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-3">
