@@ -1,3 +1,6 @@
+import { IrisScene, type IrisTone } from "../iris/IrisScene";
+import { PortalLink, RouteSignal } from "../iris/RouteSignal";
+import "../iris/iris.css";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -26,8 +29,12 @@ const palette = [
 ];
 const sections = ["example", "tokens", "layout", "review"];
 // The build checks the two TOML dictionaries for matching keys and array lengths.
-type Copy = PreferenceLabels &
-  Record<
+type Copy = PreferenceLabels & {
+  scene: string;
+  tones: string[];
+  opening: string;
+  offline: string;
+} & Record<
     | "sections"
     | "states"
     | "titles"
@@ -189,6 +196,7 @@ function SearchExample({ t }: { t: Copy }) {
 }
 export function MojiGuide() {
   const state = usePreferences();
+  const [tone, setTone] = useState<IrisTone>("dusk");
   const t = __GUIDE__[state.language];
   useEffect(() => {
     document.title = t.title + " · Lilyco UI";
@@ -196,10 +204,10 @@ export function MojiGuide() {
   return (
     <div data-lilyco-theme="moji" data-mode={state.mode} className="moji-guide">
       <nav aria-label={t.nav}>
-        <a href="./">
+        <PortalLink href="./">
           <ArrowLeft size={16} />
           {t.home}
-        </a>
+        </PortalLink>
         {sections.map((key, i) => (
           <a key={key} href={"#" + key}>
             0{i + 1}　{t.sections[i]}
@@ -213,6 +221,32 @@ export function MojiGuide() {
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
         </header>
+        <RouteSignal loading={t.opening} slow={t.offline} />
+        <section aria-label={t.scene}>
+          <h2>{t.scene}</h2>
+          <div
+            style={{
+              background: "#1b274c",
+              borderRadius: 20,
+              marginBottom: 12,
+            }}
+          >
+            <div style={{ maxWidth: 430, margin: "auto" }}>
+              <IrisScene tone={tone} />
+            </div>
+          </div>
+          <div className="m-options" role="group" aria-label={t.scene}>
+            {(["dusk", "tide", "rose"] as const).map((key, i) => (
+              <button
+                key={key}
+                aria-pressed={tone === key}
+                onClick={() => setTone(key)}
+              >
+                {t.tones[i]}
+              </button>
+            ))}
+          </div>
+        </section>
         <SearchExample t={t} />
         <section id="tokens">
           <h2>02　{t.sections[1]}</h2>

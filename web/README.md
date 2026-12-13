@@ -16,3 +16,15 @@
 bun install
 npm run typecheck
 ```
+
+## Iris 星夜与转场
+
+引入 `@lyco-team/lilyco-ui/iris.css`。页面放置一份 RouteSignal，在跨页面链接上使用 PortalLink，普通锚点和单页应用内部路由保留原链接。加载提示不阻塞原生导航，4 秒提示网络较慢，16 秒自动收起。按 Esc 或从后退缓存恢复会清除提示。中键和组合键不触发当前页的等待状态。
+
+```tsx
+<IrisScene tone="dusk" />
+<RouteSignal loading={t.opening} slow={t.slow} />
+<PortalLink href="/account/">{t.account}</PortalLink>
+```
+
+插画为装饰性 SVG，容器决定尺寸。dusk、tide、rose 仅切换天空色，不改变正文对比度。减少动态效果时直接显示静态天空与加载提示。可在设计指南的星夜示例切换三套主题。
