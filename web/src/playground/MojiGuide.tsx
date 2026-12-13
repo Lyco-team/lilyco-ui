@@ -16,6 +16,7 @@ import {
   usePreferences,
   type PreferenceLabels,
 } from "../preferences";
+import { QuickstartTutorial } from "./QuickstartTutorial";
 import "./moji.css";
 
 const palette = [
@@ -29,7 +30,7 @@ const palette = [
   "muted",
   "text",
 ];
-const sections = ["example", "tokens", "layout", "review"];
+const sections = ["quickstart", "example", "tokens", "layout", "review"];
 // The build checks the two TOML dictionaries for matching keys and array lengths.
 type Copy = PreferenceLabels & {
   scene: string;
@@ -39,6 +40,11 @@ type Copy = PreferenceLabels & {
   tones: string[];
   opening: string;
   offline: string;
+  qs_intro: string;
+  qs_steps: string[];
+  qs_recipes: string[];
+  copy: string;
+  copied: string;
 } & Record<
     | "sections"
     | "states"
@@ -100,7 +106,7 @@ function SearchExample({ t }: { t: Copy }) {
   }
   return (
     <section id="example">
-      <h2>01　{t.sections[0]}</h2>
+      <h2>01　{t.sections[1]}</h2>
       <p>{t.hint}</p>
       <div className="m-options" role="group" aria-label={t.preview}>
         {t.states.map((item, i) => (
@@ -216,7 +222,7 @@ export function MojiGuide() {
         </PortalLink>
         {sections.map((key, i) => (
           <a key={key} href={"#" + key}>
-            0{i + 1}　{t.sections[i]}
+            0{i}　{t.sections[i]}
           </a>
         ))}
       </nav>
@@ -228,6 +234,15 @@ export function MojiGuide() {
           <p>{t.intro}</p>
         </header>
         <RouteSignal loading={t.opening} slow={t.offline} />
+        <QuickstartTutorial
+          lang={state.language}
+          heading={t.sections[0]}
+          intro={t.qs_intro}
+          stepLabels={t.qs_steps}
+          recipeLabels={t.qs_recipes}
+          copyLabel={t.copy}
+          copiedLabel={t.copied}
+        />
         <section aria-label={t.scene}>
           <h2>{t.scene}</h2>
           <div
@@ -284,7 +299,7 @@ export function MojiGuide() {
         </section>
         <SearchExample t={t} />
         <section id="tokens">
-          <h2>02　{t.sections[1]}</h2>
+          <h2>02　{t.sections[2]}</h2>
           <p>
             <code>data-lilyco-theme="moji"</code> · {t.tokens}
           </p>
@@ -297,7 +312,7 @@ export function MojiGuide() {
           ))}
         </section>
         <section id="layout">
-          <h2>03　{t.sections[2]}</h2>
+          <h2>03　{t.sections[3]}</h2>
           <p>{t.layout}</p>
           <div className="m-type">
             <strong>{t.samples[0]}</strong>28 px · {t.roles[0]}
@@ -310,7 +325,7 @@ export function MojiGuide() {
           </div>
         </section>
         <section id="review">
-          <h2>04　{t.sections[3]}</h2>
+          <h2>04　{t.sections[4]}</h2>
           <ul>
             {t.checks.map((line) => (
               <li key={line}>{line}</li>
