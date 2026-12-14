@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
+    openui: "src/openui/index.ts",
   },
   outDir: "dist-lib",
   format: ["esm"],
@@ -16,5 +17,9 @@ export default defineConfig({
     "lucide-react",
     "react-parallax-tilt",
     "vaul",
+    "@openuidev/react-ui",
+    "@openuidev/react-lang",
+    "zod",
+    "zod/v4",
   ],
 });
