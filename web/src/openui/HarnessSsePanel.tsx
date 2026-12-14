@@ -11,6 +11,7 @@ import {
   Database,
   Loader2,
   Sparkles,
+  User,
   Wrench,
   XCircle,
 } from "lucide-react";
@@ -28,6 +29,15 @@ export interface HarnessToolCallItem {
   fields?: Array<{ label: string; value: string }>;
 }
 
+export interface HarnessHumanUsage {
+  chars: number;
+  tokens: number;
+  composeMs: number;
+  tokensPerSec: number;
+  charsPerMin?: number;
+  replyLatencyMs?: number;
+}
+
 export interface HarnessTurnUsage {
   engine?: string;
   model?: string;
@@ -39,6 +49,7 @@ export interface HarnessTurnUsage {
   totalTokens?: number;
   cacheHitPercent?: number;
   reasoningTokens?: number;
+  human?: HarnessHumanUsage;
 }
 
 export interface HarnessTurnUsagePanelProps {
@@ -85,6 +96,11 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
     usage.ttftMs !== undefined ? `${Math.round(usage.ttftMs)}ms` : "—";
 
   const route = [usage.engine, usage.model].filter(Boolean).join(" / ");
+  const human = usage.human;
+  const humanTokSec =
+    human && human.tokensPerSec > 0 ? `${human.tokensPerSec.toFixed(1)} tok/s` : null;
+  const humanComposeStr =
+    human !== undefined ? `${(human.composeMs / 1000).toFixed(1)}s` : null;
 
   return (
     <div className={`relative inline-block text-xs ${className}`}>
@@ -94,6 +110,15 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
         onClick={() => setOpen((v) => !v)}
         className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--moji-line,#e4e4e7)] bg-[var(--moji-inset,#f4f4f5)] px-3 py-1 font-mono text-[11px] text-[var(--moji-muted,#52525b)] transition hover:border-[var(--moji-text,#18181b)] hover:text-[var(--moji-text,#18181b)]"
       >
+        {human && humanTokSec && (
+          <>
+            <span className="inline-flex items-center gap-1 font-semibold text-sky-600 tabular-nums dark:text-sky-400">
+              <User className="h-3 w-3" />
+              {humanTokSec} · {humanComposeStr}
+            </span>
+            <span className="opacity-40">⇄</span>
+          </>
+        )}
         <span className="inline-flex items-center gap-1 font-semibold text-[var(--moji-text,#18181b)] tabular-nums">
           <Activity className="h-3 w-3 text-emerald-500" />
           {tokSec}
@@ -150,6 +175,24 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
             <dd className="text-right text-[var(--moji-text,#18181b)]">
               {ttftStr} / {elapsedStr}
             </dd>
+
+            {human && (
+              <>
+                <dt className="text-sky-600 dark:text-sky-400">Human Speed</dt>
+                <dd className="text-right font-semibold text-sky-600 dark:text-sky-400">
+                  {human.tokensPerSec.toFixed(1)} tok/s ({human.chars} 字 /{" "}
+                  {(human.composeMs / 1000).toFixed(1)}s)
+                </dd>
+                {human.replyLatencyMs !== undefined && (
+                  <>
+                    <dt className="text-[var(--moji-muted,#71717a)]">Human Think / Reply</dt>
+                    <dd className="text-right text-[var(--moji-text,#18181b)]">
+                      {(human.replyLatencyMs / 1000).toFixed(1)}s
+                    </dd>
+                  </>
+                )}
+              </>
+            )}
 
             {usage.inputTokens !== undefined && (
               <>
