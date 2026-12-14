@@ -45,6 +45,7 @@ export {
   HarnessToolCallTree,
   HarnessTurnUsagePanel,
   useHarnessSseStream,
+  type HarnessHumanUsage,
   type HarnessSseEventPayload,
   type HarnessSseTurnProps,
   type HarnessToolCallItem,
