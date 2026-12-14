@@ -1,6 +1,6 @@
 {
   "name": "@lyco-team/lilyco-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT OR Apache-2.0",
   "type": "module",
   "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
