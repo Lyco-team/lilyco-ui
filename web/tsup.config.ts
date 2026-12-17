@@ -2,6 +2,7 @@ import { defineConfig } from "tsup";
 
 export default defineConfig({
   entry: {
+    plans: "src/components/PlanTierCard.tsx",
     index: "src/index.ts",
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
     moonlight: "src/components/cowardly-witch/Moonlight.tsx",

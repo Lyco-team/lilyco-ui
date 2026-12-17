@@ -300,7 +300,7 @@ export function MatrixExample() {
   }, [demo, witchMode, activeExactMeta]);
 
   const installSnippet = `# React 19 项目，从本地打包文件安装（在 web 内执行 npm run build:lib 和 npm pack）
-npm install ./lyco-team-lilyco-ui-0.5.0.tgz lucide-react react-parallax-tilt vaul${demo==="openui"?" @openuidev/react-lang zod@4":""}
+npm install ./lyco-team-lilyco-ui-0.5.1.tgz lucide-react react-parallax-tilt vaul${demo==="openui"?" @openuidev/react-lang zod@4":""}
 ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight")?"# 仅需 moonlight.css，父容器设 position:relative 和明确高度。":"# 使用 Tailwind v4 时，在应用 CSS 中添加 @source \"../node_modules/@lyco-team/lilyco-ui/dist-lib\"。"}
 
 # 切到「使用代码 (TSX)」复制组件和对应 CSS 的导入代码。

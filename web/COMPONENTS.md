@@ -15,7 +15,7 @@ npm pack
 把生成的压缩包放入 React 19 项目根目录，执行以下命令。首次接入建议先使用本地包验证新入口。
 
 ```sh
-npm install ./lyco-team-lilyco-ui-0.5.0.tgz lucide-react react-parallax-tilt vaul
+npm install ./lyco-team-lilyco-ui-0.5.1.tgz lucide-react react-parallax-tilt vaul
 ```
 
 | 需要的内容 | 从哪里导入组件 | 样式 |
@@ -170,3 +170,25 @@ OpenUI 项目可额外安装 `@openuidev/react-lang` 和 `zod@4`。从 `@lyco-te
 运行 `npm run dev`，在终端给出的本地地址后追加 `?component=Version2` 或 `?component=MoonlightBeams`。选择组件后，右侧查看场景和边界，左侧复制「使用代码 (TSX)」。源码标签展示实现细节，涉及相对导入的组件需要同时保留依赖。
 
 在有 Chromium 的环境执行 `npm run check:showcase`。默认浏览器路径为 `/usr/bin/chromium`，可用环境变量 `CHROMIUM` 指向其他位置。
+
+## 套餐卡片
+
+在组件预览页打开 `?guide=plans`。同一应用的多个套餐放进一个 PlanTierGrid。单个商品也可以使用同一个容器。
+
+```tsx
+import "@lyco-team/lilyco-ui/styles.css";
+import "@lyco-team/lilyco-ui/plans.css";
+import { PlanTierCard, PlanTierGrid } from "@lyco-team/lilyco-ui/plans";
+
+export function PlanExample({ onSelect }: { onSelect: () => void }) {
+  return <section data-lilyco-theme="moji" data-mode="dark">
+    <PlanTierGrid>
+      <PlanTierCard title="Go" price="¥30" period="/ 30 天"
+        features={["220 GB 流量", "峰值速率 300 Mbps"]}
+        action={<button type="button" onClick={onSelect}>选择 Go</button>} />
+    </PlanTierGrid>
+  </section>;
+}
+```
+
+示例价格仅供演示。实际接入时用服务端报价填充 price，折扣前价格填入 previousPrice。积分商品在 period 中标明积分单位与周期。通过 action 传入登录、选择或确认入口，宿主负责校验和支付。

@@ -324,6 +324,7 @@ export function MojiGuide() {
             <span>{t.samples[2]}</span>14 px · {t.roles[2]}
           </div>
         </section>
+        <a href="?guide=plans">套餐档位卡片 · 交互示例与引入教程 ↗</a>
         <section id="review">
           <h2>04　{t.sections[4]}</h2>
           <ul>

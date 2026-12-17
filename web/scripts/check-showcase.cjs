@@ -99,6 +99,15 @@ const fs = require("node:fs");
     }
     await page.getByText("组件源码", { exact: true }).click();
     assert((await active.innerText()).includes("function StitchedFrame"));
+    await page.goto(new URL("/?guide=plans", page.url()).href);
+    await page.getByRole("button", {name: "选择 Plus"}).click({timeout: 5000});
+    assert.match(await page.getByRole("status").innerText(), /已选择 Plus/);
+    await page.getByText("浅色预览").click();
+    assert.equal(await page.locator("main").getAttribute("data-mode"), "light");
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:800});
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
     assert.deepEqual(errors, []);
     fs.writeFileSync(
       tmp + "/tsconfig.json",
