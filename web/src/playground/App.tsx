@@ -1,3 +1,5 @@
+import { motionGuide } from "./motionGuide";
+import { exactGuide } from "./exactGuide";
 import { useMemo, useState } from "react";
 import {
   Check,
@@ -47,7 +49,7 @@ import openuiShowcaseSource from "./OpenUIShowcase.tsx?raw";
 import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
 import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
-import cowardlyWitchSource from "../components/motion/CowardlyWitchShowcase.tsx?raw";
+const motionSources = import.meta.glob<string>("../components/motion/*.tsx", { query:"?raw", import:"default", eager:true });
 
 type DemoId =
   | "pass-card"
@@ -79,7 +81,9 @@ const TIERS: { id: PassCardTier; label: string; dot: string }[] = [
 
 export function PlaygroundApp() {
   const [dark, setDark] = useState(true);
-  const [demo, setDemo] = useState<DemoId>("pass-card");
+  const selected = new URLSearchParams(location.search).get("component");
+  const initial = EXACT_UNITS.find(unit=>unit.id===selected);
+  const [demo, setDemo] = useState<DemoId>(initial?"cowardly-witch":"pass-card");
   const [codeTab, setCodeTab] = useState<CodeTab>("usage");
   const [copied, setCopied] = useState(false);
 
@@ -105,7 +109,7 @@ export function PlaygroundApp() {
 
   // Live Cowardly Witch Motion Replica props
   const [witchMode, setWitchMode] = useState<WitchAtomPreview>("exact");
-  const [exactUnit, setExactUnit] = useState<ExactUnitId>("all");
+  const [exactUnit, setExactUnit] = useState<ExactUnitId>(initial?.id??"all");
   const [exactVersionNum, setExactVersionNum] = useState<"1" | "2" | "3" | "4" | "5" | "6">("1");
   const [witchAutoAdvance, setWitchAutoAdvance] = useState(true);
   const [witchTitle, setWitchTitle] = useState("臆病な魔女 × lilyco");
@@ -204,8 +208,9 @@ export function CheckoutExample() {
     }
     if (demo === "cowardly-witch") {
       if (witchMode === "exact") {
-        return activeExactMeta.usage;
+        return exactUnit === "VersionView" ? activeExactMeta.usage.replace(/version="[1-6]"/, `version="${exactVersionNum}"`) : activeExactMeta.usage;
       }
+      if (witchMode !== "full") return motionGuide(witchMode).code;
       return `import {
   CowardlyWitchShowcase,
   // 也可按需单独引入 17 个轻量动效原语（零 1.2MB 样式负担）：
@@ -274,6 +279,8 @@ export function MatrixExample() {
     col3,
     witchMode,
     activeExactMeta,
+    exactVersionNum,
+    exactUnit,
     witchTitle,
     witchTagline,
     witchAutoAdvance,
@@ -285,26 +292,19 @@ export function MatrixExample() {
     if (demo === "checkout-modal") return responsiveCheckoutSource;
     if (demo === "openui") return openuiShowcaseSource;
     if (demo === "cowardly-witch") {
-      return witchMode === "exact" ? activeExactMeta.source : cowardlyWitchSource;
+      if (witchMode === "exact") return activeExactMeta.source;
+      const files = witchMode === "full" ? ["CowardlyWitchShowcase"] : motionGuide(witchMode).files;
+      return files.map(name => "// "+name+".tsx\n"+motionSources["../components/motion/"+name+".tsx"]).join("\n");
     }
     return entitlementMatrixSource;
   }, [demo, witchMode, activeExactMeta]);
 
-  const installSnippet = `# 方式 A：NPM 一键安装（支持 Tree-shaking 与独立子路径）
-npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
+  const installSnippet = `# React 19 项目，从本地打包文件安装（在 web 内执行 npm run build:lib 和 npm pack）
+npm install ./lyco-team-lilyco-ui-0.5.0.tgz lucide-react react-parallax-tilt vaul${demo==="openui"?" @openuidev/react-lang zod@4":""}
+${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight")?"# 仅需 moonlight.css，父容器设 position:relative 和明确高度。":"# 使用 Tailwind v4 时，在应用 CSS 中添加 @source \"../node_modules/@lyco-team/lilyco-ui/dist-lib\"。"}
 
-# 1) 引入轻量商业组件 / 17 个纯 CSS 动效原语（零 1.2MB 负担）
-# import { ViewfinderReveal, RadialFillButton, RingRippleBurst } from "@lyco-team/lilyco-ui";
-# import "@lyco-team/lilyco-ui/styles.css";
-
-# 2) 按需单独引入 1:1 精确复刻的任意单个组件（独立子路径）
-# import { ${exactUnit === "all" ? "CowardlyWitchExact" : exactUnit} } from "@lyco-team/lilyco-ui/cowardly-witch";
-# import "@lyco-team/lilyco-ui/cowardly-witch.css";
-
-# 方式 B：shadcn/ui 零黑盒直拷模式
-# 1. 在右侧选择任意单个组件（当前：${activeExactMeta.file}）
-# 2. 点击上方「完整源码 (免安装直拷)」一键复制到你的 src/components/ui/${activeExactMeta.file}
-# 3. 配合 Tailwind v4 与 @lyco-team/lilyco-ui/styles.css（或 cowardly-witch.css）即插即用！`;
+# 切到「使用代码 (TSX)」复制组件和对应 CSS 的导入代码。
+# 单文件源码展示只用于阅读，依赖的子组件与样式需一同保留。`;
 
   const displayedCode =
     codeTab === "usage"
@@ -616,7 +616,7 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                 {(
                   [
                     { id: "usage", label: "使用代码 (TSX)", icon: Code2 },
-                    { id: "source", label: "完整源码 (免安装直拷)", icon: Layers },
+                    { id: "source", label: "组件源码", icon: Layers },
                     { id: "install", label: "安装指引", icon: Terminal },
                   ] as const
                 ).map(({ id, label, icon: Icon }) => (
@@ -645,7 +645,7 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
               </button>
             </div>
             <pre className="max-h-[300px] overflow-auto p-4 text-xs leading-relaxed font-mono text-foreground/90">
-              <code>{displayedCode}</code>
+              <code data-example="active">{displayedCode}</code>
             </pre>
           </div>
         </section>
@@ -802,7 +802,7 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                 <div className="grid grid-cols-2 gap-1.5">
                   {(
                     [
-                      { id: "exact", label: "1:1 原版精确复刻 (14 组件)" },
+                      { id: "exact", label: "精确版与独立图层 (17 项)" },
                       { id: "full", label: "商业化抽象版 (9 章)" },
                       { id: "effects-123", label: "Effect 1/2/3 特效原语" },
                       { id: "viewfinder", label: "ViewfinderReveal" },
@@ -818,8 +818,10 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                   ).map((item) => (
                     <button
                       key={item.id}
+                      data-mode-id={item.id}
                       type="button"
                       onClick={() => {
+                        setCodeTab("usage");
                         setWitchMode(item.id);
                         setAtomReplay((n) => n + 1);
                       }}
@@ -835,11 +837,12 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                 </div>
               </div>
 
+              {witchMode !== "exact" && <p className="text-sm text-muted-foreground">{witchMode==="full"?"品牌故事连续播放。传入品牌标题与副标题，按需关闭自动推进。":motionGuide(witchMode).scene}</p>}
               {witchMode === "exact" ? (
                 <div className="space-y-3 border-t pt-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-muted-foreground">
-                      1:1 拆分组件单独展示（14 个可直拷 shadcn/ui）
+                      精确版组件与独立图层
                     </span>
                     <span className="font-mono text-[10px] text-emerald-500">
                       {activeExactMeta.file}
@@ -849,8 +852,11 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                     {EXACT_UNITS.map((u) => (
                       <button
                         key={u.id}
+                        data-unit={u.id}
+                        aria-pressed={exactUnit===u.id}
                         type="button"
                         onClick={() => {
+                          setCodeTab("usage");
                           setExactUnit(u.id);
                           setAtomReplay((n) => n + 1);
                         }}
@@ -868,6 +874,13 @@ npm install @lyco-team/lilyco-ui@0.2.0 lucide-react
                     {activeExactMeta.summary}
                   </p>
 
+                  <dl className="space-y-2 text-xs leading-relaxed" aria-label="组件接入指南">
+                    {exactGuide[exactUnit].map((text,i)=><div key={i}>
+                      <dt className="font-semibold">{["适用场景","接入步骤","使用边界"][i]}</dt>
+                      <dd className="text-muted-foreground">{text}</dd>
+                    </div>)}
+                  </dl>
+                  <a className="text-xs underline" href={"?component="+exactUnit}>打开当前组件的独立链接</a>
                   {exactUnit === "VersionView" && (
                     <div className="space-y-1">
                       <span className="text-xs text-muted-foreground">VersionView 版本号 (1~6)</span>

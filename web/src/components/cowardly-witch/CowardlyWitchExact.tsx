@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import "./cowardly-witch-exact.css";
+import "./standalone.css";
 import { LastChapter } from "./LastChapter";
 import type { ExactMenuRoute } from "./Menu";
 import { Prologue } from "./Prologue";

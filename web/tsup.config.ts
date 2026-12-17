@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
+    moonlight: "src/components/cowardly-witch/Moonlight.tsx",
     openui: "src/openui/index.ts",
   },
   outDir: "dist-lib",

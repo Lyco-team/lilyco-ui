@@ -1,5 +1,7 @@
 # lilyco-ui
 
+[组件选型与接入指南](web/COMPONENTS.md) · 月光折射分层、精确版章节、轻量动效、会员组件与 OpenUI。
+
 > **在线交互式组件工坊（实时调参 + 一键复制 TSX / 完整源码）**：👉 **[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)**
 
 `@lyco-team/lilyco-ui` — 面向 **高效信息展示** 与 **高级感商业 UI** 的 React 19 + Tailwind v4 + shadcn/ui 组件库。

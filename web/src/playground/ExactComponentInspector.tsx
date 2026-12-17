@@ -1,3 +1,7 @@
+import { MoonlightShutters, MoonlightPoster, MoonlightBeams } from "../components/cowardly-witch/Moonlight";
+import moonSource from "../components/cowardly-witch/Moonlight.tsx?raw";
+import layersSource from "../components/cowardly-witch/MoonlightLayers.tsx?raw";
+import "../components/cowardly-witch/moonlight.generated.css";
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import {
@@ -41,6 +45,9 @@ export type ExactUnitId =
   | "Effect3"
   | "Version1"
   | "Version2"
+  | "MoonlightShutters"
+  | "MoonlightPoster"
+  | "MoonlightBeams"
   | "Version3"
   | "Version4"
   | "Version5"
@@ -82,7 +89,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Prologue
         onChangeChapter={() => console.log("Next chapter")}
         onSkipChapter={() => console.log("Skipped")}
@@ -102,7 +109,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <VersionView version="1" />
     </div>
   );
@@ -119,8 +126,8 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[420px] w-full overflow-hidden bg-[#283c5f]">
-      <Effect1 color1="#faf7d9" color2="#283c5f" />
+    <div className="cowardly-witch" style={{ position:"relative", height:420, overflow:"hidden", background:"#283c5f" }}>
+      <Effect1 standalone color1="#faf7d9" color2="#283c5f" />
     </div>
   );
 }`,
@@ -136,8 +143,8 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[420px] w-full overflow-hidden bg-[#283c5f]">
-      <Effect2 color="#ffffff" />
+    <div className="cowardly-witch" style={{ position:"relative", height:420, overflow:"hidden", background:"#283c5f" }}>
+      <Effect2 standalone color="#ffffff" />
     </div>
   );
 }`,
@@ -153,8 +160,8 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[420px] w-full overflow-hidden bg-[#283c5f]">
-      <Effect3 color="#C45C66" />
+    <div className="cowardly-witch" style={{ position:"relative", height:420, overflow:"hidden", background:"#283c5f" }}>
+      <Effect3 standalone color="#C45C66" />
     </div>
   );
 }`,
@@ -170,7 +177,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version1 onChangeChapter={() => console.log("V1 done")} />
     </div>
   );
@@ -181,18 +188,36 @@ export function Demo() {
     label: "Version2",
     file: "Version2.tsx",
     summary: "V2：2×10 双层百叶快门 + 12×3 光柱棱镜 + 3 层海报 + Satella",
-    source: version2Source,
+    source: version2Source+"\n// MoonlightLayers.tsx\n"+layersSource,
     usage: `import { Version2 } from "@lyco-team/lilyco-ui/cowardly-witch";
 import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version2 onChangeChapter={() => console.log("V2 done")} />
     </div>
   );
 }`,
   },
+  ...(["MoonlightShutters","MoonlightPoster","MoonlightBeams"] as const).map((id)=>({
+    id, label: {MoonlightShutters:"双层百叶",MoonlightPoster:"三层海报",MoonlightBeams:"月光光束"}[id],
+    file:"Moonlight.tsx",summary:"月光折射独立图层 · "+id,
+    source:moonSource+"\n// MoonlightLayers.tsx\n"+layersSource,
+    usage:`import { useState } from "react";
+import { ${id} } from "@lyco-team/lilyco-ui/moonlight";
+import "@lyco-team/lilyco-ui/moonlight.css";
+
+export function Demo() {
+  const [take, replay] = useState(0);
+  return <>
+    <div style={{ position: "relative", height: 320, background: "#322451" }}>
+      <${id} replayKey={take} />
+    </div>
+    <button type="button" onClick={() => replay(n => n + 1)}>重播</button>
+  </>;
+}`,
+  })),
   {
     id: "Version3",
     label: "Version3",
@@ -204,7 +229,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version3 onChangeChapter={() => console.log("V3 done")} />
     </div>
   );
@@ -221,7 +246,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version4 onChangeChapter={() => console.log("V4 done")} />
     </div>
   );
@@ -238,7 +263,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version5 onChangeChapter={() => console.log("V5 done")} />
     </div>
   );
@@ -255,7 +280,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <Version6 onChangeChapter={() => console.log("V6 done")} />
     </div>
   );
@@ -274,7 +299,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 export function Demo() {
   const [state, setState] = useState<"none" | "open" | "close">("open");
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <ExactMenu
         state={state}
         onClose={() => setState("close")}
@@ -295,7 +320,7 @@ import "@lyco-team/lilyco-ui/cowardly-witch.css";
 
 export function Demo() {
   return (
-    <div className="cowardly-witch relative h-[520px] w-full overflow-hidden">
+    <div className="cowardly-witch" style={{ position:"relative", height:520, overflow:"hidden" }}>
       <LastChapter onNavigate={(route) => console.log("Navigate:", route)} />
     </div>
   );
@@ -325,7 +350,7 @@ export function ExactComponentStage({
   }
 
   const isDarkEffect =
-    unit === "Effect1" || unit === "Effect2" || unit === "Effect3";
+    unit.startsWith("Moonlight") || unit === "Effect1" || unit === "Effect2" || unit === "Effect3";
 
   return (
     <div
@@ -338,22 +363,25 @@ export function ExactComponentStage({
         {unit === "VersionView" && <VersionView version={versionNum} />}
         {unit === "Effect1" && (
           <div className="relative h-full w-full">
-            <Effect1 color1="#faf7d9" color2="#283c5f" className="eff-0" />
-            <style>{`.cowardly-witch .effect-1 div:nth-child(1){animation:effect-1__scale .7s ease .15s infinite !important}.cowardly-witch .effect-1 div:nth-child(2){animation:effect-1__scale .7s ease .22s infinite !important}`}</style>
+            <Effect1 standalone color1="#faf7d9" color2="#283c5f" className="eff-0" />
+
           </div>
         )}
         {unit === "Effect2" && (
           <div className="relative h-full w-full">
-            <Effect2 color="#ffffff" className="eff-0" />
-            <style>{`.cowardly-witch .effect-2 .line div span{animation:effect-2__slide .65s ease .15s infinite !important}`}</style>
+            <Effect2 standalone color="#ffffff" className="eff-0" />
+
           </div>
         )}
         {unit === "Effect3" && (
           <div className="relative h-full w-full">
-            <Effect3 color="#ffdf94" className="eff-1" />
-            <style>{`.cowardly-witch .effect-3 .circle div{animation:effect-3__show-circle .85s ease .1s infinite !important}.cowardly-witch .effect-3 .line div:nth-child(1) span,.cowardly-witch .effect-3 .line div:nth-child(2) span{animation:effect-3__show-line-1 .7s ease .15s infinite !important}.cowardly-witch .effect-3 .line div:nth-child(3) span,.cowardly-witch .effect-3 .line div:nth-child(4) span{animation:effect-3__show-line-2 .7s ease .15s infinite !important}`}</style>
+            <Effect3 standalone color="#ffdf94" className="eff-1" />
+
           </div>
         )}
+        {unit === "MoonlightShutters" && <MoonlightShutters />}
+        {unit === "MoonlightPoster" && <MoonlightPoster />}
+        {unit === "MoonlightBeams" && <MoonlightBeams />}
         {unit === "Version1" && <Version1 />}
         {unit === "Version2" && <Version2 />}
         {unit === "Version3" && <Version3 />}

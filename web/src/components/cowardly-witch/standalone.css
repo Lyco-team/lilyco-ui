@@ -1,0 +1,24 @@
+/* Entry animations for independent bursts. Chapter timelines stay unchanged. */
+@media (prefers-reduced-motion: no-preference) {
+  .effect-1[data-burst] div:nth-child(1) {
+    animation: effect-1__scale 0.7s ease 0.15s both;
+  }
+  .effect-1[data-burst] div:nth-child(2) {
+    animation: effect-1__scale 0.7s ease 0.22s both;
+  }
+  .effect-2[data-burst] .line div span {
+    animation: effect-2__slide 0.65s ease 0.15s both;
+  }
+  .effect-3[data-burst] .circle div {
+    animation: effect-3__show-circle 0.85s ease 0.1s both;
+  }
+  .effect-3[data-burst] .line div:nth-child(-n + 2) span {
+    animation: effect-3__show-line-1 0.7s ease 0.15s both;
+  }
+  .effect-3[data-burst] .line div:nth-child(n + 3) span {
+    animation: effect-3__show-line-2 0.7s ease 0.15s both;
+  }
+}
+[data-burst] {
+  pointer-events: none;
+}

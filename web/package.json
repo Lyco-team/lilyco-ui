@@ -1,6 +1,6 @@
 {
   "name": "@lyco-team/lilyco-ui",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "MIT OR Apache-2.0",
   "type": "module",
   "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
@@ -24,6 +24,7 @@
   "types": "./dist-lib/index.d.ts",
   "files": [
     "dist-lib",
+    "COMPONENTS.md",
     "README.md"
   ],
   "exports": {
@@ -42,16 +43,22 @@
     "./openui.css": "./dist-lib/openui.css",
     "./styles.css": "./dist-lib/styles.css",
     "./iris.css": "./dist-lib/iris.css",
-    "./cowardly-witch.css": "./dist-lib/cowardly-witch.css"
+    "./cowardly-witch.css": "./dist-lib/cowardly-witch.css",
+    "./moonlight": {
+      "types": "./dist-lib/moonlight.d.ts",
+      "import": "./dist-lib/moonlight.js"
+    },
+    "./moonlight.css": "./dist-lib/moonlight.css"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/moonlight-css.mjs && vite",
+    "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
-    "build:lib": "tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css",
+    "build": "node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
+    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css",
     "prepublishOnly": "npm run typecheck && npm run build:lib",
     "preview": "vite preview"
   },
@@ -70,6 +77,8 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.3.4",
     "lucide-react": "^0.511.0",
+    "playwright-core": "^1.66.0",
+    "postcss": "^8.5.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-parallax-tilt": "^1.7.354",
