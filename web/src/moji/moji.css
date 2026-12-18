@@ -1,0 +1,433 @@
+/*
+ * @lyco-team/lilyco-ui/moji.css
+ * Moji content primitives. Plain CSS, no Tailwind required.
+ * Tokens mirror styles.css so this file can be imported on its own.
+ */
+
+[data-lilyco-theme="moji"] {
+  color-scheme: dark;
+  --moji-rail: #171717;
+  --moji-inset: #1c1c1c;
+  --moji-canvas: #212121;
+  --moji-control: #262626;
+  --moji-hover: #2a2a2a;
+  --moji-active: #303030;
+  --moji-line: #3f3f3f;
+  --moji-muted: #b4b4b4;
+  --moji-text: #ececec;
+  --moji-column: 768px;
+  --moji-column-wide: 1040px;
+  --moji-sidebar: 264px;
+  --moji-gutter: 16px;
+  --moji-radius: 12px;
+  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  font-family: var(--moji-font);
+  background: var(--moji-canvas);
+  color: var(--moji-text);
+}
+
+[data-lilyco-theme="moji"][data-mode="light"] {
+  color-scheme: light;
+  --moji-rail: #f5f5f5;
+  --moji-inset: #f8f8f8;
+  --moji-canvas: #ffffff;
+  --moji-control: #f2f2f2;
+  --moji-hover: #ededed;
+  --moji-active: #e1e1e1;
+  --moji-line: #cecece;
+  --moji-muted: #535353;
+  --moji-text: #191919;
+}
+
+[data-lilyco-theme="moji"] :focus-visible {
+  outline: 2px solid var(--moji-text);
+  outline-offset: 2px;
+}
+
+/* ── Shell ─────────────────────────────────────────────────────────── */
+
+.moji-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.moji-shell *,
+.moji-shell *::before,
+.moji-shell *::after {
+  box-sizing: border-box;
+}
+.moji-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+.moji-shell :where(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+.moji-shell :where(ul) {
+  padding: 0;
+  list-style: none;
+}
+.moji-column {
+  width: 100%;
+  max-width: var(--moji-column);
+  margin-inline: auto;
+  padding: 0 var(--moji-gutter) 64px;
+}
+.moji-column-wide {
+  max-width: var(--moji-column-wide);
+}
+
+/* ── Type helpers ──────────────────────────────────────────────────── */
+
+.moji-title {
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.moji-lead {
+  color: var(--moji-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.moji-muted {
+  color: var(--moji-muted);
+}
+
+/* ── Topbar ────────────────────────────────────────────────────────── */
+
+.moji-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding-block: 12px;
+}
+.moji-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.moji-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.moji-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Chip ──────────────────────────────────────────────────────────── */
+
+.moji-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 1px solid var(--moji-line);
+  border-radius: 999px;
+  color: var(--moji-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+a.moji-chip {
+  position: relative;
+}
+a.moji-chip::after {
+  /* 44 px touch target without growing the visual chip */
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+a.moji-chip:hover {
+  background: var(--moji-hover);
+  color: var(--moji-text);
+}
+.moji-chip-active {
+  color: var(--moji-text);
+  border-color: var(--moji-muted);
+}
+.moji-chip select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+
+.moji-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    border-color 0.14s;
+}
+.moji-button-primary {
+  background: var(--moji-text);
+  color: var(--moji-canvas) !important;
+}
+.moji-button-primary:hover {
+  opacity: 0.9;
+}
+.moji-button-ghost {
+  border: 1px solid var(--moji-line);
+  color: var(--moji-text);
+}
+.moji-button-ghost:hover {
+  background: var(--moji-hover);
+}
+
+/* ── Search ────────────────────────────────────────────────────────── */
+
+.moji-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 6px 4px 18px;
+  border: 1px solid var(--moji-line);
+  border-radius: 26px;
+  background: var(--moji-control);
+  transition: border-color 0.14s;
+}
+.moji-search:focus-within {
+  border-color: var(--moji-muted);
+}
+.moji-search-icon {
+  display: inline-flex;
+  color: var(--moji-muted);
+}
+.moji-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--moji-text);
+  font: inherit;
+  font-size: 16px;
+}
+.moji-search input::placeholder {
+  color: var(--moji-muted);
+}
+.moji-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.moji-search-clear {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--moji-active);
+  color: var(--moji-text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.moji-search-clear:hover {
+  background: var(--moji-line);
+}
+
+/* ── Section ───────────────────────────────────────────────────────── */
+
+.moji-section {
+  margin-top: 40px;
+}
+.moji-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.moji-section-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.moji-section-head h2:focus {
+  outline: none;
+}
+.moji-section-head a {
+  color: var(--moji-muted);
+  font-size: 13px;
+}
+.moji-section-head a:hover {
+  color: var(--moji-text);
+}
+
+/* ── List & rows ───────────────────────────────────────────────────── */
+
+.moji-list {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .moji-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.moji-list-item {
+  min-width: 0;
+}
+.moji-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: var(--moji-radius);
+  background: var(--moji-inset);
+  transition: background-color 0.12s;
+}
+.moji-row:hover {
+  background: var(--moji-hover);
+}
+.moji-row:active {
+  background: var(--moji-active);
+}
+.moji-row-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--moji-control);
+  color: var(--moji-text);
+}
+.moji-row-body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.moji-row-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.moji-row-desc {
+  color: var(--moji-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.moji-row-meta {
+  flex: none;
+  color: var(--moji-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.moji-row-go {
+  flex: none;
+  width: 16px;
+  color: var(--moji-muted);
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.14s;
+}
+.moji-row:hover .moji-row-go {
+  transform: translateX(2px);
+  color: var(--moji-text);
+}
+@media (max-width: 479px) {
+  .moji-row-meta {
+    display: none;
+  }
+}
+
+/* ── Divider & footer ──────────────────────────────────────────────── */
+
+.moji-divider {
+  height: 1px;
+  margin: 40px 0 0;
+  border: 0;
+  background: var(--moji-line);
+}
+.moji-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  color: var(--moji-muted);
+  font-size: 13px;
+}
+.moji-footer a:hover {
+  color: var(--moji-text);
+}
+
+/* ── Motion & accessibility ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .moji-enter {
+    animation: moji-enter 0.22s ease-out both;
+  }
+  @keyframes moji-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moji-shell *,
+  .moji-shell *::before,
+  .moji-shell *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  [data-lilyco-theme="moji"] :focus-visible {
+    outline-color: Highlight;
+  }
+  .moji-row,
+  .moji-search,
+  .moji-chip,
+  .moji-button {
+    border: 1px solid CanvasText;
+  }
+}

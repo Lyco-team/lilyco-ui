@@ -71,6 +71,38 @@ export function Library() {
 
 墨页原站还使用较暗的灰色小字。工坊将说明统一提亮，给键盘焦点增加 2 px 轮廓和 2 px 偏移。封面提供色彩，控件保持中性。只给有操作含义的元素加悬停反馈。跨主题切换同步更新背景和文字。行背景即时反馈，输入反馈最多 140 ms，入场最多 220 ms、位移 6 px。开启减少动态效果时关闭位移与循环扫光。
 
+### 现成组件（0.7.0 起）
+
+不想手写样式时，直接用 `@lyco-team/lilyco-ui/moji`。样式是纯 CSS，单独引入 `moji.css` 即可，不依赖 Tailwind。在线示例见工坊 `?guide=moji-kit`。
+
+```tsx
+import { MojiShell, MojiTopbar, MojiSearch, MojiSection, MojiList, MojiRow, MojiButton, MojiChip } from "@lyco-team/lilyco-ui/moji";
+import "@lyco-team/lilyco-ui/moji.css";
+
+<MojiShell mode="dark">
+  <MojiTopbar brand={<a href="/">墨页</a>} actions={<MojiChip>免费 · 无广</MojiChip>} />
+  <h1 className="moji-title">十万册漫画</h1>
+  <MojiSearch value={q} onChange={setQ} placeholder="搜索作品标题" />
+  <MojiSection title="继续阅读" headingId="recent">
+    <MojiList>
+      <MojiRow href="/w/1" title="星海" description="第 3 卷第 8 页" meta="昨天" />
+    </MojiList>
+  </MojiSection>
+</MojiShell>
+```
+
+| 组件 | 作用 |
+| --- | --- |
+| `MojiShell` | 设置主题属性并居中 768 px 主栏，`width="wide"` 为 1040 px |
+| `MojiTopbar` | 左侧品牌，右侧轻量胶囊或链接 |
+| `MojiSearch` | 26 px 胶囊搜索框，Esc 清空，输入法组词时不触发 |
+| `MojiSection` | 16 px 半粗分区标题，可附带右侧操作 |
+| `MojiList` / `MojiRow` | 整行可点的入口，`layout="grid"` 在 640 px 起两列 |
+| `MojiButton` | 胶囊按钮，`primary` 为实色，`ghost` 为描边 |
+| `MojiChip` | 状态、筛选或次要链接 |
+
+辅助类：`moji-title`、`moji-lead`、`moji-muted`、`moji-divider`、`moji-footer`、`moji-enter`。
+
 ## 4　状态与恢复
 
 下表为新界面的验收要求。演示页使用本地示例数据，切换「加载中」后会停留以便检查样式，实际请求必须有超时和退出路径。

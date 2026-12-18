@@ -8,6 +8,7 @@ export default defineConfig({
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
     moonlight: "src/components/cowardly-witch/Moonlight.tsx",
     openui: "src/openui/index.ts",
+    moji: "src/moji/index.tsx",
   },
   outDir: "dist-lib",
   format: ["esm"],

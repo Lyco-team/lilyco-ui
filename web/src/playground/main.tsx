@@ -13,7 +13,9 @@ async function boot(root: HTMLElement) {
         ? (await import("./PlansGuide")).PlansGuide
         : guide === "moji"
           ? (await import("./MojiGuide")).MojiGuide
-          : (await import("./App")).PlaygroundApp;
+          : guide === "moji-kit"
+            ? (await import("./MojiKit")).MojiKit
+            : (await import("./App")).PlaygroundApp;
   createRoot(root).render(
     <StrictMode>
       <Page />
