@@ -21,6 +21,7 @@ npm install ./lyco-team-lilyco-ui-0.6.0.tgz lucide-react react-parallax-tilt vau
 | 需要的内容 | 从哪里导入组件 | 样式 |
 | --- | --- | --- |
 | 命令面板、快捷键、三栏布局 | `@lyco-team/lilyco-ui/clarity` | `@lyco-team/lilyco-ui/clarity.css` |
+| 墨页风格的目录、搜索、行列表（无需 Tailwind） | `@lyco-team/lilyco-ui/moji` | `@lyco-team/lilyco-ui/moji.css` |
 | 单独的月光图层 | `@lyco-team/lilyco-ui/moonlight` | `@lyco-team/lilyco-ui/moonlight.css` |
 | 精确版章节、菜单、微特效 | `@lyco-team/lilyco-ui/cowardly-witch` | `@lyco-team/lilyco-ui/cowardly-witch.css` |
 | 轻量动效、会员卡、结算、对比表 | `@lyco-team/lilyco-ui` | `@lyco-team/lilyco-ui/styles.css` |
