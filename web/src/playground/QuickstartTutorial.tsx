@@ -12,9 +12,9 @@ export interface QuickstartTutorialProps {
 }
 
 const INSTALL_CMDS: Record<"npm" | "bun" | "pnpm", string> = {
-  npm: "npm install @lyco-team/lilyco-ui@0.2.0 lucide-react",
-  bun: "bun add @lyco-team/lilyco-ui@0.2.0 lucide-react",
-  pnpm: "pnpm add @lyco-team/lilyco-ui@0.2.0 lucide-react",
+  npm: "npm install @lyco-team/lilyco-ui lucide-react",
+  bun: "bun add @lyco-team/lilyco-ui lucide-react",
+  pnpm: "pnpm add @lyco-team/lilyco-ui lucide-react",
 };
 
 const STYLE_SNIPPET = `// 1. 必选：Moji 主题 + 商业组件 + 17 个轻量动效原语 (仅 13 KB)

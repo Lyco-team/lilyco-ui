@@ -108,6 +108,7 @@ const fs = require("node:fs");
       await page.setViewportSize({width,height:800});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
+    await require("./check-clarity.cjs")(page);
     assert.deepEqual(errors, []);
     fs.writeFileSync(
       tmp + "/tsconfig.json",

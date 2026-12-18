@@ -1,6 +1,6 @@
 {
   "name": "@lyco-team/lilyco-ui",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "MIT OR Apache-2.0",
   "type": "module",
   "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
@@ -49,6 +49,11 @@
       "import": "./dist-lib/moonlight.js"
     },
     "./moonlight.css": "./dist-lib/moonlight.css",
+    "./clarity": {
+      "types": "./dist-lib/clarity.d.ts",
+      "import": "./dist-lib/clarity.js"
+    },
+    "./clarity.css": "./dist-lib/clarity.css",
     "./plans": {
       "types": "./dist-lib/plans.d.ts",
       "import": "./dist-lib/plans.js"
@@ -63,7 +68,7 @@
     "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
     "typecheck": "tsc --noEmit",
     "build": "node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
-    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css",
+    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css",
     "prepublishOnly": "npm run typecheck && npm run build:lib",
     "preview": "vite preview"
   },
@@ -96,6 +101,7 @@
     "zod": "^4.6.7"
   },
   "dependencies": {
-    "@openuidev/react-ui": "^0.20.3"
+    "@openuidev/react-ui": "^0.20.3",
+    "cmdk": "1.1.1"
   }
 }

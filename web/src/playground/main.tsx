@@ -1,22 +1,32 @@
-import { PlansGuide } from "./PlansGuide";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./playground.css";
-import { PlaygroundApp } from "./App";
-import { MojiGuide } from "./MojiGuide";
+import "../clarity/clarity.css";
 
-const guide = new URLSearchParams(location.search).get("guide");
-const rootEl = document.getElementById("root");
-if (rootEl) {
-  createRoot(rootEl).render(
+// Load only the selected guide. The command reference doesn't need the full OpenUI showcase.
+async function boot(root: HTMLElement) {
+  const guide = new URLSearchParams(location.search).get("guide");
+  const Page =
+    guide === "clarity"
+      ? (await import("./ClarityGuide")).ClarityGuide
+      : guide === "plans"
+        ? (await import("./PlansGuide")).PlansGuide
+        : guide === "moji"
+          ? (await import("./MojiGuide")).MojiGuide
+          : (await import("./App")).PlaygroundApp;
+  createRoot(root).render(
     <StrictMode>
-      {guide === "plans" ? (
-        <PlansGuide />
-      ) : guide === "moji" ? (
-        <MojiGuide />
-      ) : (
-        <PlaygroundApp />
-      )}
+      <Page />
     </StrictMode>,
   );
 }
+const root = document.getElementById("root");
+if (root)
+  void boot(root).catch(() => {
+    const retry = document.createElement("a");
+    retry.href = location.href;
+    retry.textContent = navigator.language.startsWith("zh")
+      ? "载入失败，重新加载"
+      : "Load failed. Retry";
+    root.replaceChildren(retry);
+  });

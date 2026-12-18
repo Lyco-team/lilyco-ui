@@ -1,5 +1,6 @@
 # lilyco-ui
 
+[Clarity 设计参考与命令面板](docs/clarity.md) · 在本地组件工坊按 Ctrl + K 或 ⌘ + K。
 [组件选型与接入指南](web/COMPONENTS.md) · 月光折射分层、精确版章节、轻量动效、会员组件与 OpenUI。
 
 > **在线交互式组件工坊（实时调参 + 一键复制 TSX / 完整源码）**：👉 **[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)**

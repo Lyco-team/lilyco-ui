@@ -1,5 +1,6 @@
 # `@lyco-team/lilyco-ui` (Web)
 
+Clarity 提供命令面板、内嵌搜索和三栏布局。工坊入口为 `/?guide=clarity`，参阅[接入代码](COMPONENTS.md#clarity)。
 [组件选型与接入指南](COMPONENTS.md) · 月光折射分层、精确版章节、轻量动效、会员组件与 OpenUI。
 
 面向 **高效信息展示** 与 **商业级高级感 UI** 的 React 19 + Tailwind CSS v4 + shadcn/ui 组合组件库。

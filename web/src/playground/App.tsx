@@ -1,3 +1,4 @@
+import { CommandPalette, commandLabels } from "../clarity";
 import { motionGuide } from "./motionGuide";
 import { exactGuide } from "./exactGuide";
 import { useMemo, useState } from "react";
@@ -50,6 +51,14 @@ import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
 import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
 const motionSources = import.meta.glob<string>("../components/motion/*.tsx", { query:"?raw", import:"default", eager:true });
+
+const demos = [
+  { id: "pass-card", label: "3D 金属会员卡", icon: CreditCard },
+  { id: "checkout-modal", label: "响应式买卡收银台", icon: Layers },
+  { id: "entitlement-matrix", label: "自适应权益矩阵", icon: Table2 },
+  { id: "cowardly-witch", label: "魔女 1:1 复刻 + 拆解组件", icon: Wand2 },
+  { id: "openui", label: "OpenUI 生成式 UI", icon: Cpu },
+] as const;
 
 type DemoId =
   | "pass-card"
@@ -328,7 +337,7 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
       {/* Studio Top Bar */}
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="hidden sm:flex items-center gap-2.5 min-w-0">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-xs">
               UI
             </div>
@@ -336,7 +345,7 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
               <div className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                 <span>@lyco-team/lilyco-ui</span>
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-500">
-                  v0.2
+                  v{__LYCO_VERSION__}
                 </span>
               </div>
               <div className="hidden sm:block text-[11px] text-muted-foreground truncate">
@@ -345,6 +354,14 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
             </div>
           </div>
 
+          <CommandPalette mode={dark?"dark":"light"} labels={commandLabels.zh} triggerLabel="搜索" historyKey="lyco.studio.recent"
+            commands={[
+              ...demos.map(({id,label,icon:Icon})=>({id,label,group:"组件",icon:<Icon/>,run:()=>setDemo(id)})),
+              {id:"clarity",label:"Clarity 命令面板",group:"指南",run:()=>location.assign("?guide=clarity")},
+              {id:"moji",label:"墨页设计规范",group:"指南",run:()=>location.assign("?guide=moji")},
+              {id:"plans",label:"套餐档位卡片",group:"指南",run:()=>location.assign("?guide=plans")},
+              {id:"theme",label:"切换明暗主题",group:"偏好",run:toggleTheme}
+            ]}/>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -369,15 +386,7 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
       {/* Component Picker Strip */}
       <div className="border-b bg-card/50">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2.5">
-          {(
-            [
-              { id: "pass-card", label: "3D 金属会员卡", icon: CreditCard },
-              { id: "checkout-modal", label: "响应式买卡收银台", icon: Layers },
-              { id: "entitlement-matrix", label: "自适应权益矩阵", icon: Table2 },
-              { id: "cowardly-witch", label: "魔女 1:1 复刻 + 拆解组件", icon: Wand2 },
-              { id: "openui", label: "OpenUI 生成式 UI", icon: Cpu },
-            ] as const
-          ).map(({ id, label, icon: Icon }) => {
+          {demos.map(({ id, label, icon: Icon }) => {
             const active = demo === id;
             return (
               <button
@@ -395,6 +404,7 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
               </button>
             );
           })}
+          <a href="?guide=clarity" className="inline-flex min-h-11 items-center rounded-lg border bg-card px-3 text-xs sm:text-sm font-medium hover:bg-accent">Clarity 命令面板 ↗</a>
           <a
             href="?guide=moji"
             className="inline-flex min-h-10 items-center rounded-lg border bg-card px-3 text-xs sm:text-sm font-medium hover:bg-accent"

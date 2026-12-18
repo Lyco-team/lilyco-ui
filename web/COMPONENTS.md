@@ -15,11 +15,12 @@ npm pack
 把生成的压缩包放入 React 19 项目根目录，执行以下命令。首次接入建议先使用本地包验证新入口。
 
 ```sh
-npm install ./lyco-team-lilyco-ui-0.5.1.tgz lucide-react react-parallax-tilt vaul
+npm install ./lyco-team-lilyco-ui-0.6.0.tgz lucide-react react-parallax-tilt vaul
 ```
 
 | 需要的内容 | 从哪里导入组件 | 样式 |
 | --- | --- | --- |
+| 命令面板、快捷键、三栏布局 | `@lyco-team/lilyco-ui/clarity` | `@lyco-team/lilyco-ui/clarity.css` |
 | 单独的月光图层 | `@lyco-team/lilyco-ui/moonlight` | `@lyco-team/lilyco-ui/moonlight.css` |
 | 精确版章节、菜单、微特效 | `@lyco-team/lilyco-ui/cowardly-witch` | `@lyco-team/lilyco-ui/cowardly-witch.css` |
 | 轻量动效、会员卡、结算、对比表 | `@lyco-team/lilyco-ui` | `@lyco-team/lilyco-ui/styles.css` |
@@ -192,3 +193,27 @@ export function PlanExample({ onSelect }: { onSelect: () => void }) {
 ```
 
 示例价格仅供演示。实际接入时用服务端报价填充 price，折扣前价格填入 previousPrice。积分商品在 period 中标明积分单位与周期。通过 action 传入登录、选择或确认入口，宿主负责校验和支付。
+
+## Clarity
+
+在应用根部挂载一次。按 Ctrl + K 或 ⌘ + K，输入「文档」或 docs，使用方向键选择，回车执行，Esc 关闭并恢复焦点。触屏点击搜索按钮打开。将相同的 commands 传给 CommandMenu 即可内嵌显示。
+
+```tsx
+import { CommandPalette, commandLabels, type ClarityCommand } from "@lyco-team/lilyco-ui/clarity";
+import "@lyco-team/lilyco-ui/clarity.css";
+
+export function AppSearch() {
+  const commands: ClarityCommand[] = [
+    {
+      id: "docs",
+      label: "接口文档",
+      group: "导航",
+      keywords: ["docs", "api"],
+      run: () => location.assign("/docs"),
+    },
+  ];
+  return <CommandPalette commands={commands} labels={commandLabels.zh} />;
+}
+```
+
+快捷键仅作用于当前网页。默认不存储历史。可选 historyKey 用于按应用和账户记录最近三条命令 ID。宿主传入完整的 labels 即可自定义语言。内嵌菜单和弹窗可以复用命令数据，ClarityShell 通过 sidebar、children、inspector 接收三个区域。

@@ -2,6 +2,7 @@ import { defineConfig } from "tsup";
 
 export default defineConfig({
   entry: {
+    clarity: "src/clarity/index.tsx",
     plans: "src/components/PlanTierCard.tsx",
     index: "src/index.ts",
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
@@ -14,6 +15,7 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   external: [
+    "cmdk",
     "react",
     "react-dom",
     "lucide-react",
