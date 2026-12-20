@@ -8,6 +8,7 @@ export default defineConfig({
     i18n: "src/i18n/index.ts",
     a11y: "src/a11y/index.ts",
     shortcuts: "src/shortcuts/index.ts",
+    "data-viz": "src/data-viz/index.ts",
     "cowardly-witch": "src/components/cowardly-witch/index.ts",
     moonlight: "src/components/cowardly-witch/Moonlight.tsx",
     openui: "src/openui/index.ts",

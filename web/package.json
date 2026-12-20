@@ -75,7 +75,12 @@
     "./shortcuts": {
       "types": "./dist-lib/shortcuts.d.ts",
       "import": "./dist-lib/shortcuts.js"
-    }
+    },
+    "./data-viz": {
+      "types": "./dist-lib/data-viz.d.ts",
+      "import": "./dist-lib/data-viz.js"
+    },
+    "./data-viz.css": "./dist-lib/data-viz.css"
   },
   "publishConfig": {
     "access": "public"
@@ -86,7 +91,7 @@
     "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
     "typecheck": "node scripts/i18n-toml.mjs && tsc --noEmit",
     "build": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
-    "build:lib": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css && cp src/moji/moji.css dist-lib/moji.css",
+    "build:lib": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css && cp src/moji/moji.css dist-lib/moji.css && cp src/data-viz/data-viz.css dist-lib/data-viz.css",
     "prepublishOnly": "npm run typecheck && npm run build:lib && npm run test",
     "preview": "vite preview"
   },
