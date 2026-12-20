@@ -33,3 +33,26 @@ npm run typecheck
 插画为装饰性 SVG，容器决定尺寸。dusk、tide、rose 仅切换天空色，不改变正文对比度。减少动态效果时直接显示静态天空与加载提示。可在设计指南的星夜示例切换三套主题。
 
 IrisRecord 使用与 IrisScene 相同的六种 tone 值。通过 playing 控制唱片转动，暂停时保留角度。使用者自行提供播放按钮和可访问名称。减少动态效果时保持静止，动画不代表音量或音频频谱。
+
+### Clarity command registry
+
+Create one registry per app or SSR request. Use stable, non-sensitive IDs. Bind
+the same visible snapshot to the sidebar and the palette. Commands with a
+stable identity can also follow component lifetime via registry.useCommand.
+Use server authorization for all privileged operations.
+
+```tsx
+import { createCommandRegistry, CommandPalette, commandLabels, type ClarityCommand } from "@lyco-team/lilyco-ui/clarity";
+
+const registry = createCommandRegistry<ClarityCommand & { role?: string }>();
+const unregister = registry.register({
+  id: "wallet", label: "钱包充值", keywords: ["wallet", "qianbao"],
+  run: () => location.assign("/#/wallet"),
+});
+
+function Search({ role }: { role: string }) {
+  const commands = registry.useCommands(node => !node.role || node.role === role);
+  return <CommandPalette commands={commands} labels={commandLabels.zh} />;
+}
+// Call unregister() when unloading the plugin.
+```

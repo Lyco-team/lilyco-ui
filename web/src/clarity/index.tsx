@@ -292,3 +292,4 @@ export function ClarityShell({
     </div>
   );
 }
+export { createCommandRegistry } from "./registry";
