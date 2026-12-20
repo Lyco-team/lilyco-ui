@@ -14,6 +14,7 @@ import {
   Sun,
   Table2,
   Terminal,
+  TrendingUp,
   Wand2,
   Cpu,
 } from "lucide-react";
@@ -46,6 +47,8 @@ import {
   OpenUIShowcase,
   lilycoOpenUILibrary,
 } from "./OpenUIShowcase";
+import { DataVizShowcase } from "./DataVizShowcase";
+import dataVizShowcaseSource from "./DataVizShowcase.tsx?raw";
 import openuiShowcaseSource from "./OpenUIShowcase.tsx?raw";
 import metallicPassCardSource from "../components/MetallicPassCard.tsx?raw";
 import responsiveCheckoutSource from "../components/ResponsiveCheckoutModal.tsx?raw";
@@ -53,6 +56,7 @@ import entitlementMatrixSource from "../components/EntitlementMatrix.tsx?raw";
 const motionSources = import.meta.glob<string>("../components/motion/*.tsx", { query:"?raw", import:"default", eager:true });
 
 const demos = [
+  { id: "data-viz", label: "数据可视化 · Excel/树图/饼图/折线", icon: TrendingUp },
   { id: "pass-card", label: "3D 金属会员卡", icon: CreditCard },
   { id: "checkout-modal", label: "响应式买卡收银台", icon: Layers },
   { id: "entitlement-matrix", label: "自适应权益矩阵", icon: Table2 },
@@ -61,6 +65,7 @@ const demos = [
 ] as const;
 
 type DemoId =
+  | "data-viz"
   | "pass-card"
   | "checkout-modal"
   | "entitlement-matrix"
@@ -91,8 +96,15 @@ const TIERS: { id: PassCardTier; label: string; dot: string }[] = [
 export function PlaygroundApp() {
   const [dark, setDark] = useState(true);
   const selected = new URLSearchParams(location.search).get("component");
+  const requestedDemo = new URLSearchParams(location.search).get("demo");
   const initial = EXACT_UNITS.find(unit=>unit.id===selected);
-  const [demo, setDemo] = useState<DemoId>(initial?"cowardly-witch":"pass-card");
+  const initialDemo: DemoId =
+    initial
+      ? "cowardly-witch"
+      : demos.some((d) => d.id === requestedDemo)
+        ? (requestedDemo as DemoId)
+        : "data-viz";
+  const [demo, setDemo] = useState<DemoId>(initialDemo);
   const [codeTab, setCodeTab] = useState<CodeTab>("usage");
   const [copied, setCopied] = useState(false);
 
@@ -253,6 +265,22 @@ export function OpenUIDemo() {
   return <Renderer library={lilycoOpenUILibrary} response={response} />;
 }`;
     }
+    if (demo === "data-viz") {
+      return `import { LilycoProvider } from "@lyco-team/lilyco-ui";
+import {
+  CalendarHeatmap,
+  DataTreeView,
+  DataTreemap,
+  DataViewSwitcher,
+  DataVizCard,
+  ExcelGrid,
+  LineChart,
+  PieChart,
+  buildIntelDataViz,
+} from "@lyco-team/lilyco-ui/data-viz";
+import "@lyco-team/lilyco-ui/openui.css";
+import "@lyco-team/lilyco-ui/data-viz.css";`;
+    }
     return `import { EntitlementMatrix } from "@lyco-team/lilyco-ui";
 
 export function MatrixExample() {
@@ -297,6 +325,7 @@ export function MatrixExample() {
   ]);
 
   const activeSource = useMemo(() => {
+    if (demo === "data-viz") return dataVizShowcaseSource;
     if (demo === "pass-card") return metallicPassCardSource;
     if (demo === "checkout-modal") return responsiveCheckoutSource;
     if (demo === "openui") return openuiShowcaseSource;
@@ -482,6 +511,10 @@ ${demo==="cowardly-witch"&&witchMode==="exact"&&exactUnit.startsWith("Moonlight"
                   ]}
                 />
               </div>
+            )}
+
+            {demo === "data-viz" && (
+              <DataVizShowcase mode={dark ? "dark" : "light"} />
             )}
 
             {demo === "openui" && (
