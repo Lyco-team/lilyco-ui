@@ -1,0 +1,433 @@
+/*
+ * @lyco-team/lilyco-ui/data-viz.css
+ * Shadcn/ui-inspired tokens for DataVizCard, DataTreeView, DataTreemap, ExcelGrid & DataViewSwitcher.
+ * Plain CSS, zero Tailwind requirement, 4-breakpoint responsive, 44px mobile touch targets, forced-colors safe.
+ */
+:is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher) {
+  --ldv-bg: #ffffff;
+  --ldv-muted-bg: #f4f5f7;
+  --ldv-hover: #eceef2;
+  --ldv-border: #e2e5ea;
+  --ldv-ink: #111827;
+  --ldv-dim: #525d6d;
+  --ldv-accent: #0f766e;
+  --ldv-accent-soft: #e6f6f4;
+  color-scheme: light;
+  color: var(--ldv-ink);
+  font: 400 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+:is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher)[data-mode="dark"] {
+  --ldv-bg: #14161a;
+  --ldv-muted-bg: #1c1f26;
+  --ldv-hover: #252932;
+  --ldv-border: #2e333d;
+  --ldv-ink: #f3f4f6;
+  --ldv-dim: #9ca3af;
+  --ldv-accent: #2dd4bf;
+  --ldv-accent-soft: #133531;
+  color-scheme: dark;
+}
+
+:is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher) * {
+  box-sizing: border-box;
+}
+
+.ldv-card {
+  background: var(--ldv-bg);
+  border: 1px solid var(--ldv-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ldv-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--ldv-border);
+}
+
+.ldv-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ldv-card-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ldv-dim);
+}
+
+.ldv-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--ldv-muted-bg);
+  border-bottom: 1px solid var(--ldv-border);
+}
+
+.ldv-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ldv-kpi-label {
+  font-size: 12px;
+  color: var(--ldv-dim);
+}
+
+.ldv-kpi-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ldv-card-body {
+  padding: 16px 18px;
+}
+
+.ldv-skeleton {
+  height: 180px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--ldv-muted-bg) 25%, var(--ldv-hover) 50%, var(--ldv-muted-bg) 75%);
+  background-size: 200% 100%;
+  animation: ldv-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ldv-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.ldv-empty {
+  margin: 0;
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--ldv-dim);
+}
+
+/* ── View Switcher (Mobile wrap grid — zero implicit horizontal nav overflow) ── */
+.ldv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--ldv-muted-bg);
+  border: 1px solid var(--ldv-border);
+  margin-bottom: 14px;
+}
+
+.ldv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ldv-dim);
+  font: 500 13px/1.3 inherit;
+  cursor: pointer;
+}
+
+.ldv-tab:hover {
+  background: var(--ldv-hover);
+  color: var(--ldv-ink);
+}
+
+.ldv-tab-active {
+  background: var(--ldv-bg);
+  color: var(--ldv-accent);
+  border-color: var(--ldv-border);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+/* ── Toolbar & Controls ── */
+.ldv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ldv-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ldv-border);
+  border-radius: 9px;
+  background: var(--ldv-bg);
+  color: var(--ldv-dim);
+}
+
+.ldv-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ldv-ink);
+  font-size: 16px;
+}
+
+.ldv-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ldv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ldv-border);
+  background: var(--ldv-bg);
+  color: var(--ldv-ink);
+  font: 500 13px/1.2 inherit;
+  cursor: pointer;
+}
+
+.ldv-btn:hover {
+  background: var(--ldv-hover);
+}
+
+.ldv-btn-primary {
+  background: var(--ldv-accent);
+  border-color: var(--ldv-accent);
+  color: #ffffff;
+}
+
+.ldv-count,
+.ldv-status {
+  font-size: 12px;
+  color: var(--ldv-dim);
+  margin: 0 0 8px;
+}
+
+/* ── TreeView ── */
+.ldv-tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ldv-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border-radius: 7px;
+  padding-right: 8px;
+}
+
+.ldv-tree-row:hover {
+  background: var(--ldv-hover);
+}
+
+.ldv-tree-toggle,
+.ldv-tree-link {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--ldv-dim);
+  cursor: pointer;
+}
+
+.ldv-tree-spacer {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.ldv-tree-label {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ldv-ink);
+  text-align: start;
+  font: 500 14px/1.4 inherit;
+  cursor: pointer;
+}
+
+.ldv-pill {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ldv-accent-soft);
+  color: var(--ldv-accent);
+}
+
+.ldv-tree-val {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ldv-dim);
+}
+
+/* ── Treemap ── */
+.ldv-treemap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ldv-border);
+}
+
+.ldv-treemap-cell {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid var(--ldv-bg);
+  color: #ffffff;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.ldv-treemap-cell:hover,
+.ldv-treemap-active {
+  filter: brightness(1.12);
+  z-index: 2;
+}
+
+.ldv-treemap-name {
+  font-weight: 600;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ldv-treemap-meta {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* ── ExcelGrid ── */
+.ldv-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ldv-border);
+  border-radius: 10px;
+}
+
+.ldv-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ldv-grid-table th,
+.ldv-grid-table td {
+  padding: 8px 10px;
+  border-right: 1px solid var(--ldv-border);
+  border-bottom: 1px solid var(--ldv-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ldv-grid-table thead th {
+  background: var(--ldv-muted-bg);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.ldv-grid-table tfoot td {
+  background: var(--ldv-muted-bg);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.ldv-row-num {
+  width: 42px;
+  text-align: center !important;
+  color: var(--ldv-dim);
+  background: var(--ldv-muted-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ldv-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ldv-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ldv-col-letter {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--ldv-bg);
+  border: 1px solid var(--ldv-border);
+  font-size: 11px;
+  color: var(--ldv-dim);
+}
+
+.ldv-cell-input {
+  width: 100%;
+  min-width: 90px;
+  padding: 4px 6px;
+  border: 2px solid var(--ldv-accent);
+  border-radius: 4px;
+  background: var(--ldv-bg);
+  color: var(--ldv-ink);
+  font-size: 16px;
+}
+
+:is(.ldv-tab, .ldv-btn, .ldv-sort-btn, .ldv-tree-toggle, .ldv-tree-label, .ldv-treemap-cell):focus-visible {
+  outline: 2px solid var(--ldv-accent);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :is(.ldv-tab, .ldv-btn, .ldv-treemap-cell):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ldv-skeleton,
+  .ldv-treemap-cell {
+    animation: none !important;
+    transition: none !important;
+  }
+}

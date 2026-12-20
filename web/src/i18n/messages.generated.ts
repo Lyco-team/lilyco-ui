@@ -35,6 +35,27 @@ export const uiMessages = {
       "clearSearch": "清除搜索",
       "languageChanged": "语言已切换为中文",
       "themeChanged": "外观已切换为{mode}"
+    },
+    "dataViz": {
+      "dateView": "日期热力图",
+      "lineView": "折线趋势",
+      "pieView": "饼图分布",
+      "treeView": "树状结构",
+      "treemapView": "矩形树图",
+      "excelView": "Excel 表格",
+      "filterPlaceholder": "筛选行或节点...",
+      "exportCsv": "导出 Excel (CSV)",
+      "copyTsv": "复制 TSV",
+      "copied": "已复制到剪贴板",
+      "exported": "已导出 {count} 行数据",
+      "empty": "暂无可展示的数据",
+      "loading": "正在加载数据...",
+      "summaryCount": "计数",
+      "summarySum": "合计",
+      "summaryAvg": "均值",
+      "expandAll": "展开全部",
+      "collapseAll": "收起全部",
+      "rowsCount": "共 {count} 行"
     }
   },
   "en": {
@@ -72,6 +93,27 @@ export const uiMessages = {
       "clearSearch": "Clear search",
       "languageChanged": "Language switched to English",
       "themeChanged": "Theme switched to {mode}"
+    },
+    "dataViz": {
+      "dateView": "Date Heatmap",
+      "lineView": "Line Trend",
+      "pieView": "Pie Distribution",
+      "treeView": "Tree Hierarchy",
+      "treemapView": "Treemap",
+      "excelView": "Excel Grid",
+      "filterPlaceholder": "Filter rows or nodes...",
+      "exportCsv": "Export Excel (CSV)",
+      "copyTsv": "Copy TSV",
+      "copied": "Copied to clipboard",
+      "exported": "Exported {count} rows",
+      "empty": "No data available",
+      "loading": "Loading data...",
+      "summaryCount": "Count",
+      "summarySum": "Sum",
+      "summaryAvg": "Avg",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "rowsCount": "{count} rows"
     }
   }
 } as const;
