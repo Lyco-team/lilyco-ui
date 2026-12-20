@@ -63,18 +63,31 @@
       "types": "./dist-lib/moji.d.ts",
       "import": "./dist-lib/moji.js"
     },
-    "./moji.css": "./dist-lib/moji.css"
+    "./moji.css": "./dist-lib/moji.css",
+    "./i18n": {
+      "types": "./dist-lib/i18n.d.ts",
+      "import": "./dist-lib/i18n.js"
+    },
+    "./a11y": {
+      "types": "./dist-lib/a11y.d.ts",
+      "import": "./dist-lib/a11y.js"
+    },
+    "./shortcuts": {
+      "types": "./dist-lib/shortcuts.d.ts",
+      "import": "./dist-lib/shortcuts.js"
+    }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "dev": "node scripts/moonlight-css.mjs && vite",
+    "dev": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && vite",
+    "test": "node --test scripts/test-*.mjs",
     "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
-    "typecheck": "tsc --noEmit",
-    "build": "node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
-    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css && cp src/moji/moji.css dist-lib/moji.css",
-    "prepublishOnly": "npm run typecheck && npm run build:lib",
+    "typecheck": "node scripts/i18n-toml.mjs && tsc --noEmit",
+    "build": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
+    "build:lib": "node scripts/i18n-toml.mjs && node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css && cp src/moji/moji.css dist-lib/moji.css",
+    "prepublishOnly": "npm run typecheck && npm run build:lib && npm run test",
     "preview": "vite preview"
   },
   "peerDependencies": {

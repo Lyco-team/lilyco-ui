@@ -18,9 +18,63 @@ export {
 
 export {
   Preferences,
+  preferenceLabels,
   usePreferences,
   type PreferenceLabels,
 } from "./preferences";
+
+export {
+  LilycoProvider,
+  createTranslator,
+  formatMessage,
+  getUiMessages,
+  uiMessages,
+  useI18n,
+  useLilyco,
+  useOptionalLilyco,
+  type LilycoContextValue,
+  type LilycoProviderProps,
+  type MessageParams,
+  type UiLocale,
+  type UiMessageKey,
+  type UiMessages,
+} from "./i18n";
+
+export {
+  FOCUSABLE_SELECTOR,
+  LiveRegion,
+  SkipLink,
+  getFocusableElements,
+  restoreFocus,
+  trapFocusKeydown,
+  useAnnouncer,
+  type LiveAnnouncement,
+  type LivePoliteness,
+  type SkipLinkProps,
+} from "./a11y";
+
+export {
+  ShortcutHelpDialog,
+  createShortcutRegistry,
+  formatShortcut,
+  hasBlockingModal,
+  isBlockedByIme,
+  isEditableTarget,
+  matchesStroke,
+  parseShortcut,
+  toAriaKeyShortcuts,
+  useIsMac,
+  useShortcut,
+  useShortcuts,
+  type KeyStroke,
+  type KeyboardEventLike,
+  type ModifierFlags,
+  type ParsedShortcut,
+  type ShortcutBinding,
+  type ShortcutEntry,
+  type ShortcutHelpDialogProps,
+  type ShortcutOptions,
+} from "./shortcuts";
 
 export { IrisScene, type IrisTone } from "./iris/IrisScene";
 export { PortalLink, RouteSignal } from "./iris/RouteSignal";

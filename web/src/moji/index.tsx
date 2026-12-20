@@ -5,6 +5,7 @@ import type {
   ReactNode,
   Ref,
 } from "react";
+import { useOptionalLilyco } from "../i18n/provider";
 
 /**
  * Moji content primitives.
@@ -83,6 +84,7 @@ export function MojiChip({ active, className, ...rest }: MojiChipProps) {
   return (
     <Tag
       {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      aria-current={active && rest.href ? "page" : rest["aria-current"]}
       className={cx("moji-chip", active && "moji-chip-active", className)}
     />
   );
@@ -133,12 +135,15 @@ export function MojiSearch({
   onClear,
   placeholder,
   label,
-  clearLabel = "Clear",
+  clearLabel,
   inputRef,
   icon: Icon,
   className,
   id,
 }: MojiSearchProps) {
+  const ctx = useOptionalLilyco();
+  const resolvedClearLabel =
+    clearLabel ?? ctx?.messages.a11y.clearSearch ?? "Clear";
   return (
     <div className={cx("moji-search", className)} role="search">
       {Icon && (
@@ -168,7 +173,7 @@ export function MojiSearch({
         <button
           type="button"
           className="moji-search-clear"
-          aria-label={clearLabel}
+          aria-label={resolvedClearLabel}
           onClick={() => (onClear ? onClear() : onChange(""))}
         >
           <span aria-hidden="true">×</span>
