@@ -11,9 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - name: Typecheck & build web components
+      - name: Typecheck, build & test web components
         working-directory: web
         run: |
           bun install
           bun run typecheck
+          bun run build:lib
+          bun run test
           bun run build

@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 import { Drawer } from "vaul";
 import { X } from "lucide-react";
+import { useOptionalLilyco } from "../i18n/provider";
 
+// Component props DTO (>4 fields due to modal slots, labels, and state handlers).
 export interface ResponsiveCheckoutModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
   subtitle?: string;
+  /** Accessible close button label. Defaults to localized `closeModal`. */
+  closeLabel?: string;
   /** Desktop left column preview (e.g. full MetallicPassCard + highlights) */
   desktopPreview: ReactNode;
   /** Mobile compact top preview (e.g. max-w-[248px] compact MetallicPassCard) */
@@ -25,10 +29,14 @@ export function ResponsiveCheckoutModal({
   onClose,
   title,
   subtitle,
+  closeLabel,
   desktopPreview,
   mobilePreview,
   children,
 }: ResponsiveCheckoutModalProps) {
+  const ctx = useOptionalLilyco();
+  const resolvedCloseLabel =
+    closeLabel ?? ctx?.messages.a11y.closeModal ?? "Close";
   return (
     <Drawer.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Drawer.Portal>
@@ -50,10 +58,10 @@ export function ResponsiveCheckoutModal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md hover:bg-accent cursor-pointer"
+                aria-label={resolvedCloseLabel}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 

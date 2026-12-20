@@ -1,37 +1,62 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Command } from "cmdk";
 import { CornerDownLeft, Search, X } from "lucide-react";
+import { restoreFocus } from "../a11y/focus";
+import { SkipLink } from "../a11y/SkipLink";
+import { uiMessages } from "../i18n/messages.generated";
+import { useOptionalLilyco } from "../i18n/provider";
+import { formatMessage } from "../i18n/translator";
+import {
+  formatShortcut,
+  toAriaKeyShortcuts,
+  useIsMac,
+  useShortcut,
+  useShortcuts,
+  type ShortcutBinding,
+} from "../shortcuts";
 
+// Command item DTO (>4 fields due to label, grouping, search keywords, shortcut, and callback).
 export interface ClarityCommand {
   id: string;
   label: string;
   group?: string;
   keywords?: string[];
   hint?: string;
+  /** Optional executable shortcut spec (e.g. `"mod+shift+p"` or `"g h"`). */
+  shortcut?: string;
   icon?: ReactNode;
   disabled?: boolean;
   run: () => void;
 }
 
-export const commandLabels = {
+// Command palette labels DTO (>4 fields due to full search/nav/action copy).
+export interface CommandLabels {
+  search: string;
+  empty: string;
+  recent: string;
+  navigate: string;
+  run: string;
+  close: string;
+}
+
+export const commandLabels: Record<"zh" | "en", CommandLabels> = {
   zh: {
-    search: "搜索页面或执行命令",
-    empty: "没有匹配的命令",
-    recent: "最近使用",
-    navigate: "选择",
-    run: "执行",
-    close: "关闭",
+    search: uiMessages.zh.command.search,
+    empty: uiMessages.zh.command.empty,
+    recent: uiMessages.zh.command.recent,
+    navigate: uiMessages.zh.command.navigate,
+    run: uiMessages.zh.command.run,
+    close: uiMessages.zh.command.close,
   },
   en: {
-    search: "Search pages or run a command",
-    empty: "No matching commands",
-    recent: "Recently used",
-    navigate: "Navigate",
-    run: "Run",
-    close: "Close",
+    search: uiMessages.en.command.search,
+    empty: uiMessages.en.command.empty,
+    recent: uiMessages.en.command.recent,
+    navigate: uiMessages.en.command.navigate,
+    run: uiMessages.en.command.run,
+    close: uiMessages.en.command.close,
   },
 };
-export type CommandLabels = typeof commandLabels.en;
 type Mode = "light" | "dark";
 
 export function Kbd({ children }: { children: ReactNode }) {
@@ -39,52 +64,23 @@ export function Kbd({ children }: { children: ReactNode }) {
 }
 
 export function useCommandShortcut(toggle: () => void, enabled = true) {
-  useEffect(() => {
-    if (!enabled) return;
-    function key(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.repeat ||
-        event.isComposing ||
-        event.keyCode === 229 ||
-        event.altKey ||
-        event.shiftKey ||
-        event.metaKey === event.ctrlKey ||
-        event.key.toLowerCase() !== "k"
-      )
-        return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest(
-          'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
-        ) &&
-        !event.target.closest(".lc-dialog")
-      )
-        return;
-      if (
-        document.querySelector(
-          'dialog[open]:not(.lc-dialog), [role="dialog"][aria-modal="true"]:not(.lc-dialog)',
-        )
-      )
-        return;
-      event.preventDefault();
-      toggle();
-    }
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [toggle, enabled]);
+  useShortcut("mod+k", toggle, {
+    enabled,
+    allowInsideSelector: ".lc-dialog",
+  });
 }
 
+// Menu props DTO (>4 fields due to commands, i18n labels, theme mode, and persistence key).
 interface MenuProps {
   commands: readonly ClarityCommand[];
-  labels: CommandLabels;
+  labels?: CommandLabels;
   mode?: Mode;
   /** Optional app/account-specific key. Only recent command IDs are saved. */
   historyKey?: string;
 }
 
 function recentIds(key?: string): string[] {
-  if (!key) return [];
+  if (!key || typeof window === "undefined") return [];
   try {
     const data: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
     return Array.isArray(data)
@@ -99,11 +95,14 @@ function recentIds(key?: string): string[] {
 
 function Menu({
   commands,
-  labels,
+  labels: providedLabels,
   mode,
   historyKey,
   onDismiss,
 }: MenuProps & { onDismiss?: () => void }) {
+  const ctx = useOptionalLilyco();
+  const labels = providedLabels ?? ctx?.messages.command ?? commandLabels.en;
+  const isMac = useIsMac();
   const [recent, setRecent] = useState<string[]>([]);
   useEffect(() => {
     setRecent(recentIds(historyKey));
@@ -134,16 +133,28 @@ function Menu({
       }
     }
     onDismiss?.();
+    if (ctx) {
+      ctx.announce(
+        formatMessage(ctx.messages.command.executed, { label: item.label }),
+        "polite",
+      );
+    }
     item.run();
   }
   function render(id: string) {
     const item = items.get(id)!;
+    const shortcutTokens = item.shortcut
+      ? formatShortcut(item.shortcut, isMac)
+      : null;
     return (
       <Command.Item
         key={id}
         value={id}
         keywords={[item.label, ...(item.keywords ?? [])]}
         disabled={item.disabled}
+        aria-keyshortcuts={
+          item.shortcut ? toAriaKeyShortcuts(item.shortcut) : undefined
+        }
         onSelect={() => select(item)}
       >
         {item.icon && (
@@ -153,6 +164,13 @@ function Menu({
         )}
         <span className="lc-label">{item.label}</span>
         {item.hint && <small>{item.hint}</small>}
+        {shortcutTokens && (
+          <span className="lc-shortcut" aria-hidden="true">
+            {shortcutTokens.map((token, idx) => (
+              <Kbd key={idx}>{token}</Kbd>
+            ))}
+          </span>
+        )}
         <CornerDownLeft className="lc-return" size={15} aria-hidden />
       </Command.Item>
     );
@@ -215,43 +233,96 @@ export function CommandMenu(props: MenuProps) {
 
 export interface CommandPaletteProps extends MenuProps {
   shortcut?: boolean;
+  /** Bind each command's `shortcut` spec globally. Defaults to `true`. */
+  bindCommandShortcuts?: boolean;
   triggerLabel?: string;
 }
 
 export function CommandPalette({
   shortcut = true,
+  bindCommandShortcuts = true,
   triggerLabel,
   ...props
 }: CommandPaletteProps) {
+  const ctx = useOptionalLilyco();
+  const labels = props.labels ?? ctx?.messages.command ?? commandLabels.en;
   const dialog = useRef<HTMLDialogElement>(null);
+  const previousFocusRef = useRef<Element | null>(null);
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [mac, setMac] = useState(false);
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
-  useCommandShortcut(() => setOpen((current) => !current), shortcut);
-  useEffect(() => {
-    const element = dialog.current!;
-    if (!open) return;
-    element.showModal();
-    element.querySelector("input")?.focus();
-    return () => element.close();
-  }, [open]);
+  const mac = useIsMac();
+
+  function openPalette() {
+    if (typeof document !== "undefined") {
+      previousFocusRef.current = document.activeElement;
+    }
+    setOpen(true);
+  }
+
   function dismiss() {
     dialog.current?.close();
     setOpen(false);
+    restoreFocus(previousFocusRef.current);
   }
-  const label = triggerLabel ?? props.labels.search;
+
+  useCommandShortcut(() => {
+    setOpen((current) => {
+      if (!current && typeof document !== "undefined") {
+        previousFocusRef.current = document.activeElement;
+      }
+      return !current;
+    });
+  }, shortcut);
+
+  const commandBindings = useMemo<ShortcutBinding[]>(
+    () =>
+      props.commands
+        .filter((item): item is ClarityCommand & { shortcut: string } =>
+          Boolean(item.shortcut && !item.disabled),
+        )
+        .map((item) => ({
+          shortcut: item.shortcut,
+          run: () => {
+            if (ctx) {
+              ctx.announce(
+                formatMessage(ctx.messages.command.executed, {
+                  label: item.label,
+                }),
+                "polite",
+              );
+            }
+            item.run();
+          },
+        })),
+    [props.commands, ctx],
+  );
+
+  useShortcuts(commandBindings, {
+    enabled: bindCommandShortcuts && !open,
+  });
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element || !open) return;
+    if (!element.open) element.showModal();
+    element.querySelector("input")?.focus();
+    return () => {
+      if (element.open) element.close();
+    };
+  }, [open]);
+
+  const label = triggerLabel ?? labels.search;
   return (
     <>
       <button
         type="button"
         className="lc-trigger"
-        data-mode={props.mode}
-        onClick={() => setOpen(true)}
+        data-mode={props.mode ?? ctx?.mode}
+        onClick={openPalette}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={id}
-        aria-keyshortcuts={shortcut ? "Control+K Meta+K" : undefined}
+        aria-keyshortcuts={shortcut ? toAriaKeyShortcuts("mod+k") : undefined}
       >
         <Search size={16} aria-hidden />
         <span>{label}</span>
@@ -261,16 +332,30 @@ export function CommandPalette({
         className="lc-dialog"
         ref={dialog}
         id={id}
-        aria-label={props.labels.search}
-        onCancel={dismiss}
+        aria-label={labels.search}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismiss();
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) dismiss();
         }}
       >
-        {open && <Menu {...props} onDismiss={dismiss} />}
+        {open && <Menu {...props} labels={labels} onDismiss={dismiss} />}
       </dialog>
     </>
   );
+}
+
+// Shell layout props DTO (>4 fields due to landmark labels and skip-link target).
+export interface ClarityShellProps {
+  sidebar: ReactNode;
+  children: ReactNode;
+  inspector?: ReactNode;
+  mode: Mode;
+  mainId?: string;
+  sidebarLabel?: string;
+  skipLabel?: string;
 }
 
 export function ClarityShell({
@@ -278,18 +363,25 @@ export function ClarityShell({
   children,
   inspector,
   mode,
-}: {
-  sidebar: ReactNode;
-  children: ReactNode;
-  inspector?: ReactNode;
-  mode: Mode;
-}) {
+  mainId = "lc-main",
+  sidebarLabel,
+  skipLabel,
+}: ClarityShellProps) {
+  const ctx = useOptionalLilyco();
+  const navLabel =
+    sidebarLabel ?? ctx?.messages.a11y.sidebarNav ?? uiMessages.en.a11y.sidebarNav;
   return (
     <div className="lc-shell" data-mode={mode}>
-      <div className="lc-sidebar">{sidebar}</div>
-      <main>{children}</main>
+      <SkipLink targetId={mainId} label={skipLabel} />
+      <nav className="lc-sidebar" aria-label={navLabel}>
+        {sidebar}
+      </nav>
+      <main id={mainId} tabIndex={-1}>
+        {children}
+      </main>
       {inspector && <aside>{inspector}</aside>}
     </div>
   );
 }
+
 export { createCommandRegistry } from "./registry";
