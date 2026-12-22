@@ -13,6 +13,7 @@ export default defineConfig({
     moonlight: "src/components/cowardly-witch/Moonlight.tsx",
     openui: "src/openui/index.ts",
     moji: "src/moji/index.tsx",
+    studio: "src/studio/index.tsx",
   },
   outDir: "dist-lib",
   format: ["esm"],

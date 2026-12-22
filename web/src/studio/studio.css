@@ -1,0 +1,976 @@
+/*
+ * @lyco-team/lilyco-ui/studio.css
+ *
+ * Google AI Studio (/apps) inspired workspace shell & gallery primitives.
+ * Plain CSS (no Tailwind required). Powered by:
+ *   - Unified Material 3 light-dark() tokens (tokens.css)
+ *   - CSS Logical Properties + :dir(rtl) directional mirroring
+ *   - @container queries for component-level responsive grids
+ *   - @media (hover: hover) and (pointer: fine) vs (pointer: coarse)
+ *   - @media (forced-colors: active) & (prefers-reduced-motion: reduce)
+ *   - 100dvh viewport stability, overscroll-behavior: contain, touch-action: manipulation
+ */
+
+@import "../tokens/tokens.css";
+
+[data-lilyco-theme="studio"] {
+  font-family: var(--lyco-sys-font-sans);
+  font-optical-sizing: auto;
+  font-size: var(--lyco-sys-body-md-size);
+  line-height: var(--lyco-sys-body-md-lh);
+  background: var(--lyco-sys-surface-rail);
+  color: var(--lyco-sys-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+[data-lilyco-theme="studio"] *,
+[data-lilyco-theme="studio"] *::before,
+[data-lilyco-theme="studio"] *::after {
+  box-sizing: border-box;
+}
+
+[data-lilyco-theme="studio"] :where(h1, h2, h3, h4, p, ul, ol) {
+  margin: 0;
+}
+
+[data-lilyco-theme="studio"] :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+[data-lilyco-theme="studio"] :focus-visible {
+  outline: 2px solid var(--lyco-sys-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Workspace Shell (Desktop Rail + Elevated Sheet + Mobile Drawer) ──── */
+
+.lyco-studio-shell {
+  display: grid;
+  grid-template-columns: var(--lyco-sys-rail-width) minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--lyco-sys-surface-rail);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.lyco-studio-shell[data-rail-collapsed="true"] {
+  grid-template-columns: var(--lyco-sys-rail-collapsed) minmax(0, 1fr);
+}
+
+.lyco-studio-shell[data-has-rail="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lyco-studio-shell {
+    transition: grid-template-columns var(--lyco-sys-duration-medium) var(--lyco-sys-ease-standard);
+  }
+}
+
+/* Left Navigation Rail */
+.lyco-studio-rail {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lyco-sys-surface-rail);
+  padding-block: 10px 14px;
+  padding-inline: 10px;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.lyco-studio-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 48px;
+  padding-inline: 6px;
+  margin-block-end: 8px;
+}
+
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail-head {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.lyco-studio-rail-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lyco-sys-outline-subtle) transparent;
+}
+
+.lyco-studio-rail-foot {
+  margin-block-start: auto;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--lyco-sys-outline-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Elevated Rounded Workspace Sheet (Signature AI Studio Frame) */
+.lyco-studio-workspace {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--lyco-sys-surface-stage);
+  border-inline-start: 1px solid var(--lyco-sys-outline-subtle);
+  border-block-start: 1px solid var(--lyco-sys-outline-subtle);
+  border-start-start-radius: 20px;
+  margin-block-start: 8px;
+  overflow-x: clip;
+}
+
+.lyco-studio-shell[data-has-rail="false"] .lyco-studio-workspace {
+  border-inline-start: 0;
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  margin-block-start: 0;
+}
+
+/* Sticky Topbar inside Workspace */
+.lyco-studio-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: var(--lyco-sys-topbar-height);
+  padding-block: 8px;
+  padding-inline: clamp(14px, 2.5vw, 28px);
+  background: color-mix(in srgb, var(--lyco-sys-surface-stage) 88%, transparent);
+  border-block-end: 1px solid var(--lyco-sys-outline-subtle);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .lyco-studio-topbar {
+      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      backdrop-filter: blur(14px) saturate(125%);
+    }
+  }
+}
+
+.lyco-studio-topbar-start,
+.lyco-studio-topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.lyco-studio-topbar-end {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lyco-studio-topbar-title {
+  font-size: var(--lyco-sys-title-sm-size);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--lyco-sys-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Main Scrollable Content Area (Container Query Root!) */
+.lyco-studio-main {
+  container-type: inline-size;
+  container-name: studio-main;
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding-block: clamp(18px, 3vw, 34px) clamp(40px, 6vw, 72px);
+  padding-inline: clamp(14px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+  min-inline-size: 0;
+}
+
+.lyco-studio-main:focus {
+  outline: none;
+}
+
+.lyco-studio-main[data-width="narrow"] {
+  max-inline-size: 860px;
+}
+
+.lyco-studio-main[data-width="full"] {
+  max-inline-size: 1440px;
+}
+
+/* Icon Buttons */
+.lyco-studio-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  min-inline-size: 38px;
+  min-block-size: 38px;
+  border: 1px solid transparent;
+  border-radius: var(--lyco-sys-corner-full);
+  background: transparent;
+  color: var(--lyco-sys-on-surface-variant);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (pointer: coarse) {
+  .lyco-studio-icon-btn {
+    inline-size: var(--lyco-sys-touch-target);
+    block-size: var(--lyco-sys-touch-target);
+    min-inline-size: var(--lyco-sys-touch-target);
+    min-block-size: var(--lyco-sys-touch-target);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-icon-btn:hover {
+    background: var(--lyco-sys-hover);
+    color: var(--lyco-sys-on-surface);
+  }
+}
+
+.lyco-studio-icon-btn:active {
+  background: var(--lyco-sys-active);
+}
+
+.lyco-studio-mobile-trigger {
+  display: none;
+}
+
+/* Mobile Drawer */
+.lyco-studio-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  background: var(--lyco-sys-scrim);
+  overscroll-behavior: contain;
+}
+
+.lyco-studio-drawer-panel {
+  position: relative;
+  inline-size: min(296px, 84vw);
+  block-size: 100vh;
+  block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lyco-sys-surface-rail);
+  border-inline-end: 1px solid var(--lyco-sys-outline-subtle);
+  box-shadow: var(--lyco-sys-shadow-dialog);
+  padding-block: max(12px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px));
+  padding-inline: 12px;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 960px) {
+  .lyco-studio-shell,
+  .lyco-studio-shell[data-rail-collapsed="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lyco-studio-rail {
+    display: none;
+  }
+  .lyco-studio-workspace {
+    border-inline-start: 0;
+    border-block-start: 0;
+    border-start-start-radius: 0;
+    margin-block-start: 0;
+  }
+  .lyco-studio-mobile-trigger {
+    display: inline-grid;
+  }
+}
+
+/* ── Navigation Group & Items ──────────────────────────────────────────── */
+
+.lyco-studio-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lyco-studio-nav-heading {
+  padding-block: 4px 6px;
+  padding-inline: 12px;
+  font-size: var(--lyco-sys-label-sm-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lyco-sys-on-surface-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail .lyco-studio-nav-heading {
+  display: none;
+}
+
+.lyco-studio-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  inline-size: 100%;
+  min-block-size: 40px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--lyco-sys-corner-full);
+  background: transparent;
+  color: var(--lyco-sys-on-surface-variant);
+  font: 500 var(--lyco-sys-label-lg-size) / 1.3 var(--lyco-sys-font-sans);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .lyco-studio-nav-item {
+    min-block-size: var(--lyco-sys-touch-target);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-nav-item:hover {
+    background: var(--lyco-sys-hover);
+    color: var(--lyco-sys-on-surface);
+  }
+}
+
+.lyco-studio-nav-item:active {
+  background: var(--lyco-sys-active);
+}
+
+.lyco-studio-nav-item[aria-current="page"],
+.lyco-studio-nav-item[data-active="true"] {
+  background: var(--lyco-sys-surface-container-high);
+  color: var(--lyco-sys-on-surface);
+  font-weight: 600;
+}
+
+.lyco-studio-nav-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--lyco-sys-on-surface-muted);
+}
+
+.lyco-studio-nav-item[aria-current="page"] .lyco-studio-nav-icon,
+.lyco-studio-nav-item[data-active="true"] .lyco-studio-nav-icon {
+  color: var(--lyco-sys-on-surface);
+}
+
+.lyco-studio-nav-label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyco-studio-nav-badge {
+  flex-shrink: 0;
+  padding-block: 1px;
+  padding-inline: 7px;
+  border-radius: var(--lyco-sys-corner-full);
+  background: var(--lyco-sys-primary-container);
+  color: var(--lyco-sys-on-primary-container);
+  font-family: var(--lyco-sys-font-mono);
+  font-size: var(--lyco-sys-label-sm-size);
+  font-weight: 600;
+}
+
+.lyco-studio-nav-ext {
+  flex-shrink: 0;
+  color: var(--lyco-sys-on-surface-muted);
+  font-size: 13px;
+}
+
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail .lyco-studio-nav-item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail .lyco-studio-nav-label,
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail .lyco-studio-nav-badge,
+.lyco-studio-shell[data-rail-collapsed="true"] .lyco-studio-rail .lyco-studio-nav-ext {
+  display: none;
+}
+
+/* ── Hero & Capsule Composer / Search Bar ──────────────────────────────── */
+
+.lyco-studio-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-inline-size: 740px;
+}
+
+.lyco-studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--lyco-sys-label-md-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--lyco-sys-accent);
+}
+
+.lyco-studio-headline {
+  font-size: var(--lyco-sys-display-sm-size);
+  line-height: var(--lyco-sys-display-sm-lh);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--lyco-sys-on-surface);
+}
+
+.lyco-studio-lead {
+  font-size: var(--lyco-sys-body-lg-size);
+  line-height: var(--lyco-sys-body-lg-lh);
+  color: var(--lyco-sys-on-surface-variant);
+}
+
+.lyco-studio-composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 56px;
+  padding-block: 6px;
+  padding-inline: 18px 10px;
+  border-radius: var(--lyco-sys-corner-2xl);
+  border: 1px solid var(--lyco-sys-outline-card);
+  background: var(--lyco-sys-surface-elevated);
+  box-shadow: var(--lyco-sys-shadow-card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lyco-studio-composer {
+    transition:
+      border-color var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard),
+      box-shadow var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard);
+  }
+}
+
+.lyco-studio-composer:focus-within {
+  border-color: var(--lyco-sys-focus-ring);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--lyco-sys-focus-ring) 16%, transparent),
+    var(--lyco-sys-shadow-card);
+}
+
+.lyco-studio-composer-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--lyco-sys-on-surface-muted);
+}
+
+.lyco-studio-composer input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--lyco-sys-on-surface);
+  font: 400 16px / 1.45 var(--lyco-sys-font-sans);
+}
+
+.lyco-studio-composer input:focus-visible {
+  outline: none;
+}
+
+.lyco-studio-composer input::placeholder {
+  color: var(--lyco-sys-on-surface-muted);
+}
+
+.lyco-studio-composer input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.lyco-studio-composer-clear {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: var(--lyco-sys-corner-full);
+  background: var(--lyco-sys-surface-container-high);
+  color: var(--lyco-sys-on-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (pointer: coarse) {
+  .lyco-studio-composer-clear {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-composer-clear:hover {
+    background: var(--lyco-sys-surface-container-highest);
+  }
+}
+
+/* ── Horizontal Scroll-Snap Feature / Filter Chips ─────────────────────── */
+
+.lyco-studio-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-block: 2px;
+  scrollbar-width: none;
+}
+
+.lyco-studio-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.lyco-studio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  min-block-size: 36px;
+  padding-block: 6px;
+  padding-inline: 14px;
+  border: 1px solid var(--lyco-sys-outline-card);
+  border-radius: var(--lyco-sys-corner-full);
+  background: var(--lyco-sys-surface-elevated);
+  color: var(--lyco-sys-on-surface-variant);
+  font: 500 var(--lyco-sys-label-lg-size) / 1.2 var(--lyco-sys-font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .lyco-studio-chip {
+    min-block-size: 44px;
+    padding-inline: 16px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-chip:hover {
+    background: var(--lyco-sys-surface-container);
+    color: var(--lyco-sys-on-surface);
+    border-color: var(--lyco-sys-outline-variant);
+  }
+}
+
+.lyco-studio-chip[aria-pressed="true"],
+.lyco-studio-chip[data-active="true"] {
+  background: var(--lyco-sys-primary);
+  color: var(--lyco-sys-on-primary);
+  border-color: var(--lyco-sys-primary);
+}
+
+/* ── Studio Gallery Section & @container Responsive App Cards ──────────── */
+
+.lyco-studio-gallery {
+  container-type: inline-size;
+  container-name: studio-gallery;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 18px 20px;
+  padding-inline: clamp(14px, 2.2vw, 22px);
+  border-radius: var(--lyco-sys-corner-xl);
+  background: var(--lyco-sys-surface-container);
+  border: 1px solid var(--lyco-sys-outline-subtle);
+}
+
+.lyco-studio-gallery[data-surface="plain"] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.lyco-studio-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lyco-studio-section-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lyco-studio-section-title {
+  font-size: var(--lyco-sys-title-md-size);
+  line-height: var(--lyco-sys-title-md-lh);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--lyco-sys-on-surface);
+}
+
+.lyco-studio-section-count {
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: var(--lyco-sys-corner-full);
+  background: var(--lyco-sys-surface-container-highest);
+  color: var(--lyco-sys-on-surface-variant);
+  font-family: var(--lyco-sys-font-mono);
+  font-size: var(--lyco-sys-label-sm-size);
+  font-weight: 600;
+}
+
+.lyco-studio-section-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--lyco-sys-label-lg-size);
+  font-weight: 500;
+  color: var(--lyco-sys-link);
+  text-decoration: none;
+  padding-block: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-section-action:hover {
+    color: var(--lyco-sys-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.lyco-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@container studio-gallery (min-width: 520px) {
+  .lyco-studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container studio-gallery (min-width: 816px) {
+  .lyco-studio-grid[data-columns="auto"],
+  .lyco-studio-grid[data-columns="3"],
+  .lyco-studio-grid[data-columns="4"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container studio-gallery (min-width: 1080px) {
+  .lyco-studio-grid[data-columns="auto"],
+  .lyco-studio-grid[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* App / Service Card */
+.lyco-studio-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  block-size: 100%;
+  min-block-size: 112px;
+  padding: 16px;
+  border-radius: var(--lyco-sys-corner-lg);
+  border: 1px solid var(--lyco-sys-outline-card);
+  background: var(--lyco-sys-surface-elevated);
+  color: var(--lyco-sys-on-surface);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lyco-studio-card[data-variant="compact"] {
+  flex-direction: row;
+  align-items: center;
+  min-block-size: 72px;
+  padding-block: 12px;
+  padding-inline: 14px;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lyco-studio-card {
+    transition:
+      background-color var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard),
+      border-color var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard),
+      box-shadow var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard),
+      transform var(--lyco-sys-duration-fast) var(--lyco-sys-ease-standard);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-card:hover {
+    background: var(--lyco-sys-surface-bright);
+    border-color: var(--lyco-sys-outline-variant);
+    box-shadow: var(--lyco-sys-shadow-card-hover);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lyco-studio-card:hover {
+      transform: translateY(-2px);
+    }
+    .lyco-studio-card:hover .lyco-studio-card-go {
+      transform: translateX(3px);
+      color: var(--lyco-sys-on-surface);
+    }
+    .lyco-studio-card:dir(rtl):hover .lyco-studio-card-go {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+.lyco-studio-card:active {
+  background: var(--lyco-sys-surface-container-high);
+}
+
+.lyco-studio-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lyco-studio-card-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: var(--lyco-sys-corner-md);
+  background: var(--lyco-sys-surface-container-high);
+  color: var(--lyco-sys-on-surface);
+  border: 1px solid var(--lyco-sys-outline-subtle);
+  flex-shrink: 0;
+}
+
+.lyco-studio-card[data-tone="blue"] .lyco-studio-card-icon {
+  background: var(--lyco-sys-info-container);
+  color: var(--lyco-sys-on-info-container);
+}
+.lyco-studio-card[data-tone="green"] .lyco-studio-card-icon {
+  background: var(--lyco-sys-success-container);
+  color: var(--lyco-sys-on-success-container);
+}
+.lyco-studio-card[data-tone="amber"] .lyco-studio-card-icon {
+  background: var(--lyco-sys-warning-container);
+  color: var(--lyco-sys-on-warning-container);
+}
+.lyco-studio-card[data-tone="purple"] .lyco-studio-card-icon {
+  background: light-dark(#efe6ff, #31234d);
+  color: light-dark(#5c2db8, #d9bafd);
+}
+
+.lyco-studio-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.lyco-studio-card-title {
+  font-size: var(--lyco-sys-title-sm-size);
+  line-height: 1.38;
+  font-weight: 600;
+  color: var(--lyco-sys-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyco-studio-card-desc {
+  font-size: var(--lyco-sys-body-sm-size);
+  line-height: 1.5;
+  color: var(--lyco-sys-on-surface-variant);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lyco-studio-card-foot {
+  margin-block-start: auto;
+  padding-block-start: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lyco-studio-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: var(--lyco-sys-corner-full);
+  background: var(--lyco-sys-surface-container);
+  color: var(--lyco-sys-on-surface-muted);
+  font-size: var(--lyco-sys-label-sm-size);
+  font-weight: 500;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyco-studio-card-go {
+  flex-shrink: 0;
+  color: var(--lyco-sys-on-surface-muted);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* RTL mirroring for directional glyphs */
+:dir(rtl) .lyco-studio-card-go,
+:dir(rtl) .lyco-studio-nav-ext {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Status Banner */
+.lyco-studio-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: var(--lyco-sys-corner-md);
+  border: 1px solid var(--lyco-sys-outline-subtle);
+  background: var(--lyco-sys-surface-container);
+  color: var(--lyco-sys-on-surface-variant);
+  font-size: var(--lyco-sys-body-sm-size);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+
+.lyco-studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 40px;
+  padding-block: 8px;
+  padding-inline: 18px;
+  border-radius: var(--lyco-sys-corner-full);
+  border: 1px solid transparent;
+  font: 500 var(--lyco-sys-label-lg-size) / 1.25 var(--lyco-sys-font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .lyco-studio-btn {
+    min-block-size: var(--lyco-sys-touch-target);
+  }
+}
+
+.lyco-studio-btn-primary {
+  background: var(--lyco-sys-primary);
+  color: var(--lyco-sys-on-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-btn-primary:hover {
+    background: var(--lyco-sys-primary-hover);
+  }
+}
+
+.lyco-studio-btn-tonal {
+  background: var(--lyco-sys-surface-container-high);
+  color: var(--lyco-sys-on-surface);
+  border-color: var(--lyco-sys-outline-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-btn-tonal:hover {
+    background: var(--lyco-sys-surface-container-highest);
+  }
+}
+
+.lyco-studio-btn-ghost {
+  background: transparent;
+  color: var(--lyco-sys-on-surface);
+  border-color: var(--lyco-sys-outline-variant);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lyco-studio-btn-ghost:hover {
+    background: var(--lyco-sys-hover);
+  }
+}
+
+/* ── Reduced Motion & High Contrast Forced Colors ──────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lilyco-theme="studio"] *,
+  [data-lilyco-theme="studio"] *::before,
+  [data-lilyco-theme="studio"] *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-lilyco-theme="studio"] :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .lyco-studio-composer:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .lyco-studio-workspace,
+  .lyco-studio-gallery,
+  .lyco-studio-card,
+  .lyco-studio-composer,
+  .lyco-studio-chip,
+  .lyco-studio-btn,
+  .lyco-studio-banner {
+    border: 1px solid CanvasText;
+  }
+  .lyco-studio-nav-item[aria-current="page"],
+  .lyco-studio-nav-item[data-active="true"],
+  .lyco-studio-chip[aria-pressed="true"],
+  .lyco-studio-chip[data-active="true"] {
+    border: 2px solid Highlight;
+    forced-color-adjust: none;
+  }
+}

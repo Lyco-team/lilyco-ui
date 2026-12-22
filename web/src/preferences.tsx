@@ -78,6 +78,21 @@ export function usePreferences() {
     };
   }, [language]);
 
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    const previousMode = root.getAttribute("data-mode");
+    if (theme === "auto") {
+      root.removeAttribute("data-mode");
+    } else {
+      root.setAttribute("data-mode", theme);
+    }
+    return () => {
+      if (previousMode === null) root.removeAttribute("data-mode");
+      else root.setAttribute("data-mode", previousMode);
+    };
+  }, [theme]);
+
   const chooseLanguage = useCallback((value: string) => {
     const next = languageChoice(value);
     setLocale(next);

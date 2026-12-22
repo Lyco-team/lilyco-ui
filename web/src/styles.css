@@ -1,67 +1,42 @@
 /* @lyco-team/lilyco-ui shared styles — import "@lyco-team/lilyco-ui/styles.css" in host apps */
 @source "./components";
-
-@keyframes card-sheen {
-  0% {
-    transform: translateX(-140%) skewX(-24deg);
-  }
-  55%,
-  100% {
-    transform: translateX(240%) skewX(-24deg);
-  }
-}
-
-.animate-card-sheen {
-  animation: card-sheen 4.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-card-sheen {
-    animation: none;
-  }
-}
+@import "./tokens/tokens.css";
 
 /* Opt-in content surfaces. No global theme overrides. */
 [data-lilyco-theme="moji"] {
-  color-scheme: dark;
-  --moji-rail: #171717;
-  --moji-inset: #1c1c1c;
-  --moji-canvas: #212121;
-  --moji-control: #262626;
-  --moji-hover: #2a2a2a;
-  --moji-active: #303030;
-  --moji-line: #3f3f3f;
-  --moji-muted: #b4b4b4;
-  --moji-text: #ececec;
+  color-scheme: light dark;
+  --moji-rail: var(--lyco-sys-surface-rail, light-dark(#f5f5f5, #171717));
+  --moji-inset: var(--lyco-sys-surface-container-low, light-dark(#f8fafd, #1b1b1b));
+  --moji-canvas: var(--lyco-sys-surface-stage, light-dark(#fcfcfc, #191919));
+  --moji-control: var(--lyco-sys-surface-control, light-dark(#f2f2f2, #242527));
+  --moji-hover: var(--lyco-sys-hover, light-dark(rgba(28, 28, 28, 0.055), rgba(255, 255, 255, 0.075)));
+  --moji-active: var(--lyco-sys-active, light-dark(rgba(28, 28, 28, 0.09), rgba(255, 255, 255, 0.13)));
+  --moji-line: var(--lyco-sys-outline-variant, light-dark(#c6c6ca, #45474a));
+  --moji-muted: var(--lyco-sys-on-surface-variant, light-dark(#45474a, #c6c6ca));
+  --moji-text: var(--lyco-sys-on-surface, light-dark(#1c1b1b, #e5e2e1));
   --moji-column: 768px;
   --moji-sidebar: 264px;
   --moji-gutter: 16px;
-  --moji-radius: 12px;
-  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --moji-radius: var(--lyco-sys-corner-md, 12px);
+  --moji-font: var(--lyco-sys-font-sans, "Google Sans Flex", "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif);
   font-family: var(--moji-font);
+  font-optical-sizing: auto;
   background: var(--moji-canvas);
   color: var(--moji-text);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
 }
 
 [data-lilyco-theme="moji"] :focus-visible {
-  outline: 2px solid var(--moji-text);
+  outline: 2px solid var(--lyco-sys-focus-ring, var(--moji-text));
   outline-offset: 2px;
 }
 
 [data-lilyco-theme="moji"][data-mode="light"] {
   color-scheme: light;
-  --moji-rail: #f5f5f5;
-  --moji-inset: #f8f8f8;
-  --moji-canvas: #ffffff;
-  --moji-control: #f2f2f2;
-  --moji-hover: #ededed;
-  --moji-active: #e1e1e1;
-  --moji-line: #cecece;
-  --moji-muted: #535353;
-  --moji-text: #191919;
 }
-[data-lilyco-theme="moji"] {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+[data-lilyco-theme="moji"][data-mode="dark"] {
+  color-scheme: dark;
 }
 [data-lilyco-theme="moji"] .lyco-preferences {
   display: flex;
@@ -69,9 +44,10 @@
   gap: 8px;
 }
 [data-lilyco-theme="moji"] .lyco-preferences select {
-  max-width: 100%;
-  min-height: 44px;
-  padding: 6px 10px;
+  max-inline-size: 100%;
+  min-block-size: var(--lyco-sys-touch-target, 44px);
+  padding-block: 6px;
+  padding-inline: 10px;
   background: var(--moji-control);
   color: var(--moji-text);
   border: 1px solid var(--moji-muted);

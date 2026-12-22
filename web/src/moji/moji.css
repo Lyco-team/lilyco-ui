@@ -1,47 +1,44 @@
 /*
  * @lyco-team/lilyco-ui/moji.css
  * Moji content primitives. Plain CSS, no Tailwind required.
- * Tokens mirror styles.css so this file can be imported on its own.
+ * Powered by unified Material 3 light-dark() tokens, CSS Logical Properties,
+ * @container responsive grids, and pointer/hover capability queries.
  */
 
 [data-lilyco-theme="moji"] {
-  color-scheme: dark;
-  --moji-rail: #171717;
-  --moji-inset: #1c1c1c;
-  --moji-canvas: #212121;
-  --moji-control: #262626;
-  --moji-hover: #2a2a2a;
-  --moji-active: #303030;
-  --moji-line: #3f3f3f;
-  --moji-muted: #b4b4b4;
-  --moji-text: #ececec;
+  color-scheme: light dark;
+  --moji-rail: var(--lyco-sys-surface-rail, light-dark(#f5f5f5, #171717));
+  --moji-inset: var(--lyco-sys-surface-container-low, light-dark(#f8fafd, #1b1b1b));
+  --moji-canvas: var(--lyco-sys-surface-stage, light-dark(#fcfcfc, #191919));
+  --moji-control: var(--lyco-sys-surface-control, light-dark(#f2f2f2, #242527));
+  --moji-hover: var(--lyco-sys-hover, light-dark(rgba(28, 28, 28, 0.055), rgba(255, 255, 255, 0.075)));
+  --moji-active: var(--lyco-sys-active, light-dark(rgba(28, 28, 28, 0.09), rgba(255, 255, 255, 0.13)));
+  --moji-line: var(--lyco-sys-outline-variant, light-dark(#c6c6ca, #45474a));
+  --moji-muted: var(--lyco-sys-on-surface-variant, light-dark(#45474a, #c6c6ca));
+  --moji-text: var(--lyco-sys-on-surface, light-dark(#1c1b1b, #e5e2e1));
   --moji-column: 768px;
   --moji-column-wide: 1040px;
   --moji-sidebar: 264px;
   --moji-gutter: 16px;
-  --moji-radius: 12px;
-  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system,
-    "Segoe UI", sans-serif;
+  --moji-radius: var(--lyco-sys-corner-md, 12px);
+  --moji-font: var(--lyco-sys-font-sans, "Google Sans Flex", "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif);
   font-family: var(--moji-font);
+  font-optical-sizing: auto;
   background: var(--moji-canvas);
   color: var(--moji-text);
+  touch-action: manipulation;
 }
 
 [data-lilyco-theme="moji"][data-mode="light"] {
   color-scheme: light;
-  --moji-rail: #f5f5f5;
-  --moji-inset: #f8f8f8;
-  --moji-canvas: #ffffff;
-  --moji-control: #f2f2f2;
-  --moji-hover: #ededed;
-  --moji-active: #e1e1e1;
-  --moji-line: #cecece;
-  --moji-muted: #535353;
-  --moji-text: #191919;
+}
+
+[data-lilyco-theme="moji"][data-mode="dark"] {
+  color-scheme: dark;
 }
 
 [data-lilyco-theme="moji"] :focus-visible {
-  outline: 2px solid var(--moji-text);
+  outline: 2px solid var(--lyco-sys-focus-ring, var(--moji-text));
   outline-offset: 2px;
 }
 
@@ -76,13 +73,16 @@
   list-style: none;
 }
 .moji-column {
-  width: 100%;
-  max-width: var(--moji-column);
+  container-type: inline-size;
+  container-name: moji-column;
+  inline-size: 100%;
+  max-inline-size: var(--moji-column);
   margin-inline: auto;
-  padding: 0 var(--moji-gutter) 64px;
+  padding-block: 0 64px;
+  padding-inline: var(--moji-gutter);
 }
 .moji-column-wide {
-  max-width: var(--moji-column-wide);
+  max-inline-size: var(--moji-column-wide);
 }
 
 /* ── Type helpers ──────────────────────────────────────────────────── */
@@ -158,9 +158,11 @@ a.moji-chip::after {
   position: absolute;
   inset: -8px -2px;
 }
-a.moji-chip:hover {
-  background: var(--moji-hover);
-  color: var(--moji-text);
+@media (hover: hover) and (pointer: fine) {
+  a.moji-chip:hover {
+    background: var(--moji-hover);
+    color: var(--moji-text);
+  }
 }
 .moji-chip-active {
   color: var(--moji-text);
@@ -198,15 +200,19 @@ a.moji-chip:hover {
   background: var(--moji-text);
   color: var(--moji-canvas) !important;
 }
-.moji-button-primary:hover {
-  opacity: 0.9;
+@media (hover: hover) and (pointer: fine) {
+  .moji-button-primary:hover {
+    opacity: 0.9;
+  }
 }
 .moji-button-ghost {
   border: 1px solid var(--moji-line);
   color: var(--moji-text);
 }
-.moji-button-ghost:hover {
-  background: var(--moji-hover);
+@media (hover: hover) and (pointer: fine) {
+  .moji-button-ghost:hover {
+    background: var(--moji-hover);
+  }
 }
 
 /* ── Search ────────────────────────────────────────────────────────── */
@@ -215,8 +221,9 @@ a.moji-chip:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 52px;
-  padding: 4px 6px 4px 18px;
+  min-block-size: 52px;
+  padding-block: 4px;
+  padding-inline: 18px 6px;
   border: 1px solid var(--moji-line);
   border-radius: 26px;
   background: var(--moji-control);
@@ -298,27 +305,30 @@ a.moji-chip:hover {
   display: grid;
   gap: 8px;
 }
-@media (min-width: 640px) {
+@container moji-column (min-width: 600px) {
   .moji-list-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .moji-list-item {
-  min-width: 0;
+  min-inline-size: 0;
 }
 .moji-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  height: 100%;
-  min-height: 64px;
-  padding: 12px 14px;
+  block-size: 100%;
+  min-block-size: 64px;
+  padding-block: 12px;
+  padding-inline: 14px;
   border-radius: var(--moji-radius);
   background: var(--moji-inset);
   transition: background-color 0.12s;
 }
-.moji-row:hover {
-  background: var(--moji-hover);
+@media (hover: hover) and (pointer: fine) {
+  .moji-row:hover {
+    background: var(--moji-hover);
+  }
 }
 .moji-row:active {
   background: var(--moji-active);
@@ -368,9 +378,25 @@ a.moji-chip:hover {
   text-align: center;
   transition: transform 0.14s;
 }
-.moji-row:hover .moji-row-go {
-  transform: translateX(2px);
-  color: var(--moji-text);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .moji-row:hover .moji-row-go {
+    transform: translateX(2px);
+    color: var(--moji-text);
+  }
+  .moji-row:dir(rtl):hover .moji-row-go {
+    transform: translateX(-2px);
+  }
+}
+:dir(rtl) .moji-row-go {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+@media (pointer: coarse) {
+  .moji-button,
+  .moji-search-clear {
+    min-block-size: 48px;
+    min-inline-size: 48px;
+  }
 }
 @media (max-width: 479px) {
   .moji-row-meta {

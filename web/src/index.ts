@@ -177,3 +177,25 @@ export {
   type MojiShellProps,
   type MojiTopbarProps,
 } from "./moji";
+
+export {
+  StudioAppCard,
+  StudioButton,
+  StudioChip,
+  StudioChipStrip,
+  StudioComposer,
+  StudioGallery,
+  StudioNavGroup,
+  StudioNavItem,
+  StudioShell,
+  type StudioAppCardProps,
+  type StudioAppCardTone,
+  type StudioButtonProps,
+  type StudioChipProps,
+  type StudioChipStripProps,
+  type StudioComposerProps,
+  type StudioGalleryProps,
+  type StudioNavGroupProps,
+  type StudioNavItemProps,
+  type StudioShellProps,
+} from "./studio";

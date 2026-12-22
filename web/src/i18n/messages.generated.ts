@@ -56,6 +56,15 @@ export const uiMessages = {
       "expandAll": "展开全部",
       "collapseAll": "收起全部",
       "rowsCount": "共 {count} 行"
+    },
+    "studio": {
+      "openNav": "打开导航菜单",
+      "closeNav": "关闭导航菜单",
+      "collapseRail": "收起侧边栏",
+      "expandRail": "展开侧边栏",
+      "primaryNav": "主导航",
+      "clearSearch": "清空搜索",
+      "externalLink": "在新标签页打开"
     }
   },
   "en": {
@@ -114,6 +123,15 @@ export const uiMessages = {
       "expandAll": "Expand all",
       "collapseAll": "Collapse all",
       "rowsCount": "{count} rows"
+    },
+    "studio": {
+      "openNav": "Open navigation menu",
+      "closeNav": "Close navigation menu",
+      "collapseRail": "Collapse sidebar",
+      "expandRail": "Expand sidebar",
+      "primaryNav": "Primary navigation",
+      "clearSearch": "Clear search",
+      "externalLink": "Opens in a new tab"
     }
   }
 } as const;

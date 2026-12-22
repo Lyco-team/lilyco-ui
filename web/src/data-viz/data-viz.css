@@ -4,29 +4,27 @@
  * Plain CSS, zero Tailwind requirement, 4-breakpoint responsive, 44px mobile touch targets, forced-colors safe.
  */
 :is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher) {
-  --ldv-bg: #ffffff;
-  --ldv-muted-bg: #f4f5f7;
-  --ldv-hover: #eceef2;
-  --ldv-border: #e2e5ea;
-  --ldv-ink: #111827;
-  --ldv-dim: #525d6d;
-  --ldv-accent: #0f766e;
-  --ldv-accent-soft: #e6f6f4;
-  color-scheme: light;
+  --ldv-bg: var(--lyco-sys-surface-elevated, light-dark(#ffffff, #1f1f1f));
+  --ldv-muted-bg: var(--lyco-sys-surface-container, light-dark(#f0f4f9, #1e1f20));
+  --ldv-hover: var(--lyco-sys-hover, light-dark(rgba(28, 28, 28, 0.055), rgba(255, 255, 255, 0.075)));
+  --ldv-border: var(--lyco-sys-outline-card, light-dark(rgba(28, 28, 28, 0.1), rgba(255, 255, 255, 0.1)));
+  --ldv-ink: var(--lyco-sys-on-surface, light-dark(#1c1b1b, #e5e2e1));
+  --ldv-dim: var(--lyco-sys-on-surface-variant, light-dark(#45474a, #c6c6ca));
+  --ldv-accent: var(--lyco-sys-accent, light-dark(#1157ce, #a1c9ff));
+  --ldv-accent-soft: var(--lyco-sys-info-container, light-dark(#d0e4ff, #0b2d63));
+  color-scheme: light dark;
   color: var(--ldv-ink);
-  font: 400 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 14px/1.5 var(--lyco-sys-font-sans, "Google Sans Flex", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-optical-sizing: auto;
   box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+:is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher)[data-mode="light"] {
+  color-scheme: light;
 }
 
 :is(.ldv-card, .ldv-tree, .ldv-treemap, .ldv-excel, .ldv-switcher)[data-mode="dark"] {
-  --ldv-bg: #14161a;
-  --ldv-muted-bg: #1c1f26;
-  --ldv-hover: #252932;
-  --ldv-border: #2e333d;
-  --ldv-ink: #f3f4f6;
-  --ldv-dim: #9ca3af;
-  --ldv-accent: #2dd4bf;
-  --ldv-accent-soft: #133531;
   color-scheme: dark;
 }
 
@@ -35,9 +33,10 @@
 }
 
 .ldv-card {
+  container-type: inline-size;
   background: var(--ldv-bg);
   border: 1px solid var(--ldv-border);
-  border-radius: 14px;
+  border-radius: var(--lyco-sys-corner-lg, 16px);
   overflow: hidden;
 }
 
@@ -138,9 +137,11 @@
   cursor: pointer;
 }
 
-.ldv-tab:hover {
-  background: var(--ldv-hover);
-  color: var(--ldv-ink);
+@media (hover: hover) and (pointer: fine) {
+  .ldv-tab:hover {
+    background: var(--ldv-hover);
+    color: var(--ldv-ink);
+  }
 }
 
 .ldv-tab-active {
@@ -204,8 +205,10 @@
   cursor: pointer;
 }
 
-.ldv-btn:hover {
-  background: var(--ldv-hover);
+@media (hover: hover) and (pointer: fine) {
+  .ldv-btn:hover {
+    background: var(--ldv-hover);
+  }
 }
 
 .ldv-btn-primary {
@@ -344,10 +347,11 @@
 
 .ldv-grid-table th,
 .ldv-grid-table td {
-  padding: 8px 10px;
-  border-right: 1px solid var(--ldv-border);
-  border-bottom: 1px solid var(--ldv-border);
-  text-align: left;
+  padding-block: 8px;
+  padding-inline: 10px;
+  border-inline-end: 1px solid var(--ldv-border);
+  border-block-end: 1px solid var(--ldv-border);
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -373,7 +377,7 @@
 }
 
 .ldv-num {
-  text-align: right !important;
+  text-align: end !important;
   font-variant-numeric: tabular-nums;
 }
 

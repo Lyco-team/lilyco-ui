@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 
 module.exports = async function checkClarity(page) {
   const dialog = page.locator(".lc-dialog[open]");
-  const trigger = page.locator(".lc-trigger");
+  const trigger = page.locator(".lc-trigger:not(.lc-help-trigger)");
   const field = dialog.getByRole("combobox");
   await page.goto(new URL("/", page.url()).href);
   await trigger.waitFor();

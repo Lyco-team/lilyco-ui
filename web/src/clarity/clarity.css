@@ -1,27 +1,23 @@
 :is(.lc-shell, .lc-menu, .lc-trigger) {
-  --lc-paper: #fff;
-  --lc-panel: #f8f9fa;
-  --lc-line: #e2e5e8;
-  --lc-ink: #1a1e24;
-  --lc-dim: #555f6b;
-  --lc-accent: #006954;
-  --lc-soft: #e5f5ee;
-  --lc-hover: #eff1f3;
-  color-scheme: light;
+  --lc-paper: var(--lyco-sys-surface-elevated, light-dark(#ffffff, #1f1f1f));
+  --lc-panel: var(--lyco-sys-surface-rail, light-dark(#f5f5f5, #171717));
+  --lc-line: var(--lyco-sys-outline-variant, light-dark(#c6c6ca, #45474a));
+  --lc-ink: var(--lyco-sys-on-surface, light-dark(#1c1b1b, #e5e2e1));
+  --lc-dim: var(--lyco-sys-on-surface-variant, light-dark(#45474a, #c6c6ca));
+  --lc-accent: var(--lyco-sys-accent, light-dark(#1157ce, #a1c9ff));
+  --lc-soft: var(--lyco-sys-primary-container, light-dark(#e8eef7, #2b3240));
+  --lc-hover: var(--lyco-sys-hover, light-dark(rgba(28, 28, 28, 0.055), rgba(255, 255, 255, 0.075)));
+  color-scheme: light dark;
   font:
-    400 14px/1.55 system-ui,
-    sans-serif;
+    400 14px/1.55 var(--lyco-sys-font-sans, "Google Sans Flex", "Inter", system-ui, sans-serif);
+  font-optical-sizing: auto;
   color: var(--lc-ink);
+  touch-action: manipulation;
+}
+:is(.lc-shell, .lc-menu, .lc-trigger)[data-mode="light"] {
+  color-scheme: light;
 }
 :is(.lc-shell, .lc-menu, .lc-trigger)[data-mode="dark"] {
-  --lc-paper: #181a1e;
-  --lc-panel: #141519;
-  --lc-line: #34373e;
-  --lc-ink: #edf0f4;
-  --lc-dim: #afb6c3;
-  --lc-accent: #70e0bd;
-  --lc-soft: #183a32;
-  --lc-hover: #282b32;
   color-scheme: dark;
 }
 :is(.lc-menu, .lc-shell, .lc-trigger),
@@ -69,8 +65,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.lc-trigger:hover {
-  background: var(--lc-hover);
+@media (hover: hover) and (pointer: fine) {
+  .lc-trigger:hover {
+    background: var(--lc-hover);
+  }
 }
 .lc-trigger:focus-visible,
 .lc-shell :focus-visible:not([cmdk-input]),
@@ -106,8 +104,9 @@
   border-color: var(--lc-accent);
 }
 .lc-input {
-  padding: 0 8px 0 16px;
-  border-bottom: 1px solid var(--lc-line);
+  padding-block: 0;
+  padding-inline: 16px 8px;
+  border-block-end: 1px solid var(--lc-line);
   color: var(--lc-dim);
 }
 .lc-input input {
@@ -201,12 +200,12 @@
   gap: 4px;
 }
 .lc-footer span:last-child {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .lc-shell {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr) minmax(218px, 22%);
-  min-height: 100dvh;
+  min-block-size: 100dvh;
   background: var(--lc-paper);
   overflow-wrap: anywhere;
 }
@@ -214,17 +213,20 @@
   grid-template-columns: 250px minmax(0, 1fr);
 }
 .lc-sidebar {
-  padding: 24px 16px;
+  padding-block: 24px;
+  padding-inline: 16px;
   background: var(--lc-panel);
-  border-right: 1px solid var(--lc-line);
+  border-inline-end: 1px solid var(--lc-line);
 }
 .lc-shell > main {
+  container-type: inline-size;
   padding: clamp(20px, 4vw, 64px);
-  min-width: 0;
+  min-inline-size: 0;
 }
 .lc-shell > aside {
-  border-left: 1px solid var(--lc-line);
-  padding: 32px 22px;
+  border-inline-start: 1px solid var(--lc-line);
+  padding-block: 32px;
+  padding-inline: 22px;
 }
 @media (max-width: 1060px) {
   .lc-shell {
@@ -278,22 +280,23 @@
 
 .lc-skip-link {
   position: fixed;
-  top: -100px;
-  left: 12px;
+  inset-block-start: -100px;
+  inset-inline-start: 12px;
   z-index: 100;
-  min-height: 44px;
+  min-block-size: var(--lyco-sys-touch-target, 44px);
   display: inline-flex;
   align-items: center;
-  padding: 8px 14px;
+  padding-block: 8px;
+  padding-inline: 14px;
   border-radius: 8px;
-  background: var(--lc-paper, #fff);
-  color: var(--lc-ink, #1a1e24);
-  border: 2px solid var(--lc-accent, #006954);
+  background: var(--lc-paper, light-dark(#fff, #1f1f1f));
+  color: var(--lc-ink, light-dark(#1c1b1b, #e5e2e1));
+  border: 2px solid var(--lc-accent, light-dark(#1157ce, #a1c9ff));
   font-weight: 600;
   text-decoration: none;
 }
 .lc-skip-link:focus-visible {
-  top: 12px;
+  inset-block-start: 12px;
 }
 
 .lc-shortcut,
