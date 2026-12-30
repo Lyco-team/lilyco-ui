@@ -35,10 +35,10 @@ export function RadialFillButton({
 }: RadialFillButtonProps) {
   const shapeClass =
     variant === "circle"
-      ? "h-11 w-11 rounded-full p-0"
+      ? "h-12 w-12 rounded-full p-0"
       : variant === "square"
         ? "h-12 w-12 rounded-md border border-dashed border-[#283c5f]/50 p-0"
-        : "rounded-full px-5 py-2.5";
+        : "min-h-12 rounded-full px-5 py-2.5";
 
   return (
     <button

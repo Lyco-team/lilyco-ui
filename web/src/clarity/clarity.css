@@ -50,9 +50,10 @@
 .lc-trigger {
   background: var(--lc-paper);
   border: 1px solid var(--lc-line);
-  border-radius: 9px;
-  min-height: 44px;
-  padding: 7px 11px;
+  border-radius: var(--lyco-sys-corner-md, 12px);
+  min-height: var(--lyco-sys-touch-target, 44px);
+  min-width: var(--lyco-sys-touch-target, 44px);
+  padding: 7px 12px;
   color: var(--lc-dim);
   cursor: pointer;
   max-width: 100%;
@@ -373,8 +374,36 @@
   border-bottom: 0;
 }
 .lc-help-sep {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lc-dim);
+}
+
+@media (max-width: 599px), (pointer: coarse) {
+  .lc-trigger,
+  .lc-input button,
+  .lc-menu [cmdk-item],
+  .lc-help-close,
+  .lc-help-row {
+    min-height: 48px;
+  }
+  .lc-input button,
+  .lc-help-close {
+    width: 48px;
+    height: 48px;
+  }
+  .lc-dialog {
+    width: calc(100vw - 16px);
+    border-radius: var(--lyco-sys-corner-2xl, 28px);
+  }
+  .lc-menu {
+    border-radius: var(--lyco-sys-corner-2xl, 28px);
+  }
+  .lc-shell > main {
+    padding: 16px;
+  }
+  .lc-sidebar {
+    padding: 12px 16px;
+  }
 }
 
 @media (forced-colors: active) {

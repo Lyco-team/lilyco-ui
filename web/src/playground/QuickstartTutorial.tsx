@@ -177,7 +177,6 @@ function CodeBox({
   return (
     <div
       style={{
-        position: "relative",
         background: "var(--moji-inset)",
         border: "1px solid var(--moji-line)",
         borderRadius: 12,
@@ -185,37 +184,46 @@ function CodeBox({
         marginTop: 8,
       }}
     >
-      <button
-        type="button"
-        onClick={onCopy}
+      <div
         style={{
-          position: "absolute",
-          top: 8,
-          right: 8,
-          display: "inline-flex",
+          display: "flex",
+          justifyContent: "flex-end",
           alignItems: "center",
-          gap: 6,
-          minHeight: 32,
-          padding: "4px 10px",
-          borderRadius: 8,
-          border: "1px solid var(--moji-line)",
+          padding: "4px 8px",
+          borderBottom: "1px solid var(--moji-line)",
           background: "var(--moji-control)",
-          color: "var(--moji-text)",
-          fontSize: 12,
-          cursor: "pointer",
         }}
       >
-        {copied ? <Check size={13} /> : <Copy size={13} />}
-        {copied ? copiedLabel : copyLabel}
-      </button>
+        <button
+          type="button"
+          onClick={onCopy}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            minHeight: 44,
+            padding: "6px 12px",
+            borderRadius: 8,
+            border: "1px solid var(--moji-line)",
+            background: "var(--moji-inset)",
+            color: "var(--moji-text)",
+            fontSize: 12,
+            lineHeight: "16px",
+            cursor: "pointer",
+          }}
+        >
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+          {copied ? copiedLabel : copyLabel}
+        </button>
+      </div>
       <pre
         style={{
           margin: 0,
           padding: "14px 16px",
-          paddingRight: 96,
           overflowX: "auto",
-          fontSize: 12.5,
-          lineHeight: 1.65,
+          overscrollBehaviorX: "contain",
+          fontSize: 13,
+          lineHeight: 1.6,
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           color: "var(--moji-text)",
         }}

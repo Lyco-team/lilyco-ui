@@ -88,7 +88,7 @@
 /* ── Type helpers ──────────────────────────────────────────────────── */
 
 .moji-title {
-  font-size: 28px;
+  font-size: clamp(22px, 6vw, 28px);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -108,23 +108,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 64px;
-  padding-block: 12px;
+  gap: 8px;
+  min-height: var(--lyco-sys-topbar-height, 64px);
+  padding-block: 8px;
 }
 .moji-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 18px;
+  gap: 8px;
+  font-size: 22px;
+  line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .moji-brand a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: 8px;
+  min-height: var(--lyco-sys-touch-target, 48px);
 }
 .moji-topbar-actions {
   display: flex;
@@ -153,10 +154,10 @@ a.moji-chip {
   position: relative;
 }
 a.moji-chip::after {
-  /* 44 px touch target without growing the visual chip */
+  /* 48 px touch target without growing the visual chip */
   content: "";
   position: absolute;
-  inset: -8px -2px;
+  inset: -10px -4px;
 }
 @media (hover: hover) and (pointer: fine) {
   a.moji-chip:hover {
@@ -391,11 +392,30 @@ a.moji-chip::after {
   display: inline-block;
   transform: scaleX(-1);
 }
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .moji-button,
   .moji-search-clear {
     min-block-size: 48px;
     min-inline-size: 48px;
+  }
+  .moji-search {
+    min-block-size: 56px;
+    border-radius: 28px;
+  }
+  .moji-search input {
+    min-height: 48px;
+  }
+  .moji-section-head a,
+  .moji-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
+  }
+  a.moji-chip {
+    min-height: 36px;
+  }
+  a.moji-chip::after {
+    inset: -6px -4px;
   }
 }
 @media (max-width: 479px) {

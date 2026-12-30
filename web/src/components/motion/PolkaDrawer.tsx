@@ -79,7 +79,7 @@ export function PolkaDrawer({
       {/* Right stitched drawer panel */}
       <aside
         data-lilyco-motion
-        className="relative flex h-full w-full flex-col justify-between bg-white shadow-2xl sm:w-[300px]"
+        className="relative flex h-full w-full flex-col justify-between bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl sm:w-[300px]"
         style={{
           animation: "lilyco-slide-left 0.45s var(--lilyco-ease-whip) forwards",
         }}
@@ -94,7 +94,7 @@ export function PolkaDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="absolute -top-3 -right-3 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-dashed border-[#283c5f]/50 bg-white text-[#283c5f] shadow-md transition-transform duration-300 hover:rotate-90"
+            className="absolute top-2 right-2 sm:-top-3 sm:-right-3 flex h-12 w-12 sm:h-14 sm:w-14 cursor-pointer items-center justify-center rounded-full border border-dashed border-[#283c5f]/50 bg-white text-[#283c5f] shadow-md transition-transform duration-300 hover:rotate-90"
           >
             <X className="h-5 w-5" />
           </button>
@@ -111,7 +111,7 @@ export function PolkaDrawer({
                 item.onSelect();
                 onClose();
               }}
-              className="lilyco-radial-btn group flex w-full cursor-pointer items-center gap-3 rounded-full bg-[#faf7d9] px-5 py-3 text-left text-sm font-bold text-[#283c5f] transition-colors duration-300 hover:text-white"
+              className="lilyco-radial-btn group flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-full bg-[#faf7d9] px-5 py-3 text-left text-sm font-bold text-[#283c5f] transition-colors duration-300 hover:text-white"
               style={
                 {
                   "--lilyco-fill": "#283c5f",

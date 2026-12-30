@@ -127,7 +127,7 @@ export function MetallicPassCard({
           }
         }}
         className={`group relative overflow-hidden rounded-[20px] border ${st.bg} ${st.rim} ${st.shadow} ${st.ink} ${
-          compact ? "p-4 aspect-[1.586/1]" : "p-5 aspect-[1.586/1]"
+          compact ? "p-3.5 sm:p-4 aspect-[1.586/1]" : "p-4 sm:p-5 aspect-[1.586/1]"
         } flex flex-col justify-between select-none ${
           onClick ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" : ""
         }`}
@@ -140,15 +140,15 @@ export function MetallicPassCard({
         <div className="relative flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-[10px] font-bold tracking-tight ${st.monogram}`}
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-[11px] leading-4 font-bold tracking-tight ${st.monogram}`}
             >
               {brandMonogram}
             </span>
             <div className="min-w-0">
-              <div className={`text-[10px] font-semibold tracking-[0.18em] ${st.subInk}`}>
+              <div className={`text-[11px] leading-4 font-semibold tracking-[0.14em] truncate ${st.subInk}`}>
                 {st.tierMark}
               </div>
-              <div className="text-xs sm:text-sm font-bold truncate">{title}</div>
+              <div className="text-sm font-bold leading-5 truncate">{title}</div>
             </div>
           </div>
           <Wifi className={`h-4 w-4 shrink-0 rotate-90 opacity-60 ${st.subInk}`} />
@@ -157,7 +157,7 @@ export function MetallicPassCard({
         <div className="relative flex items-center justify-between gap-2 my-1">
           <div className={`h-7 w-10 rounded-md ${st.chip} opacity-90 shadow-inner`} />
           {quotaText && (
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-semibold ${st.pill}`}>
+            <span className={`rounded-full px-2.5 py-0.5 text-[11px] leading-4 font-mono font-semibold shrink-0 ${st.pill}`}>
               {quotaText}
             </span>
           )}
@@ -167,19 +167,19 @@ export function MetallicPassCard({
           <div className="font-mono text-xs sm:text-sm tracking-[0.14em] opacity-90 truncate">
             {cardNo}
           </div>
-          <div className="flex items-end justify-between gap-2 text-[10px]">
+          <div className="flex items-end justify-between gap-2 text-xs leading-4">
             <div className="min-w-0">
-              <div className={`uppercase tracking-wider truncate ${st.subInk}`}>
+              <div className={`text-[11px] leading-4 uppercase tracking-wider truncate ${st.subInk}`}>
                 {holder}
               </div>
-              <div className="font-mono text-xs font-semibold mt-0.5">
+              <div className="font-mono text-xs leading-4 font-semibold mt-0.5 truncate">
                 {expiresText}
               </div>
             </div>
             {actionLabel && (
-              <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold shrink-0 ${st.pill}`}>
+              <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] leading-4 font-semibold shrink-0 ${st.pill}`}>
                 {actionLabel}
-                <ArrowUpRight className="h-3 w-3" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             )}
           </div>

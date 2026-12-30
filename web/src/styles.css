@@ -45,9 +45,9 @@
 }
 [data-lilyco-theme="moji"] .lyco-preferences select {
   max-inline-size: 100%;
-  min-block-size: var(--lyco-sys-touch-target, 44px);
-  padding-block: 6px;
-  padding-inline: 10px;
+  min-block-size: var(--lyco-sys-touch-target, 48px);
+  padding-block: 8px;
+  padding-inline: 12px;
   background: var(--moji-control);
   color: var(--moji-text);
   border: 1px solid var(--moji-muted);
@@ -687,11 +687,11 @@
   top: -100px;
   left: 12px;
   z-index: 100;
-  min-height: 44px;
+  min-height: var(--lyco-sys-touch-target, 48px);
   display: inline-flex;
   align-items: center;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: var(--lyco-sys-corner-md, 12px);
   background: var(--moji-canvas, #ffffff);
   color: var(--moji-text, #191919);
   border: 2px solid currentColor;

@@ -58,20 +58,20 @@ export function EntitlementMatrix({
         </table>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 md:hidden">
+      <div className="grid grid-cols-1 gap-3 md:hidden">
         {rows.map((row) => (
-          <div key={row.label} className="rounded-xl border bg-card p-3.5 space-y-2">
-            <div className="text-xs font-semibold text-foreground">{row.label}</div>
+          <div key={row.label} className="rounded-2xl border bg-card p-4 space-y-2.5">
+            <div className="text-sm leading-5 font-semibold text-foreground">{row.label}</div>
             <div
-              className="grid gap-2 text-[11px]"
-              style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+              className="grid gap-2 text-xs leading-4"
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(84px, 1fr))" }}
             >
               {columns.map((col, idx) => (
-                <div key={col.id} className="rounded-lg bg-muted/50 p-2">
-                  <div className={`mb-0.5 font-medium ${col.accentClass || "text-muted-foreground"}`}>
+                <div key={col.id} className="rounded-xl bg-muted/60 p-2.5 min-w-0">
+                  <div className={`mb-1 font-medium truncate ${col.accentClass || "text-muted-foreground"}`}>
                     {col.label}
                   </div>
-                  <div className="font-medium break-words">{row.values[idx] ?? "-"}</div>
+                  <div className="font-semibold text-foreground break-words">{row.values[idx] ?? "-"}</div>
                 </div>
               ))}
             </div>

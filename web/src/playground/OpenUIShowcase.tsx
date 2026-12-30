@@ -74,12 +74,14 @@ export interface OpenUIShowcaseProps {
   presetId: string;
   customCode: string;
   onCodeChange: (code: string) => void;
+  mode?: "light" | "dark";
 }
 
 export function OpenUIShowcase({
   presetId,
   customCode,
   onCodeChange,
+  mode = "light",
 }: OpenUIShowcaseProps) {
   const [streaming, setStreaming] = useState(false);
   const [streamLen, setStreamLen] = useState<number | null>(null);
@@ -143,11 +145,11 @@ import {
 } from "@lyco-team/lilyco-ui/openui";`;
 
   return (
-    <div className="w-full space-y-4 pt-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-background/80 px-3 py-2 text-xs">
-        <div className="flex items-center gap-2 font-mono text-emerald-500">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>
+    <div className="w-full space-y-4 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border bg-background/80 px-4 py-3 text-xs">
+        <div className="flex items-center gap-2 font-mono text-emerald-500 min-w-0">
+          <Sparkles className="h-4 w-4 shrink-0" />
+          <span className="break-words">
             @openuidev/react-ui v0.20 + react-lang v1.3 · 共 {totalComponents}{" "}
             个可用组件
           </span>
@@ -155,16 +157,16 @@ import {
         <button
           type="button"
           onClick={simulateStream}
-          className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500"
+          className="inline-flex min-h-12 sm:min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-500"
         >
-          <Play className="h-3 w-3" />
+          <Play className="h-3.5 w-3.5" />
           {streaming ? "流式渲染中…" : "模拟 LLM 流式生成"}
         </button>
       </div>
 
       {/* Live OpenUI Renderer wrapped in ThemeProvider */}
-      <div className="rounded-2xl border bg-background/80 p-4 sm:p-5">
-        <ThemeProvider mode="light">
+      <div className="overflow-x-auto rounded-2xl border bg-background/90 p-4 sm:p-5">
+        <ThemeProvider mode={mode}>
           <Renderer
             library={lilycoOpenUILibrary}
             response={responseText}
@@ -175,9 +177,9 @@ import {
 
       {/* Editable OpenUI Lang source */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
           <span className="font-mono">OpenUI Lang（直接编辑即时生效）</span>
-          <span className="font-mono text-[10px]">
+          <span className="font-mono text-[11px] leading-4">
             System Prompt: {systemPromptPreview.length} chars
           </span>
         </div>
@@ -190,7 +192,7 @@ import {
           }}
           rows={7}
           spellCheck={false}
-          className="w-full rounded-xl border bg-background p-3 font-mono text-xs leading-relaxed text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+          className="w-full rounded-xl border bg-background p-3 font-mono text-base sm:text-xs leading-relaxed text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
         />
       </div>
 
@@ -198,7 +200,7 @@ import {
       <div className="space-y-3 rounded-2xl border bg-background/70 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-semibold">
-            <Layers className="h-4 w-4 text-emerald-500" />
+            <Layers className="h-4 w-4 text-emerald-500 shrink-0" />
             <span>
               已全量导入并导出的 OpenUI + Lilyco 组件目录（{totalComponents} 个）
             </span>
@@ -210,7 +212,7 @@ import {
               setCopiedImport(true);
               window.setTimeout(() => setCopiedImport(false), 1600);
             }}
-            className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium hover:bg-muted"
+            className="inline-flex min-h-12 sm:min-h-8 cursor-pointer items-center gap-1.5 rounded-full sm:rounded-lg border px-3.5 sm:px-2.5 text-xs font-medium hover:bg-muted"
           >
             {copiedImport ? (
               <>
@@ -230,19 +232,19 @@ import {
           {LILYCO_OPENUI_CATALOG.map((group) => (
             <div
               key={group.name}
-              className="rounded-xl border bg-background/80 p-2.5"
+              className="rounded-xl border bg-background/80 p-3"
             >
-              <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-foreground">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-foreground">
                 <span>{group.name}</span>
-                <span className="font-mono text-[10px] text-muted-foreground">
+                <span className="font-mono text-[11px] leading-4 text-muted-foreground">
                   {group.components.length}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1.5">
                 {group.components.map((name) => (
                   <span
                     key={name}
-                    className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                    className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] leading-4 text-muted-foreground"
                   >
                     {name}
                   </span>

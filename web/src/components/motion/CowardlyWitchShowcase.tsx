@@ -391,13 +391,13 @@ export function CowardlyWitchShowcase({
       />
 
       {showControls && (
-        <div className="absolute bottom-2.5 left-1/2 z-30 flex max-w-[95%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full bg-[#141416]/85 px-2 py-1 text-[11px] whitespace-nowrap text-white backdrop-blur-md">
+        <div className="absolute bottom-[max(10px,env(safe-area-inset-bottom))] left-1/2 z-30 flex max-w-[calc(100%-16px)] -translate-x-1/2 items-center gap-1.5 overflow-x-auto rounded-full bg-[#141416]/85 px-2.5 py-1.5 text-xs whitespace-nowrap text-white backdrop-blur-md">
           {chapters.map((c) => (
             <button
               key={c.id}
               type="button"
               onClick={() => handleGoTo(c.id)}
-              className={`shrink-0 cursor-pointer rounded-full px-2.5 py-0.5 font-mono whitespace-nowrap transition ${
+              className={`min-h-9 sm:min-h-7 shrink-0 cursor-pointer rounded-full px-3 sm:px-2.5 py-1 sm:py-0.5 font-mono whitespace-nowrap transition ${
                 chapter === c.id
                   ? "bg-[#4aa9a4] font-bold text-white"
                   : "text-white/75 hover:bg-white/10 hover:text-white"
@@ -410,7 +410,7 @@ export function CowardlyWitchShowcase({
             type="button"
             onClick={() => handleGoTo("prologue")}
             title="Replay from Prologue"
-            className="ml-1 inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-mono whitespace-nowrap text-white hover:bg-white/25"
+            className="ml-1 inline-flex min-h-9 sm:min-h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 sm:py-0.5 font-mono whitespace-nowrap text-white hover:bg-white/25"
           >
             <RotateCcw className="h-3 w-3" />
             Replay

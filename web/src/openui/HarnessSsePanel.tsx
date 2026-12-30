@@ -108,7 +108,7 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--moji-line,#e4e4e7)] bg-[var(--moji-inset,#f4f4f5)] px-3 py-1 font-mono text-[11px] text-[var(--moji-muted,#52525b)] transition hover:border-[var(--moji-text,#18181b)] hover:text-[var(--moji-text,#18181b)]"
+        className="inline-flex min-h-11 sm:min-h-8 max-w-full flex-wrap items-center gap-2 rounded-full border border-[var(--moji-line,#e4e4e7)] bg-[var(--moji-inset,#f4f4f5)] px-3.5 py-1.5 font-mono text-xs leading-4 text-[var(--moji-muted,#52525b)] transition hover:border-[var(--moji-text,#18181b)] hover:text-[var(--moji-text,#18181b)]"
       >
         {human && humanTokSec && (
           <>
@@ -149,9 +149,9 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
         <div
           role="region"
           aria-label="Turn Usage Accounting"
-          className="mt-2 w-full min-w-[290px] max-w-md rounded-xl border border-[var(--moji-line,#e4e4e7)] bg-[var(--moji-canvas,#ffffff)] p-3.5 shadow-sm"
+          className="mt-2 w-full max-w-full sm:min-w-[290px] sm:max-w-md rounded-2xl border border-[var(--moji-line,#e4e4e7)] bg-[var(--moji-canvas,#ffffff)] p-4 shadow-sm"
         >
-          <div className="flex items-center justify-between border-b border-[var(--moji-line,#e4e4e7)] pb-2 text-[11px] font-semibold">
+          <div className="flex items-center justify-between border-b border-[var(--moji-line,#e4e4e7)] pb-2 text-xs font-semibold">
             <span className="inline-flex items-center gap-1.5 text-[var(--moji-text,#18181b)]">
               <Database className="h-3.5 w-3.5 text-[var(--moji-muted,#71717a)]" />
               Turn Telemetry &amp; Token Accounting
@@ -161,7 +161,7 @@ export const HarnessTurnUsagePanel: React.FC<HarnessTurnUsagePanelProps> = ({
             </span>
           </div>
 
-          <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11px] tabular-nums">
+          <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-xs tabular-nums">
             {route && (
               <>
                 <dt className="text-[var(--moji-muted,#71717a)]">Model Route</dt>
@@ -279,9 +279,9 @@ export const HarnessToolCallTree: React.FC<HarnessToolCallTreeProps> = ({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggle(item.id)}
-                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
+                className="flex min-h-12 sm:min-h-10 w-full flex-wrap items-center justify-between gap-2 px-3 py-2 text-left"
               >
-                <div className="flex min-w-0 items-center gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   {item.status === "running" ? (
                     <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-amber-500" />
                   ) : item.status === "ok" ? (
@@ -293,15 +293,15 @@ export const HarnessToolCallTree: React.FC<HarnessToolCallTreeProps> = ({
                     {item.tool}
                   </span>
                   {item.provider && (
-                    <span className="rounded-full bg-[var(--moji-control,#e4e4e7)] px-2 py-0.5 font-mono text-[10px] text-[var(--moji-muted,#52525b)]">
+                    <span className="rounded-full bg-[var(--moji-control,#e4e4e7)] px-2 py-0.5 font-mono text-[11px] leading-4 text-[var(--moji-muted,#52525b)]">
                       {item.provider}
                     </span>
                   )}
-                  <span className="truncate font-mono text-[11px] text-[var(--moji-muted,#71717a)]">
+                  <span className="truncate font-mono text-xs text-[var(--moji-muted,#71717a)]">
                     {item.action}
                   </span>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-[var(--moji-muted,#71717a)] tabular-nums">
+                <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] leading-4 text-[var(--moji-muted,#71717a)] tabular-nums">
                   {item.durationMs !== undefined && <span>{Math.round(item.durationMs)}ms</span>}
                   {isOpen ? (
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -377,7 +377,7 @@ export const HarnessSseTurn: React.FC<HarnessSseTurnProps> = ({
           />
           <span>{title}</span>
           {streaming && statusText && (
-            <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-normal text-emerald-600 dark:text-emerald-400">
+            <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] leading-4 font-normal text-emerald-600 dark:text-emerald-400">
               {statusText}
             </span>
           )}

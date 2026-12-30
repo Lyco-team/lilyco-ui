@@ -9,20 +9,26 @@ export function PlansGuide() {
     <main
       data-lilyco-theme="moji"
       data-mode={light ? "light" : "dark"}
-      style={{ minHeight: "100vh", padding: "36px 16px" }}
+      style={{ minHeight: "100dvh", padding: "12px 16px max(36px, env(safe-area-inset-bottom))" }}
     >
       <div style={{ margin: "auto", maxWidth: 864 }}>
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <a href="?guide=moji">← 墨页设计指南</a>
+        <header className="flex min-h-16 flex-wrap items-center justify-between gap-2">
+          <a
+            href="?guide=moji"
+            className="inline-flex min-h-12 items-center px-2 text-sm font-medium"
+          >
+            ← 墨页设计指南
+          </a>
           <button
-            className="rounded-full border px-4 py-2"
+            type="button"
+            className="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-medium cursor-pointer"
             onClick={() => toggle(!light)}
           >
             {light ? "深色" : "浅色"}预览
           </button>
         </header>
-        <h1 className="mt-10 text-[28px] font-semibold">套餐档位卡片</h1>
-        <p className="mt-2 mb-6 text-sm">
+        <h1 className="mt-6 sm:mt-10 text-[22px] leading-7 sm:text-[28px] sm:leading-9 font-semibold">套餐档位卡片</h1>
+        <p className="mt-2 mb-6 text-sm leading-5">
           比较同一产品时，统一价格单位与权益顺序。以下为示例数据，操作不会下单。
         </p>
         <PlanTierGrid>

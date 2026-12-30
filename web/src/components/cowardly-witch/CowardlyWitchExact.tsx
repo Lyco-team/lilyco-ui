@@ -114,13 +114,13 @@ export function CowardlyWitchExact({
 
       {/* Floating chapter scrubber & 1:1 fullscreen toggle */}
       {showControls && (
-        <div className="absolute bottom-3 left-1/2 z-[10000] flex max-w-[96%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full bg-[#141416]/85 px-2.5 py-1 text-[11px] whitespace-nowrap text-white shadow-lg backdrop-blur-md">
+        <div className="absolute bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-[10000] flex max-w-[calc(100%-16px)] -translate-x-1/2 items-center gap-1.5 overflow-x-auto rounded-full bg-[#141416]/85 px-2.5 py-1.5 text-xs whitespace-nowrap text-white shadow-lg backdrop-blur-md">
           {CHAPTER_LIST.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => goTo(item.id)}
-              className={`shrink-0 cursor-pointer rounded-full px-2.5 py-0.5 font-mono whitespace-nowrap transition ${
+              className={`min-h-9 sm:min-h-7 shrink-0 cursor-pointer rounded-full px-3 sm:px-2.5 py-1 sm:py-0.5 font-mono whitespace-nowrap transition ${
                 chapter === item.id
                   ? "bg-emerald-500 font-bold text-white"
                   : "text-white/75 hover:bg-white/10 hover:text-white"
@@ -133,7 +133,7 @@ export function CowardlyWitchExact({
             type="button"
             onClick={() => goTo(chapter)}
             title="重播当前章节"
-            className="ml-1 inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-mono whitespace-nowrap text-white hover:bg-white/25"
+            className="ml-1 inline-flex min-h-9 sm:min-h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 sm:py-0.5 font-mono whitespace-nowrap text-white hover:bg-white/25"
           >
             <RotateCcw className="h-3 w-3" />
             重播
@@ -142,7 +142,7 @@ export function CowardlyWitchExact({
             type="button"
             onClick={() => setFullscreen((v) => !v)}
             title={fullscreen ? "退出全屏" : "1:1 全屏播放"}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-0.5 font-mono font-bold whitespace-nowrap text-black hover:bg-amber-400"
+            className="inline-flex min-h-9 sm:min-h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 sm:py-0.5 font-mono font-bold whitespace-nowrap text-black hover:bg-amber-400"
           >
             {fullscreen ? (
               <>

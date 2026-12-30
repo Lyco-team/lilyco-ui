@@ -238,12 +238,12 @@
   flex-shrink: 0;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .lyco-studio-icon-btn {
-    inline-size: var(--lyco-sys-touch-target);
-    block-size: var(--lyco-sys-touch-target);
-    min-inline-size: var(--lyco-sys-touch-target);
-    min-block-size: var(--lyco-sys-touch-target);
+    inline-size: var(--lyco-sys-touch-target, 48px);
+    block-size: var(--lyco-sys-touch-target, 48px);
+    min-inline-size: var(--lyco-sys-touch-target, 48px);
+    min-block-size: var(--lyco-sys-touch-target, 48px);
   }
 }
 
@@ -287,6 +287,22 @@
   padding-inline: 12px;
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+@media (max-width: 599px) {
+  .lyco-studio-topbar {
+    gap: 8px;
+    padding-inline: var(--lyco-sys-compact-margin, 16px);
+  }
+  .lyco-studio-topbar-title {
+    font-size: var(--lyco-sys-title-lg-size, 1.375rem);
+    line-height: var(--lyco-sys-title-lg-lh, 1.2727);
+  }
+  .lyco-studio-main {
+    padding-inline: var(--lyco-sys-compact-margin, 16px);
+    padding-block-end: max(32px, env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
 }
 
 @media (max-width: 960px) {
@@ -351,9 +367,9 @@
   cursor: pointer;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .lyco-studio-nav-item {
-    min-block-size: var(--lyco-sys-touch-target);
+    min-block-size: var(--lyco-sys-touch-target, 48px);
   }
 }
 
@@ -528,10 +544,10 @@
   flex-shrink: 0;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .lyco-studio-composer-clear {
-    inline-size: 44px;
-    block-size: 44px;
+    inline-size: var(--lyco-sys-touch-target, 48px);
+    block-size: var(--lyco-sys-touch-target, 48px);
   }
 }
 
@@ -577,9 +593,9 @@
   cursor: pointer;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .lyco-studio-chip {
-    min-block-size: 44px;
+    min-block-size: var(--lyco-sys-touch-target, 48px);
     padding-inline: 16px;
   }
 }
@@ -895,9 +911,9 @@
   white-space: nowrap;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 599px) {
   .lyco-studio-btn {
-    min-block-size: var(--lyco-sys-touch-target);
+    min-block-size: var(--lyco-sys-touch-target, 48px);
   }
 }
 

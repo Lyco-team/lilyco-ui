@@ -16,6 +16,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: #f6f7f9;
   --foreground: #141416;
   --card: #ffffff;
@@ -30,6 +31,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #141416;
   --foreground: #ececec;
   --card: #1d1d20;
@@ -67,5 +69,30 @@ body {
   select,
   textarea {
     font-size: 16px;
+  }
+}
+
+/* Compact (<600px) MD3 Small App Bar: collapse CommandPalette trigger cleanly */
+@media (max-width: 599px) {
+  .pg-header-search .lc-trigger {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    justify-content: center;
+    border-radius: 9999px;
+  }
+  .pg-header-search .lc-trigger > span,
+  .pg-header-search .lc-trigger > kbd {
+    display: none;
+  }
+  .pg-header-search .lc-trigger > svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (min-width: 640px) {
+  .lyco-m3-navbar.pg-m3-navbar {
+    display: none;
   }
 }

@@ -41,16 +41,16 @@ export function ResponsiveCheckoutModal({
     <Drawer.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs" />
-        <Drawer.Content className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-50 mx-auto w-full md:max-w-3xl rounded-t-2xl md:rounded-2xl border bg-card text-card-foreground shadow-2xl outline-none flex flex-col max-h-[90dvh] md:max-h-[85vh]">
-          <div className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-muted md:hidden" />
+        <Drawer.Content className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-50 mx-auto w-full md:max-w-3xl rounded-t-[28px] md:rounded-[28px] border bg-card text-card-foreground shadow-2xl outline-none flex flex-col max-h-[90dvh] md:max-h-[85vh]">
+          <div className="mx-auto mt-3 h-1 w-8 shrink-0 rounded-full bg-muted-foreground/40 md:hidden" aria-hidden="true" />
           <div className="flex-1 overflow-y-auto px-4 pt-3 pb-4 sm:p-6 space-y-4">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <Drawer.Title className="text-base sm:text-lg font-bold tracking-tight truncate">
+                <Drawer.Title className="text-[22px] leading-7 md:text-lg font-semibold tracking-tight truncate">
                   {title}
                 </Drawer.Title>
                 {subtitle && (
-                  <Drawer.Description className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                  <Drawer.Description className="text-sm leading-5 md:text-xs text-muted-foreground mt-1 line-clamp-2">
                     {subtitle}
                   </Drawer.Description>
                 )}
@@ -59,17 +59,17 @@ export function ResponsiveCheckoutModal({
                 type="button"
                 onClick={onClose}
                 aria-label={resolvedCloseLabel}
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent cursor-pointer"
+                className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-full hover:bg-accent cursor-pointer"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <div className="grid gap-4 md:gap-6 md:grid-cols-2 items-start">
               <div className="hidden md:block space-y-3">{desktopPreview}</div>
-              <div className="space-y-3 pb-[env(safe-area-inset-bottom)]">
+              <div className="space-y-4 pb-[max(16px,env(safe-area-inset-bottom))]">
                 {mobilePreview && (
-                  <div className="md:hidden max-w-[248px] mx-auto">
+                  <div className="md:hidden max-w-[264px] mx-auto">
                     {mobilePreview}
                   </div>
                 )}

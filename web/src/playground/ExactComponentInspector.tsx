@@ -398,13 +398,13 @@ export function ExactComponentStage({
       </div>
 
       {/* Standalone unit top-left badge + bottom replay bar */}
-      <div className="absolute bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#141416]/85 px-3 py-1 text-[11px] text-white backdrop-blur-md">
-        <span className="font-mono font-bold text-emerald-400">{unit}</span>
+      <div className="absolute bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-[1000] flex max-w-[calc(100%-16px)] -translate-x-1/2 items-center gap-2 overflow-x-auto whitespace-nowrap rounded-full bg-[#141416]/85 px-3 py-1.5 text-xs text-white backdrop-blur-md">
+        <span className="font-mono font-bold text-emerald-400 shrink-0">{unit}</span>
         {unit === "ExactMenu" && (
           <button
             type="button"
             onClick={() => setMenuOpen((s) => (s === "open" ? "close" : "open"))}
-            className="cursor-pointer rounded-full bg-white/15 px-2.5 py-0.5 font-mono hover:bg-white/25"
+            className="min-h-9 sm:min-h-7 shrink-0 cursor-pointer rounded-full bg-white/15 px-3 py-1 sm:px-2.5 sm:py-0.5 font-mono hover:bg-white/25"
           >
             {menuOpen === "open" ? "关闭抽屉" : "打开抽屉"}
           </button>
@@ -412,9 +412,9 @@ export function ExactComponentStage({
         <button
           type="button"
           onClick={onReplay}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono font-semibold text-white hover:bg-emerald-500"
+          className="inline-flex min-h-9 sm:min-h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 sm:px-2.5 sm:py-0.5 font-mono font-semibold text-white hover:bg-emerald-500"
         >
-          <RotateCcw className="h-3 w-3" />
+          <RotateCcw className="h-3.5 w-3.5" />
           重播 {unit}
         </button>
       </div>

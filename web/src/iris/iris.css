@@ -22,6 +22,7 @@
 .ly-route {
   position: fixed;
   inset: 0 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
   pointer-events: none;
   z-index: 2147483600;
   text-align: center;

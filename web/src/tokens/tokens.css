@@ -18,6 +18,7 @@
 
   /* ── Surface Tonal Ladder (M3 + Studio v4) ─────────────────────────── */
   --lyco-sys-surface-lowest: light-dark(#ffffff, #0e0e0e);
+  --lyco-sys-surface-container-lowest: var(--lyco-sys-surface-lowest);
   --lyco-sys-surface: light-dark(#ffffff, #141313);
   --lyco-sys-surface-stage: light-dark(#fcfcfc, #191919);
   --lyco-sys-surface-rail: light-dark(#f5f5f5, #171717);
@@ -54,6 +55,9 @@
   --lyco-sys-primary-hover: light-dark(#2e2e2e, #ffffff);
   --lyco-sys-primary-container: light-dark(#e8eef7, #2b3240);
   --lyco-sys-on-primary-container: light-dark(#0f2a52, #d3e3fd);
+
+  --lyco-sys-secondary-container: light-dark(#e2e8f0, #2c313a);
+  --lyco-sys-on-secondary-container: light-dark(#1e293b, #e2e8f0);
 
   --lyco-sys-accent: light-dark(#1157ce, #a1c9ff);
   --lyco-sys-on-accent: light-dark(#ffffff, #012c6f);
@@ -109,21 +113,25 @@
   --lyco-sys-display-sm-lh: 1.18;
   --lyco-sys-headline-md-size: clamp(1.375rem, 2.2vw, 1.75rem);
   --lyco-sys-headline-md-lh: 1.25;
-  --lyco-sys-title-lg-size: 1.25rem;
-  --lyco-sys-title-lg-lh: 1.35;
-  --lyco-sys-title-md-size: 1rem;
-  --lyco-sys-title-md-lh: 1.45;
-  --lyco-sys-title-sm-size: 0.875rem;
-  --lyco-sys-title-sm-lh: 1.4;
-  --lyco-sys-body-lg-size: 1rem;
-  --lyco-sys-body-lg-lh: 1.6;
-  --lyco-sys-body-md-size: 0.875rem;
-  --lyco-sys-body-md-lh: 1.55;
-  --lyco-sys-body-sm-size: 0.75rem;
-  --lyco-sys-body-sm-lh: 1.45;
-  --lyco-sys-label-lg-size: 0.875rem;
-  --lyco-sys-label-md-size: 0.75rem;
-  --lyco-sys-label-sm-size: 0.6875rem;
+  /* MD3 Type Scale (size / line-height aligned to 4dp baseline grid) */
+  --lyco-sys-title-lg-size: 1.375rem;    /* 22px */
+  --lyco-sys-title-lg-lh: 1.2727;        /* 28px */
+  --lyco-sys-title-md-size: 1rem;        /* 16px */
+  --lyco-sys-title-md-lh: 1.5;           /* 24px */
+  --lyco-sys-title-sm-size: 0.875rem;    /* 14px */
+  --lyco-sys-title-sm-lh: 1.4286;        /* 20px */
+  --lyco-sys-body-lg-size: 1rem;         /* 16px */
+  --lyco-sys-body-lg-lh: 1.5;            /* 24px */
+  --lyco-sys-body-md-size: 0.875rem;     /* 14px */
+  --lyco-sys-body-md-lh: 1.4286;         /* 20px */
+  --lyco-sys-body-sm-size: 0.75rem;      /* 12px */
+  --lyco-sys-body-sm-lh: 1.3333;         /* 16px */
+  --lyco-sys-label-lg-size: 0.875rem;    /* 14px */
+  --lyco-sys-label-lg-lh: 1.4286;        /* 20px */
+  --lyco-sys-label-md-size: 0.75rem;     /* 12px */
+  --lyco-sys-label-md-lh: 1.3333;        /* 16px */
+  --lyco-sys-label-sm-size: 0.6875rem;   /* 11px */
+  --lyco-sys-label-sm-lh: 1.4545;        /* 16px */
 
   /* ── Shape / Corner Scale (M3) ─────────────────────────────────────── */
   --lyco-sys-corner-none: 0px;
@@ -144,8 +152,13 @@
 
   --lyco-sys-rail-width: 244px;
   --lyco-sys-rail-collapsed: 68px;
-  --lyco-sys-topbar-height: 60px;
+  --lyco-sys-topbar-height: 64px;
+  --lyco-sys-navbar-height: 64px;
+  --lyco-sys-nav-indicator-w: 56px;
+  --lyco-sys-nav-indicator-h: 32px;
+  --lyco-sys-compact-margin: 16px;
   --lyco-sys-touch-target: 44px;
+  --lyco-sys-touch-gap: 8px;
 }
 
 /* Explicit mode overrides resolve light-dark() immediately for any subtree. */
@@ -157,12 +170,110 @@
   color-scheme: dark;
 }
 
-/* Touch devices get M3 48dp minimum target sizing automatically. */
-@media (pointer: coarse) {
+/* Touch devices & MD3 Compact (<600px) get 48dp minimum target sizing automatically. */
+@media (pointer: coarse), (max-width: 599px) {
   :root,
   [data-lilyco-theme],
   [data-lyco-surface] {
     --lyco-sys-touch-target: 48px;
+  }
+}
+
+/* M3 Expressive Flexible Navigation Bar (64dp height, 56x32dp indicator, Label Medium 12/16) */
+@layer components {
+  .lyco-m3-navbar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: center;
+    min-block-size: var(--lyco-sys-navbar-height, 64px);
+    padding-block: 4px max(4px, env(safe-area-inset-bottom, 0px));
+    padding-inline: 8px;
+    gap: 4px;
+    background: var(--lyco-sys-surface-container);
+    border-block-start: 1px solid var(--lyco-sys-outline-subtle);
+    color: var(--lyco-sys-on-surface-variant);
+  }
+}
+
+.lyco-m3-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  padding-block: 2px;
+  padding-inline: 2px;
+  border: 0;
+  border-radius: var(--lyco-sys-corner-md, 12px);
+  background: transparent;
+  color: var(--lyco-sys-on-surface-variant);
+  font-family: var(--lyco-sys-font-sans);
+  font-size: var(--lyco-sys-label-md-size, 0.75rem);
+  line-height: var(--lyco-sys-label-md-lh, 1.3333);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lyco-m3-nav-indicator {
+  display: inline-grid;
+  place-items: center;
+  inline-size: min(100%, var(--lyco-sys-nav-indicator-w, 56px));
+  block-size: var(--lyco-sys-nav-indicator-h, 32px);
+  border-radius: var(--lyco-sys-corner-full, 9999px);
+  background: transparent;
+  color: var(--lyco-sys-on-surface-variant);
+  transition:
+    background-color var(--lyco-sys-duration-fast, 140ms) var(--lyco-sys-ease-standard),
+    color var(--lyco-sys-duration-fast, 140ms) var(--lyco-sys-ease-standard);
+}
+
+.lyco-m3-nav-item[aria-current="page"],
+.lyco-m3-nav-item[data-active="true"] {
+  color: var(--lyco-sys-on-surface);
+  font-weight: 600;
+}
+
+.lyco-m3-nav-item[aria-current="page"] .lyco-m3-nav-indicator,
+.lyco-m3-nav-item[data-active="true"] .lyco-m3-nav-indicator {
+  background: var(--lyco-sys-secondary-container);
+  color: var(--lyco-sys-on-secondary-container);
+}
+
+.lyco-m3-nav-label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyco-m3-nav-item:focus-visible {
+  outline: 2px solid var(--lyco-sys-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .lyco-m3-navbar {
+    border-block-start: 1px solid CanvasText;
+  }
+  .lyco-m3-nav-item[aria-current="page"] .lyco-m3-nav-indicator,
+  .lyco-m3-nav-item[data-active="true"] .lyco-m3-nav-indicator {
+    border: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyco-m3-nav-indicator {
+    transition: none !important;
   }
 }
 
